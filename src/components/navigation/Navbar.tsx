@@ -84,12 +84,8 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,color,border-color,backdrop-filter] duration-300",
-        onDark
-          ? "border-b border-white/10 bg-dark/85 text-white backdrop-blur-md"
-          : scrolled
-          ? "border-b border-hairline/70 bg-canvas/88 text-ink backdrop-blur-md"
-          : "border-b border-transparent bg-transparent text-ink"
+        "fixed inset-x-0 top-0 z-50 transition-[color,opacity] duration-300",
+        onDark ? "text-white" : "text-ink"
       )}
     >
       <a
@@ -99,20 +95,32 @@ export function Navbar() {
         Skip to main content
       </a>
 
-      <div className="mx-auto flex h-16 max-w-[1480px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        {/* Reference-matched wordmark: Saif h. */}
+      <div className="mx-auto flex h-18 max-w-[1480px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        {/* Block-letter brand mark: SAIF (h. removed per feedback) */}
         <a
           href="#home"
-          className="inline-flex min-h-11 items-baseline gap-1 text-[17px] font-bold tracking-[-0.03em]"
+          className={cn(
+            "inline-flex min-h-10 items-center rounded-full px-3.5 text-[16px] font-bold uppercase tracking-[0.14em] transition-colors",
+            scrolled || onDark
+              ? onDark
+                ? "liquid-glass-nav-dark text-white"
+                : "liquid-glass-nav text-ink"
+              : "text-ink"
+          )}
           aria-label="Saif Hossain — Home"
         >
-          <span>Saif</span>
-          <span className="font-serif text-[21px] italic font-normal text-accent">
-            h.
-          </span>
+          <span>SAIF</span>
+          <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        {/* Liquid Glass primary navigation capsule */}
+        <nav
+          aria-label="Primary"
+          className={cn(
+            "hidden items-center gap-1 rounded-full p-1.5 transition-all duration-300 md:flex",
+            onDark ? "liquid-glass-nav-dark" : "liquid-glass-nav"
+          )}
+        >
           {NAV_ITEMS.map((item) => {
             const targetId = item.href.slice(1);
             const isActive = activeId === targetId;
@@ -122,14 +130,14 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "editorial-link min-h-10 text-[13px] font-medium transition-colors",
+                  "inline-flex min-h-8 items-center rounded-full px-4 text-[13px] font-medium transition-all duration-200",
                   onDark
                     ? isActive
-                      ? "text-white"
-                      : "text-white/65 hover:text-white"
+                      ? "liquid-glass-pill-dark text-white"
+                      : "text-white/75 hover:bg-white/10 hover:text-white"
                     : isActive
-                    ? "text-ink"
-                    : "text-ink/60 hover:text-ink"
+                    ? "liquid-glass-pill text-ink"
+                    : "text-ink/70 hover:bg-white/45 hover:text-ink"
                 )}
               >
                 {item.label}
@@ -142,10 +150,10 @@ export function Navbar() {
           <a
             href="#intro"
             className={cn(
-              "inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-medium transition-colors",
+              "inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-[11px] font-medium transition-colors",
               onDark
-                ? "border-white/20 text-white/80 hover:border-accent hover:text-white"
-                : "border-ink/15 bg-canvas/70 text-ink/75 hover:border-ink hover:text-ink"
+                ? "liquid-glass-nav-dark text-white/90 hover:text-white"
+                : "liquid-glass-nav text-ink/85 hover:text-ink"
             )}
           >
             Skip intro
@@ -159,8 +167,8 @@ export function Navbar() {
             aria-controls="mobile-nav-panel"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             className={cn(
-              "inline-flex h-10 w-10 items-center justify-center rounded-full border md:hidden",
-              onDark ? "border-white/20 text-white" : "border-ink/15 bg-canvas/80 text-ink"
+              "inline-flex h-10 w-10 items-center justify-center rounded-full md:hidden",
+              onDark ? "liquid-glass-nav-dark text-white" : "liquid-glass-nav text-ink"
             )}
           >
             {menuOpen ? (

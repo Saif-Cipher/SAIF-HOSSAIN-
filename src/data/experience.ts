@@ -16,11 +16,11 @@ export interface ExperienceEntry {
  */
 export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   {
-    yearMark: "2025–26",
+    yearMark: "2026",
     company: "Autolinium Ltd.",
     location: "Remote",
     role: "AI Automation Intern",
-    period: "Dec 2025 – Apr 2026",
+    period: "2026",
     summary:
       "Worked across AI workflow initiatives, voice-agent automation, and creative marketing deliverables at Autolinium Ltd.",
     responsibilities: [
@@ -32,11 +32,11 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     tools: ["n8n", "Vapi", "Twilio", "Google Sheets", "Airtable"],
   },
   {
-    yearMark: "2024",
+    yearMark: "2026",
     company: "Skillseraa & Univ. of Dhaka",
     location: "Part-time",
     role: "AI Instructor — Generative AI for Academics",
-    period: "2024",
+    period: "2026",
     summary:
       "Taught practical generative AI workflows tailored to university students and faculty.",
     responsibilities: [
@@ -45,11 +45,11 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     tools: ["Prompt Engineering", "Generative AI", "Text-to-Video"],
   },
   {
-    yearMark: "2023–Now",
+    yearMark: "2026–Now",
     company: "@rig_and_code",
     location: "Instagram",
     role: "Content Creator & Channel Manager",
-    period: "2023 – Present",
+    period: "Nov 2026 – Present",
     summary:
       "Independent short-form tech and AI channel focused on structured scripting and retention editing.",
     responsibilities: [
@@ -58,11 +58,11 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     tools: ["Reels", "Scriptwriting", "Retention Analytics", "AI Tools"],
   },
   {
-    yearMark: "2022–Now",
+    yearMark: "2023–Now",
     company: "Freelance",
     location: "Remote",
     role: "AI Commercial Content Developer",
-    period: "2022 – Present",
+    period: "2023 – Present",
     summary:
       "Commercial video production and AI-assisted content workflows for SaaS, e-commerce, and real estate brands.",
     responsibilities: [
