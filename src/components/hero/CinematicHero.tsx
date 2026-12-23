@@ -304,9 +304,10 @@ export function CinematicHero() {
                 Engineer
               </span>
             </p>
-            <p className="mt-3 max-w-[205px] text-[11px] leading-[1.6] text-muted lg:max-w-[230px] lg:text-xs">
-              AI Workflow Engineer · AI Content Systems Developer.
-              n8n, Vapi, Next.js, React, Tailwind CSS, Node.js.
+            <p className="mt-3 max-w-[185px] text-[11px] leading-[1.6] text-muted lg:max-w-[205px] lg:text-xs">
+              AI Workflow &amp; Content Systems.
+              <br />
+              n8n · Vapi · Next.js · React · Node.js
             </p>
           </div>
         </div>

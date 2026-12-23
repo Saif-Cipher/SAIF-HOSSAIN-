@@ -9,19 +9,27 @@ import {
 } from "remotion";
 
 /**
- * Continuous, zero-jump, single-shot 8-second (240 frames @ 30fps)
- * Silver MacBook Pro camera-dolly & screen-entry sequence built in Remotion.
+ * Beat-mapped continuous 8-second (240 frames @ 30fps, 1600×900)
+ * Silver MacBook Pro camera film authored with `motion-design` + `mockup-device-3d`
+ * craft principles (zero teleports, zero double-exposure, physical camera arc,
+ * real HTML embedded inside the MacBook screen, ground mirror reflection).
  *
- * ZERO human cross-fade ghosting — strictly continuous camera physics:
- *   0–96    (0.0–3.2s): Continuous smooth dolly push-in on Saif behind the
- *                       anodized silver MacBook Pro, delicate studio sheen
- *                       gliding across the brushed aluminum lid + red arrow cue.
- *   82–176  (2.7–5.9s): Seamless 3D MacBook Pro display unfolds forward in
- *                       perspective (rotateX 76° -> 0°), pure white Liquid
- *                       Retina screen with thin black bezel, subtle notch, and
- *                       machined aluminum rim while background eases to shallow DoF.
- *   164–240 (5.5–8.0s): Exponential push straight into the luminous white Retina
- *                       display -> fills 100% #FFFFFF into Section 01.
+ * Beat map:
+ *   0–42    (0.0–1.4s): Studio establish — Saif behind Silver MacBook Pro,
+ *                       subtle breathing dolly + red hand-drawn arrow cue.
+ *   42–112  (1.4–3.7s): Seamless spatial hand-off — camera sweeps sideways and
+ *                       pushes down across the white desk; the studio hero
+ *                       recedes in 3D space (translateZ / rotateY / soft blur)
+ *                       while the precision 3D Silver MacBook Pro glides in on
+ *                       a continuous arc (rotateY -18° -> -5°, rotateX 12° -> 4°)
+ *                       with deck hinge, mirror reflection & glass sheen.
+ *   112–156 (3.7–5.2s): Lock dead-center straight onto the Retina display
+ *                       (rotateY 0°, rotateX 0°). Inside the glass sits the
+ *                       actual Portfolio Intro typography softly defocused.
+ *   156–224 (5.2–7.5s): Exponential camera push STRAIGHT THROUGH the MacBook
+ *                       bezel into the screen — bezel flies past viewport edges
+ *                       while "Hello, I'm Saif —" sharpens blur(10px) -> 0px.
+ *   224–240 (7.5–8.0s): Exact pure #FFFFFF match-cut hold directly into Section 01.
  */
 const clamp = {
   extrapolateLeft: "clamp" as const,
@@ -31,40 +39,62 @@ const clamp = {
 export const HeroIntro: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const easeInOut = Easing.bezier(0.45, 0, 0.55, 1);
-  const easeOutCubic = Easing.bezier(0.22, 1, 0.36, 1);
-  const easePushIn = Easing.bezier(0.65, 0, 0.35, 1);
+  const easeCamera = Easing.bezier(0.42, 0, 0.22, 1);
+  const easeOut = Easing.bezier(0.22, 1, 0.36, 1);
+  const easeIn = Easing.bezier(0.55, 0.05, 0.75, 0.25);
 
-  // Continuous studio dolly-in (zero pose jump!)
-  const dolly = interpolate(frame, [0, 145], [0, 1], { ...clamp, easing: easeInOut });
-  const bgScale = 1 + dolly * 0.62;
-  const bgY = interpolate(dolly, [0, 1], [0, -145]);
-  // Soft depth-of-field only after MacBook display unfolds forward
-  const bgBlur = interpolate(frame, [96, 152], [0, 16], { ...clamp, easing: easeOutCubic });
-  const bgFade = interpolate(frame, [152, 200], [1, 0], { ...clamp, easing: easeInOut });
+  // Beat 1 & 2: Studio photo receding cleanly on a smooth spatial arc
+  const studioPush = interpolate(frame, [0, 52], [0, 1], { ...clamp, easing: easeCamera });
+  const studioPull = interpolate(frame, [40, 108], [0, 1], { ...clamp, easing: easeCamera });
 
-  // Specular aluminum rim light sweeping smoothly across the closed silver MacBook lid
-  const sheenX = interpolate(frame, [12, 100], [-40, 140], { ...clamp, easing: easeInOut });
+  const bgScale = 1 + studioPush * 0.07 + studioPull * 0.38;
+  const bgX = interpolate(studioPull, [0, 1], [0, -140]);
+  const bgY = interpolate(studioPull, [0, 1], [0, -68]);
+  const bgRotateY = interpolate(studioPull, [0, 1], [0, 12]);
+  const bgBlur = interpolate(frame, [44, 102], [0, 18], { ...clamp, easing: easeOut });
+  const bgOpacity = interpolate(frame, [52, 106], [1, 0], { ...clamp, easing: easeCamera });
 
-  // Curved red hand-drawn arrow cue on opening beat
-  const arrowDraw = interpolate(frame, [4, 28], [0, 1], { ...clamp, easing: easeOutCubic });
-  const arrowOpacity = interpolate(frame, [50, 76], [1, 0], clamp);
+  // Beat 1: Hand-drawn red arrow cue (matches reference hero)
+  const arrowDraw = interpolate(frame, [4, 28], [0, 1], { ...clamp, easing: easeOut });
+  const arrowOpacity = interpolate(frame, [32, 54], [1, 0], clamp);
 
-  // Continuous 3D MacBook Pro display unfolding straight out of the aluminum lid position
-  const unfold = interpolate(frame, [80, 158], [0, 1], { ...clamp, easing: easeOutCubic });
-  const lidOpacity = interpolate(frame, [78, 102], [0, 1], { ...clamp, easing: easeOutCubic });
-  const lidRotateX = interpolate(unfold, [0, 1], [68, 0]);
-  const lidScale = interpolate(unfold, [0, 1], [0.58, 1.0]);
-  const lidY = interpolate(unfold, [0, 1], [235, 0]);
+  // Beat 2: Aluminum specular sheen on the closed Silver MacBook lid during Beat 1
+  const lidSheenX = interpolate(frame, [6, 62], [-30, 130], { ...clamp, easing: easeCamera });
 
-  // Continuous zoom straight INSIDE the glowing white Retina screen
-  const enterT = interpolate(frame, [156, 232], [0, 1], { ...clamp, easing: easePushIn });
-  const finalScale = lidScale * (1 + enterT * 3.15);
-  const finalY = lidY + enterT * 18;
+  // Beat 2 → 3: Precision 3D Silver MacBook Pro turntable arrival & alignment (solid, zero chest ghosting!)
+  const arcT = interpolate(frame, [46, 118], [0, 1], { ...clamp, easing: easeOut });
+  const lockT = interpolate(frame, [108, 152], [0, 1], { ...clamp, easing: easeCamera });
+  const macOpacity = frame < 46 ? 0 : 1;
 
-  // Inner screen whisper headline fades gracefully as you enter the white glass
-  const screenTextOp = interpolate(frame, [118, 142, 178, 204], [0, 1, 1, 0], clamp);
-  const whiteout = interpolate(frame, [202, 234], [0, 1], { ...clamp, easing: easeInOut });
+  // Smooth orbital arc: enters solidly from below/right angled (-20° yaw, 14° pitch), locks dead-on 0°/0°
+  const macX = interpolate(arcT, [0, 1], [420, 26]) * (1 - lockT);
+  const macY = interpolate(arcT, [0, 1], [680, 14]) * (1 - lockT);
+  const macRotateY = interpolate(arcT, [0, 1], [-22, -6]) * (1 - lockT);
+  const macRotateX = interpolate(arcT, [0, 1], [16, 4]) * (1 - lockT);
+  const macBaseScale = interpolate(arcT, [0, 1], [0.8, 0.96]) + lockT * 0.08;
+
+  // Beat 4: Exponential push STRAIGHT THROUGH the MacBook glass screen!
+  const enterT = interpolate(frame, [152, 226], [0, 1], { ...clamp, easing: easeIn });
+  const macScale = macBaseScale * (1 + enterT * 3.1);
+  const macEnterY = macY + enterT * 36;
+
+  // Screen interior: embedded headline holds crystal-sharp, then dissolves cleanly to pure white BEFORE bezel exit (zero clipped letters!)
+  const innerBlur = interpolate(frame, [108, 134], [8, 0], clamp);
+  const innerScale = interpolate(enterT, [0, 1], [0.98, 1.04]);
+  const innerIn = interpolate(frame, [104, 128], [0, 1], { ...clamp, easing: easeOut });
+  const innerOut = interpolate(frame, [168, 194], [1, 0], { ...clamp, easing: easeCamera });
+  const innerRevealOp = Math.min(innerIn, innerOut);
+  const deckFade = interpolate(enterT, [0, 0.35], [1, 0], clamp);
+
+  // Subtle glass lens refraction highlight gliding across MacBook screen (mockup-device-3d)
+  const flareX = interpolate(frame, [60, 168], [-20, 118], { ...clamp, easing: easeCamera });
+  const flareOp = interpolate(frame, [58, 96, 152, 182], [0, 0.48, 0.36, 0], clamp);
+
+  // Match-cut handoff into pure #FFFFFF Section 01
+  const handoffOp = interpolate(frame, [212, 238], [0, 1], { ...clamp, easing: easeCamera });
+
+  // World backdrop subtly shifts #EAE9E5 -> #FFFFFF as camera enters the screen
+  const worldGlowOp = interpolate(frame, [95, 195], [0, 1], { ...clamp, easing: easeCamera });
 
   return (
     <AbsoluteFill
@@ -72,56 +102,67 @@ export const HeroIntro: React.FC = () => {
         backgroundColor: "#EAE9E5",
         overflow: "hidden",
         perspective: 2200,
-        fontFamily: "'Helvetica Neue', Arial, sans-serif",
+        fontFamily: "'Helvetica Neue', 'DM Sans', Arial, sans-serif",
       }}
     >
-      {/* LAYER 1: Single continuous studio photograph of Saif behind the Silver MacBook Pro */}
+      {/* Pure white world bloom underneath as camera moves into the screen */}
       <AbsoluteFill
         style={{
-          opacity: bgFade,
-          filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined,
+          background:
+            "radial-gradient(ellipse 75% 75% at 50% 48%, #FFFFFF 0%, #F5F4F0 58%, #EAE9E5 100%)",
+          opacity: worldGlowOp,
         }}
-      >
-        <Img
-          src={staticFile("kf_silver_macbook.png")}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "50% 45%",
-            transformOrigin: "50% 72%",
-            transform: `translate3d(0, ${bgY}px, 0) scale(${bgScale})`,
-          }}
-        />
+      />
 
-        {/* Delicate metallic glint sliding across the exact silver MacBook lid box */}
-        {frame < 105 && (
-          <div
+      {/* LAYER 1: Studio establishing shot (Saif behind Silver MacBook Pro) receding in 3D space */}
+      {bgOpacity > 0.005 && (
+        <AbsoluteFill
+          style={{
+            opacity: bgOpacity,
+            filter: bgBlur > 0.2 ? `blur(${bgBlur.toFixed(2)}px)` : undefined,
+            transformStyle: "preserve-3d",
+            transform: `translate3d(${bgX}px, ${bgY}px, 0) scale(${bgScale}) rotateY(${bgRotateY}deg)`,
+            transformOrigin: "50% 56%",
+          }}
+        >
+          <Img
+            src={staticFile("kf_silver_macbook.png")}
             style={{
-              position: "absolute",
-              left: 598,
-              top: 586,
-              width: 407,
-              height: 250,
-              borderRadius: 10,
-              overflow: "hidden",
-              transformOrigin: `${800 - 598}px ${648 - 586}px`,
-              pointerEvents: "none",
-              opacity: interpolate(frame, [10, 24, 88, 104], [0, 0.55, 0.55, 0], clamp),
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "50% 45%",
             }}
-          >
+          />
+
+          {/* Metallic sheen gliding across the closed silver MacBook lid */}
+          {frame < 72 && (
             <div
               style={{
                 position: "absolute",
-                inset: 0,
-                background: `linear-gradient(112deg, transparent ${sheenX - 24}%, rgba(255,255,255,0.65) ${sheenX}%, transparent ${sheenX + 24}%)`,
+                left: 598,
+                top: 586,
+                width: 407,
+                height: 250,
+                borderRadius: 10,
+                overflow: "hidden",
+                pointerEvents: "none",
+                opacity: interpolate(frame, [6, 18, 52, 70], [0, 0.58, 0.45, 0], clamp),
               }}
-            />
-          </div>
-        )}
-      </AbsoluteFill>
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background: `linear-gradient(112deg, transparent ${lidSheenX - 22}%, rgba(255,255,255,0.72) ${lidSheenX}%, transparent ${lidSheenX + 22}%)`,
+                }}
+              />
+            </div>
+          )}
+        </AbsoluteFill>
+      )}
 
-      {/* Delicate red hand-drawn arrow pointing to Saif (draws smoothly on scroll) */}
+      {/* Hand-drawn red arrow cue pointing toward Saif */}
       {arrowOpacity > 0.01 && (
         <svg
           width="112"
@@ -133,7 +174,6 @@ export const HeroIntro: React.FC = () => {
             top: 120,
             left: 960,
             opacity: arrowOpacity,
-            transform: `translate3d(0, ${bgY * 0.4}px, 0)`,
             pointerEvents: "none",
           }}
         >
@@ -156,42 +196,44 @@ export const HeroIntro: React.FC = () => {
         </svg>
       )}
 
-      {/* LAYER 2: Continuous 3D Precision Silver MacBook Pro Display */}
-      {lidOpacity > 0.005 && (
+      {/* LAYER 2: Full 3D Silver MacBook Pro (mockup-device-3d craft + embedded live Intro UI) */}
+      {macOpacity > 0.005 && (
         <AbsoluteFill
           style={{
             alignItems: "center",
             justifyContent: "center",
-            opacity: lidOpacity,
+            opacity: macOpacity,
             pointerEvents: "none",
           }}
         >
           <div
             style={{
-              width: 820,
-              transformOrigin: "50% 56%",
-              transform: `translate3d(0, ${finalY}px, 0) scale(${finalScale}) rotateX(${lidRotateX}deg)`,
+              position: "relative",
+              width: 840,
+              transformOrigin: "50% 47%",
+              transform: `translate3d(${macX}px, ${macEnterY}px, 0) scale(${macScale}) rotateY(${macRotateY}deg) rotateX(${macRotateX}deg)`,
               transformStyle: "preserve-3d",
             }}
           >
-            {/* Outer machined silver aluminum chassis edge */}
+            {/* Outer brushed anodized silver aluminum lid */}
             <div
               style={{
                 background:
-                  "linear-gradient(145deg, #F0F1F4 0%, #D3D6DC 45%, #B8BCC4 100%)",
-                padding: 3.5,
+                  "linear-gradient(155deg, #F4F5F7 0%, #D5D8DF 48%, #B2B7C1 100%)",
+                padding: 4,
                 borderRadius: "24px 24px 10px 10px",
                 boxShadow:
-                  "0 55px 130px rgba(17, 17, 17, 0.22), 0 12px 30px rgba(17, 17, 17, 0.1)",
+                  "0 50px 120px rgba(17, 17, 17, 0.2), 0 12px 28px rgba(17, 17, 17, 0.08)",
               }}
             >
               {/* Razor-thin black glass display bezel */}
               <div
                 style={{
                   position: "relative",
-                  backgroundColor: "#0F0F11",
+                  backgroundColor: "#0E0F12",
                   padding: "16px 14px 22px",
-                  borderRadius: "21px 21px 8px 8px",
+                  borderRadius: "20px 20px 7px 7px",
+                  overflow: "hidden",
                 }}
               >
                 {/* MacBook Pro camera notch */}
@@ -203,10 +245,10 @@ export const HeroIntro: React.FC = () => {
                     transform: "translateX(-50%)",
                     width: 112,
                     height: 18,
-                    backgroundColor: "#0F0F11",
+                    backgroundColor: "#0E0F12",
                     borderBottomLeftRadius: 8,
                     borderBottomRightRadius: 8,
-                    zIndex: 5,
+                    zIndex: 6,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -217,13 +259,12 @@ export const HeroIntro: React.FC = () => {
                       width: 6,
                       height: 6,
                       borderRadius: "50%",
-                      backgroundColor: "#1D2636",
-                      boxShadow: "inset 0 0 1px rgba(255,255,255,0.35)",
+                      backgroundColor: "#1E293B",
                     }}
                   />
                 </div>
 
-                {/* Pure luminous #FFFFFF Liquid Retina display */}
+                {/* Actual Portfolio Intro UI rendered INSIDE the Liquid Retina display */}
                 <div
                   style={{
                     position: "relative",
@@ -232,40 +273,26 @@ export const HeroIntro: React.FC = () => {
                     backgroundColor: "#FFFFFF",
                     borderRadius: 6,
                     overflow: "hidden",
+                    padding: "24px 36px",
                     display: "flex",
                     flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    justifyContent: "space-between",
                   }}
                 >
+                  {/* Mini navbar echoing the actual site */}
                   <div
                     style={{
-                      textAlign: "center",
-                      opacity: screenTextOp,
-                      transform: `scale(${1 + enterT * 0.12})`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: "#111111",
+                      opacity: interpolate(enterT, [0.4, 0.8], [0.85, 0], clamp),
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: 12,
-                        letterSpacing: "0.24em",
-                        textTransform: "uppercase",
-                        color: "#737373",
-                        marginBottom: 14,
-                      }}
-                    >
-                      Inside the screen
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 44,
-                        fontWeight: 700,
-                        letterSpacing: "-0.04em",
-                        lineHeight: 1.04,
-                        color: "#111111",
-                      }}
-                    >
-                      Workflows{" "}
+                    <span>
+                      Saif{" "}
                       <span
                         style={{
                           fontFamily: "Georgia, serif",
@@ -274,51 +301,135 @@ export const HeroIntro: React.FC = () => {
                           color: "#E50914",
                         }}
                       >
+                        h.
+                      </span>
+                    </span>
+                    <span style={{ color: "#737373", fontWeight: 500, letterSpacing: "0.02em" }}>
+                      About &nbsp; Skills &nbsp; Work &nbsp; Journey &nbsp; Contact
+                    </span>
+                  </div>
+
+                  {/* Embedded headline centered cleanly inside Retina display */}
+                  <div
+                    style={{
+                      maxWidth: 620,
+                      margin: "0 auto",
+                      textAlign: "center",
+                      opacity: innerRevealOp,
+                      filter: innerBlur > 0.2 ? `blur(${innerBlur.toFixed(2)}px)` : undefined,
+                      transform: `scale(${innerScale})`,
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: 40,
+                        fontWeight: 700,
+                        letterSpacing: "-0.04em",
+                        lineHeight: 1.04,
+                        color: "#111111",
+                      }}
+                    >
+                      Hello, I&apos;m{" "}
+                      <span
+                        style={{
+                          fontFamily: "Georgia, serif",
+                          fontStyle: "italic",
+                          fontWeight: 400,
+                          color: "#E50914",
+                        }}
+                      >
+                        Saif
+                      </span>{" "}
+                      — an AI automation engineer who builds systems{" "}
+                      <span
+                        style={{
+                          backgroundColor: "#E50914",
+                          color: "#FFFFFF",
+                          padding: "0 10px",
+                          display: "inline-block",
+                        }}
+                      >
                         end to end.
                       </span>
                     </div>
                   </div>
+
+                  <div
+                    style={{
+                      height: 1,
+                      width: "100%",
+                      backgroundColor: "#ECEAE4",
+                      opacity: interpolate(enterT, [0.35, 0.75], [1, 0], clamp),
+                    }}
+                  />
+
+                  {/* Subtle glass-lens refraction sweep (mockup-device-3d) */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      pointerEvents: "none",
+                      opacity: flareOp,
+                      background: `radial-gradient(ellipse 36% 65% at ${flareX}% 30%, rgba(255,255,255,0.68) 0%, transparent 70%)`,
+                    }}
+                  />
                 </div>
               </div>
             </div>
 
-            {/* Precision milled silver MacBook Pro unibody base deck */}
+            {/* Machined silver aluminum unibody base deck */}
             <div
               style={{
                 position: "relative",
-                margin: "0 -54px",
-                height: 20,
+                margin: "0 -58px",
+                height: 22,
                 background:
-                  "linear-gradient(180deg, #E6E7EB 0%, #C7CBD2 52%, #9EA3AC 100%)",
-                borderRadius: "4px 4px 18px 18px",
-                boxShadow: "0 22px 44px rgba(17,17,17,0.16)",
-                opacity: interpolate(enterT, [0, 0.35], [1, 0], clamp),
+                  "linear-gradient(180deg, #E8E9ED 0%, #C8CCD4 52%, #9DA2AC 100%)",
+                borderRadius: "4px 4px 20px 20px",
+                boxShadow: "0 20px 38px rgba(17,17,17,0.16)",
+                opacity: deckFade,
               }}
             >
-              {/* Classic thumb-scoop notch */}
               <div
                 style={{
                   position: "absolute",
                   top: 0,
                   left: "50%",
                   transform: "translateX(-50%)",
-                  width: 118,
+                  width: 120,
                   height: 7,
-                  background: "linear-gradient(180deg, #AEB3BC 0%, #CBD0D7 100%)",
+                  background: "linear-gradient(180deg, #A9AEB7 0%, #CDD1D9 100%)",
                   borderBottomLeftRadius: 7,
                   borderBottomRightRadius: 7,
                 }}
               />
             </div>
+
+            {/* Ground mirror reflection (mockup-device-3d) */}
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: "calc(100% + 12px)",
+                height: 92,
+                background:
+                  "linear-gradient(180deg, rgba(17,17,17,0.12) 0%, rgba(17,17,17,0.03) 45%, transparent 100%)",
+                filter: "blur(10px)",
+                transform: "scaleX(1.06)",
+                opacity: deckFade * 0.65,
+                borderRadius: "50%",
+              }}
+            />
           </div>
         </AbsoluteFill>
       )}
 
-      {/* Seamless #FFFFFF dissolve matching Section 01 */}
+      {/* Exact pure #FFFFFF match-cut directly into Section 01 */}
       <AbsoluteFill
         style={{
           backgroundColor: "#FFFFFF",
-          opacity: whiteout,
+          opacity: handoffOp,
           pointerEvents: "none",
         }}
       />
