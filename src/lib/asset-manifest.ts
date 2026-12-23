@@ -18,7 +18,7 @@ export const ASSET_MANIFEST = {
     framePath: (index: number) =>
       `/images/hero-frames/frame_${String(index).padStart(3, "0")}.webp`,
     ariaLabel:
-      "Scroll-controlled continuous studio camera dolly featuring Saif Hossain behind a silver MacBook Pro",
+      "Scroll-controlled continuous camera orbit around Saif Hossain typing on a burgundy MacBook at a white desk, pushing into the glowing white screen",
   },
   resume: {
     src: null as string | null,

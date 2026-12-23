@@ -51,6 +51,7 @@ function drawCover(
 export function CinematicHero() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const canvasWrapRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const leftTextRef = useRef<HTMLDivElement | null>(null);
   const rightTextRef = useRef<HTMLDivElement | null>(null);
@@ -127,7 +128,7 @@ export function CinematicHero() {
       if (cancelled) return;
       const diff = targetFrameRef.current - displayFrameRef.current;
       if (Math.abs(diff) > 0.04) {
-        displayFrameRef.current += diff * 0.14;
+        displayFrameRef.current += diff * 0.16;
       } else {
         displayFrameRef.current = targetFrameRef.current;
       }
@@ -180,9 +181,9 @@ export function CinematicHero() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=175%",
+          end: "+=200%",
           pin: stage,
-          scrub: 0.45,
+          scrub: 0.35,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -194,29 +195,39 @@ export function CinematicHero() {
       if (leftTextRef.current) {
         tl.to(
           leftTextRef.current,
-          { opacity: 0, x: -40, ease: "power2.inOut", duration: 0.2 },
-          0.03
+          { opacity: 0, x: -42, ease: "power2.inOut", duration: 0.18 },
+          0.02
         );
       }
 
       if (rightTextRef.current) {
         tl.to(
           rightTextRef.current,
-          { opacity: 0, x: 40, ease: "power2.inOut", duration: 0.2 },
-          0.03
+          { opacity: 0, x: 42, ease: "power2.inOut", duration: 0.18 },
+          0.02
         );
       }
 
       if (cueRef.current) {
-        tl.to(cueRef.current, { opacity: 0, y: 10, duration: 0.1 }, 0);
+        tl.to(cueRef.current, { opacity: 0, y: 10, duration: 0.09 }, 0);
+      }
+
+      // Push subtly past the black laptop bezel on final frames so only pure glowing white fills the viewport
+      if (canvasWrapRef.current) {
+        tl.fromTo(
+          canvasWrapRef.current,
+          { scale: 1 },
+          { scale: 1.24, ease: "power2.in", duration: 0.16, transformOrigin: "50% 48%" },
+          0.84
+        );
       }
 
       if (dissolveRef.current) {
         tl.fromTo(
           dissolveRef.current,
           { opacity: 0 },
-          { opacity: 1, ease: "power2.inOut", duration: 0.08 },
-          0.92
+          { opacity: 1, ease: "power2.inOut", duration: 0.09 },
+          0.91
         );
       }
     }, section);
@@ -262,21 +273,27 @@ export function CinematicHero() {
         ref={stageRef}
         className="relative flex h-[100dvh] min-h-[580px] w-full items-center overflow-hidden bg-studio"
       >
-        {/* Instant frame-0 poster layer beneath Canvas */}
-        <img
-          src={ASSET_MANIFEST.heroVideo.poster ?? ASSET_MANIFEST.portrait.fallbackSrc}
-          alt={ASSET_MANIFEST.heroVideo.ariaLabel}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_45%]"
-        />
-
-        {/* Liquid-smooth 180-frame Canvas sequence */}
-        {isDesktop && !prefersReduced && (
-          <canvas
-            ref={canvasRef}
-            aria-label={ASSET_MANIFEST.heroVideo.ariaLabel}
-            className="pointer-events-none absolute inset-0 h-full w-full"
+        {/* Scale wrapper smoothly pushes past the laptop bezel into pure white on final scroll */}
+        <div
+          ref={canvasWrapRef}
+          className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+        >
+          {/* Instant frame-0 poster layer beneath Canvas */}
+          <img
+            src={ASSET_MANIFEST.heroVideo.poster ?? ASSET_MANIFEST.portrait.fallbackSrc}
+            alt={ASSET_MANIFEST.heroVideo.ariaLabel}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_45%]"
           />
-        )}
+
+          {/* Liquid-smooth 180-frame Canvas sequence from the real 10s camera-orbit video */}
+          {isDesktop && !prefersReduced && (
+            <canvas
+              ref={canvasRef}
+              aria-label={ASSET_MANIFEST.heroVideo.ariaLabel}
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            />
+          )}
+        </div>
 
         {/* Overlaid editorial split typography sitting cleanly in negative space */}
         <div className="relative z-10 mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-4 px-5 md:grid-cols-12 md:px-8 lg:px-12">
