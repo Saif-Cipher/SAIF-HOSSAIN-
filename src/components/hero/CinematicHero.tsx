@@ -263,32 +263,32 @@ export function CinematicHero() {
         )}
 
         {/* Overlaid editorial split typography matching the reference video */}
-        <div className="relative z-10 mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-8 px-6 md:grid-cols-12 md:px-10 lg:px-14">
-          <div ref={leftTextRef} className="hidden md:col-span-4 md:block">
-            <div className="mb-4 h-px w-8 bg-accent" aria-hidden="true" />
+        <div className="relative z-10 mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-4 px-5 md:grid-cols-12 md:px-8 lg:px-12">
+          <div ref={leftTextRef} className="hidden md:col-span-3 md:block">
+            <div className="mb-3 h-px w-8 bg-accent" aria-hidden="true" />
             <h1 className="text-ink">
-              <span className="type-display block text-[clamp(2.8rem,1.6rem+3.4vw,5.4rem)] leading-[0.94]">
+              <span className="type-display block text-[clamp(2.2rem,1.2rem+2.4vw,4.6rem)] leading-[0.94]">
                 {PROFILE.firstName}
               </span>
-              <span className="type-editorial-serif block text-accent text-[clamp(3.1rem,1.8rem+3.8vw,6rem)] leading-[0.96]">
+              <span className="type-editorial-serif block text-accent text-[clamp(2.45rem,1.35rem+2.7vw,5.1rem)] leading-[0.96]">
                 {PROFILE.lastName}.
               </span>
             </h1>
           </div>
 
-          <div className="hidden md:col-span-4 md:block" aria-hidden="true" />
+          <div className="hidden md:col-span-6 md:block" aria-hidden="true" />
 
           <div
             ref={rightTextRef}
-            className="hidden md:col-span-4 md:flex md:flex-col md:items-end md:text-right"
+            className="hidden md:col-span-3 md:flex md:flex-col md:items-end md:text-right"
           >
-            <p className="text-[clamp(1.25rem,0.95rem+0.9vw,1.9rem)] font-semibold tracking-[-0.03em] leading-[1.05] text-ink">
+            <p className="text-[clamp(1.05rem,0.8rem+0.8vw,1.7rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-ink">
               AI Automation
               <span className="type-editorial-serif block text-[1.15em] font-normal text-ink/85">
                 Engineer
               </span>
             </p>
-            <p className="mt-4 max-w-[260px] text-xs leading-[1.65] text-muted">
+            <p className="mt-3 max-w-[205px] text-[11px] leading-[1.6] text-muted lg:max-w-[230px] lg:text-xs">
               AI Workflow Engineer · AI Content Systems Developer.
               n8n, Vapi, Next.js, React, Tailwind CSS, Node.js.
             </p>
