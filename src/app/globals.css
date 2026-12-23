@@ -2,7 +2,7 @@
 
 @theme inline {
   --color-canvas: #ffffff;
-  --color-studio: #f3f2ee;
+  --color-studio: #eae9e5;
   --color-accent: #e50914;
   --color-ink: #111111;
   --color-surface: #f4f2ee;
@@ -18,7 +18,7 @@
 
 :root {
   --canvas: #ffffff;
-  --studio: #f3f2ee;
+  --studio: #eae9e5;
   --accent: #e50914;
   --ink: #111111;
   --surface: #f4f2ee;

@@ -77,7 +77,7 @@ export function IntroSection() {
       id="intro"
       ref={sectionRef}
       aria-labelledby="intro-heading"
-      className="relative bg-canvas pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-28"
+      className="relative bg-canvas pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div data-ink-block className="max-w-[1120px]">
