@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { EXPERIENCE_ENTRIES } from "@/data/experience";
+import { PROFILE } from "@/data/profile";
 import { EDITORIAL_EASE, ensureGsapRegistered } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -17,7 +18,6 @@ export function ExperienceSection() {
     if (!el) return;
 
     const ctx = gsap.context(() => {
-      // Growing vibrant red vertical timeline spine
       gsap.fromTo(
         "[data-spine-fill]",
         { scaleY: 0 },
@@ -34,33 +34,36 @@ export function ExperienceSection() {
         }
       );
 
-      // Outlined year fills with vibrant red as you scroll past
-      gsap.fromTo(
-        "[data-year-fill]",
-        { clipPath: "inset(0 100% 0 0)" },
-        {
-          clipPath: "inset(0 0% 0 0)",
-          duration: 1.1,
+      gsap.utils.toArray<HTMLElement>("[data-year-fill]").forEach((node) => {
+        gsap.fromTo(
+          node,
+          { clipPath: "inset(0 100% 0 0)" },
+          {
+            clipPath: "inset(0 0% 0 0)",
+            duration: 1.0,
+            ease: EDITORIAL_EASE,
+            scrollTrigger: {
+              trigger: node,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-journey-card]").forEach((card) => {
+        gsap.from(card, {
+          x: 24,
+          opacity: 0,
+          duration: 0.72,
           ease: EDITORIAL_EASE,
+          clearProps: "transform,opacity",
           scrollTrigger: {
-            trigger: "[data-year-wrap]",
-            start: "top 78%",
+            trigger: card,
+            start: "top 85%",
             once: true,
           },
-        }
-      );
-
-      gsap.from("[data-journey-card]", {
-        x: 28,
-        opacity: 0,
-        duration: 0.8,
-        ease: EDITORIAL_EASE,
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: "[data-journey-card]",
-          start: "top 82%",
-          once: true,
-        },
+        });
       });
     }, el);
 
@@ -87,9 +90,8 @@ export function ExperienceSection() {
 
         <div
           data-journey-list
-          className="relative mt-16 pl-7 sm:mt-20 sm:pl-12"
+          className="relative mt-16 space-y-20 pl-7 sm:mt-20 sm:space-y-24 sm:pl-12"
         >
-          {/* Red timeline spine */}
           <div
             aria-hidden="true"
             className="absolute bottom-0 left-1 top-2 w-[2px] bg-hairline"
@@ -98,43 +100,38 @@ export function ExperienceSection() {
           </div>
 
           {EXPERIENCE_ENTRIES.map((entry) => (
-            <article key={entry.company} className="space-y-8">
-              {/* Huge outlined year mark filling with red (matches reference video) */}
-              <div data-year-wrap className="relative inline-block">
+            <article key={`${entry.company}-${entry.period}`} className="space-y-6">
+              <div className="relative inline-block">
                 <p
                   aria-hidden="true"
-                  className="type-outline text-[clamp(3.2rem,1.8rem+6vw,7.4rem)] font-bold tracking-[-0.045em] leading-[0.95] select-none"
+                  className="type-outline text-[clamp(2.8rem,1.6rem+5.2vw,6.4rem)] font-bold tracking-[-0.045em] leading-[0.95] select-none"
                 >
-                  2025–Now
+                  {entry.yearMark}
                 </p>
                 <p
                   data-year-fill
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 text-[clamp(3.2rem,1.8rem+6vw,7.4rem)] font-bold tracking-[-0.045em] leading-[0.95] text-accent select-none"
+                  className="pointer-events-none absolute inset-0 text-[clamp(2.8rem,1.6rem+5.2vw,6.4rem)] font-bold tracking-[-0.045em] leading-[0.95] text-accent select-none"
                 >
-                  2025–Now
+                  {entry.yearMark}
                 </p>
-                <span className="sr-only">
-                  {entry.period}. {entry.periodNote}.
-                </span>
+                <span className="sr-only">{entry.period}</span>
               </div>
 
               <div
                 data-journey-card
-                className="grid grid-cols-1 gap-10 border-t border-hairline pt-8 lg:grid-cols-12"
+                className="grid grid-cols-1 gap-8 border-t border-hairline pt-7 lg:grid-cols-12"
               >
                 <div className="lg:col-span-4">
                   <p className="text-xs font-medium text-accent">{entry.period}</p>
-                  <p className="mt-1 text-xs text-muted">{entry.periodNote}</p>
-
-                  <h3 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-ink">
+                  <h3 className="mt-2.5 text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">
                     {entry.company}
                   </h3>
-                  <p className="mt-1 text-base font-medium text-muted">
+                  <p className="mt-1 text-sm font-medium text-muted sm:text-base">
                     {entry.role} · {entry.location}
                   </p>
 
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <ul className="mt-5 flex flex-wrap gap-2">
                     {entry.tools.map((tool) => (
                       <li
                         key={tool}
@@ -146,12 +143,12 @@ export function ExperienceSection() {
                   </ul>
                 </div>
 
-                <div className="space-y-8 lg:col-span-8">
-                  <p className="text-lg leading-[1.68] text-ink">
+                <div className="space-y-5 lg:col-span-8">
+                  <p className="text-lg leading-[1.65] text-ink">
                     {entry.summary}
                   </p>
 
-                  <ul className="space-y-3 text-[15px] leading-[1.65] text-ink/85">
+                  <ul className="space-y-2.5 text-[15px] leading-[1.65] text-ink/85">
                     {entry.responsibilities.map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <span
@@ -162,26 +159,87 @@ export function ExperienceSection() {
                       </li>
                     ))}
                   </ul>
-
-                  {/* Voicium strictly kept inside Autolinium internship context */}
-                  <div className="rounded-2xl border border-hairline bg-surface p-6 sm:p-8">
-                    <h4 className="text-xl font-bold tracking-[-0.02em] text-ink">
-                      {entry.voiciumContext.title}
-                    </h4>
-                    <p className="mt-3 text-[15px] leading-[1.68] text-muted">
-                      {entry.voiciumContext.description}
-                    </p>
-                    <p className="mt-4 text-xs text-muted">
-                      Products referenced in company context:{" "}
-                      <span className="font-medium text-ink">
-                        {entry.companyProductsReferenced.join(" · ")}
-                      </span>
-                    </p>
-                  </div>
                 </div>
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Education, Certifications, Leadership & Languages */}
+        <div className="mt-28 grid grid-cols-1 gap-16 border-t border-hairline pt-20 lg:grid-cols-12">
+          {/* Education (#5 confirmed from CV) */}
+          <div className="lg:col-span-7">
+            <h2 className="type-display text-ink text-[clamp(2rem,1.4rem+2.2vw,3.4rem)]">
+              Education
+            </h2>
+            <ul className="mt-8 divide-y divide-hairline border-t border-hairline">
+              {PROFILE.education.map((edu) => (
+                <li
+                  key={edu.degree}
+                  className="flex flex-col justify-between gap-2 py-6 sm:flex-row sm:items-baseline"
+                >
+                  <div>
+                    <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">
+                      {edu.degree}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">
+                      {edu.institution} · {edu.meta}
+                    </p>
+                  </div>
+                  <span className="type-index shrink-0 text-accent">
+                    {edu.period}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Certifications & Leadership / Languages */}
+          <div className="space-y-12 lg:col-span-5">
+            <div>
+              <h2 className="type-display text-ink text-[clamp(2rem,1.4rem+2.2vw,3.4rem)]">
+                Certifications
+              </h2>
+              <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {PROFILE.certifications.map((cert) => (
+                  <li
+                    key={`${cert.issuer}-${cert.title}`}
+                    className="rounded-2xl border border-hairline bg-surface p-4"
+                  >
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+                      {cert.issuer}
+                    </span>
+                    <span className="mt-1.5 block text-sm font-medium leading-snug text-ink">
+                      {cert.title}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 border-t border-hairline pt-8 sm:grid-cols-2">
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-ink">
+                  Leadership
+                </h3>
+                <ul className="mt-3 space-y-2 text-sm leading-[1.55] text-muted">
+                  {PROFILE.leadership.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-ink">
+                  Languages
+                </h3>
+                <ul className="mt-3 space-y-2 text-sm leading-[1.55] text-muted">
+                  {PROFILE.languages.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

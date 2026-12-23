@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS, type ProjectCategory, type ProjectItem } from "@/data/projects";
-import { cn, formatIndex } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { ProjectDialog } from "./ProjectDialog";
 
 type FilterValue = "all" | ProjectCategory;
@@ -202,10 +202,7 @@ export function SelectedWorkSection() {
                   <div className="flex h-full flex-col justify-between gap-6 lg:col-span-5">
                     <div>
                       <div className="flex items-center gap-4">
-                        <span className={cn("type-index tabular-nums", skin.index)}>
-                          {formatIndex(project.order, PROJECTS.length)}
-                        </span>
-                        <span className={cn("text-xs", skin.muted)}>
+                        <span className={cn("text-xs font-medium", skin.muted)}>
                           {project.statusLabel}
                         </span>
                       </div>

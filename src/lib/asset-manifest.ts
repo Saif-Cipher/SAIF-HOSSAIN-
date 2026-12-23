@@ -14,11 +14,11 @@ export const ASSET_MANIFEST = {
   heroVideo: {
     src: "/videos/hero-intro.mp4" as string | null,
     poster: "/images/hero-poster.webp" as string | null,
-    frameCount: 120,
+    frameCount: 180,
     framePath: (index: number) =>
       `/images/hero-frames/frame_${String(index).padStart(3, "0")}.webp`,
     ariaLabel:
-      "Scroll-controlled studio camera orbit featuring Saif Hossain at a white desk with a matte crimson red laptop",
+      "Scroll-controlled continuous studio camera dolly featuring Saif Hossain behind a silver MacBook Pro",
   },
   resume: {
     src: null as string | null,

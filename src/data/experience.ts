@@ -1,49 +1,74 @@
 export interface ExperienceEntry {
+  yearMark: string;
   company: string;
   location: string;
   role: string;
   period: string;
-  periodNote: string;
   summary: string;
   responsibilities: string[];
   tools: string[];
-  companyProductsReferenced: string[];
-  voiciumContext: {
-    title: string;
-    description: string;
-    tools: string[];
-  };
 }
 
 /**
- * Only verified employment history from Saif_Hossain_Portfolio_Website_Master_Info.txt.
- * Voicium is kept inside the Autolinium experience context, not added to the
- * 7-item automation project gallery.
+ * Verified work history updated from Saif Hossain's CV + master reference.
+ * Unconfirmed percentages/volume stats are omitted until explicitly verified.
+ * Voicium context block removed per user feedback.
  */
 export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   {
+    yearMark: "2025–26",
     company: "Autolinium Ltd.",
-    location: "Chattogram",
+    location: "Remote",
     role: "AI Automation Intern",
-    period: "Started 1 December 2025",
-    periodNote: "Exact end date & final duration to be verified",
+    period: "Dec 2025 – Apr 2026",
     summary:
-      "Worked across AI workflow initiatives and creative marketing deliverables at Autolinium Ltd., gaining practical exposure to voice-agent automation, workflow integrations, and product-focused content production.",
+      "Worked across AI workflow initiatives, voice-agent automation, and creative marketing deliverables at Autolinium Ltd.",
     responsibilities: [
-      "Worked around AI automation and workflow-related projects.",
-      "Contributed to the Voicium AI voice-agent workflow context.",
-      "Worked with tools associated with voice-agent automation including n8n, Vapi, Twilio, Google Sheets, and Airtable.",
-      "Created marketing and promotional video content for company communication.",
-      "Contributed to branding and creative content tasks.",
-      "Worked on scripts, SEO-oriented blog content, carousel content, and product-related documentation.",
+      "Built n8n workflows streamlining manual handoffs and connecting internal tools.",
+      "Worked with voice-agent automation tooling including Vapi, Twilio, Google Sheets, and Airtable.",
+      "Created marketing and promotional video content for social media and product communication.",
+      "Contributed to scripts, SEO-oriented blog content, carousel content, and product documentation.",
     ],
     tools: ["n8n", "Vapi", "Twilio", "Google Sheets", "Airtable"],
-    companyProductsReferenced: ["Voicium", "SUPPLYWEAVE", "AUTOPOS", "FlexQuiz"],
-    voiciumContext: {
-      title: "Voicium — Related Work Context",
-      description:
-        "An AI voice-agent workflow discussed in connection with Autolinium Ltd. The workflow connected a Vapi voice agent with n8n and telephony/data tools such as Twilio, Google Sheets, and Airtable to support automated business calls, lead qualification, and passing lead information into structured records.",
-      tools: ["Vapi", "n8n", "Twilio", "Google Sheets", "Airtable"],
-    },
+  },
+  {
+    yearMark: "2024",
+    company: "Skillseraa & Univ. of Dhaka",
+    location: "Part-time",
+    role: "AI Instructor — Generative AI for Academics",
+    period: "2024",
+    summary:
+      "Taught practical generative AI workflows tailored to university students and faculty.",
+    responsibilities: [
+      "Delivered instruction on prompt engineering, text-to-video creation, and AI academic workflows.",
+    ],
+    tools: ["Prompt Engineering", "Generative AI", "Text-to-Video"],
+  },
+  {
+    yearMark: "2023–Now",
+    company: "@rig_and_code",
+    location: "Instagram",
+    role: "Content Creator & Channel Manager",
+    period: "2023 – Present",
+    summary:
+      "Independent short-form tech and AI channel focused on structured scripting and retention editing.",
+    responsibilities: [
+      "Produce hook-first 15–60s Reels on tech and AI tools, refining formats and CTAs from retention analytics.",
+    ],
+    tools: ["Reels", "Scriptwriting", "Retention Analytics", "AI Tools"],
+  },
+  {
+    yearMark: "2022–Now",
+    company: "Freelance",
+    location: "Remote",
+    role: "AI Commercial Content Developer",
+    period: "2022 – Present",
+    summary:
+      "Commercial video production and AI-assisted content workflows for SaaS, e-commerce, and real estate brands.",
+    responsibilities: [
+      "Produced commercial videos, ads, Reels, and Shorts using Adobe Premiere Pro and After Effects.",
+      "Integrated AI video tools (Veo, Kling, Runway, Midjourney, Sora) across short-form delivery workflows.",
+    ],
+    tools: ["Premiere Pro", "After Effects", "Veo", "Kling", "Runway", "Midjourney", "Sora"],
   },
 ];

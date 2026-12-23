@@ -4,6 +4,18 @@ export interface ProfileLink {
   note?: string;
 }
 
+export interface EducationEntry {
+  degree: string;
+  institution: string;
+  period: string;
+  meta: string;
+}
+
+export interface CertificationEntry {
+  issuer: string;
+  title: string;
+}
+
 export const PROFILE = {
   name: "Saif Hossain",
   firstName: "Saif",
@@ -71,7 +83,50 @@ export const PROFILE = {
       ],
     },
   ],
+  education: [
+    {
+      degree: "Bachelor of Social Science (BSS) in Political Science",
+      institution: "University of Chittagong",
+      period: "2022 – Present",
+      meta: "Chattogram, Bangladesh · 4th Year",
+    },
+    {
+      degree: "Higher Secondary Certificate (HSC)",
+      institution: "Hajera Taju Degree College",
+      period: "2022",
+      meta: "Chattogram, Bangladesh · GPA: 4.92 / 5.00",
+    },
+    {
+      degree: "Secondary School Certificate (SSC)",
+      institution: "Chittagong Cantonment Public College",
+      period: "2020",
+      meta: "Chattogram, Bangladesh · GPA: 4.89 / 5.00",
+    },
+  ] satisfies EducationEntry[],
+  certifications: [
+    { issuer: "Anthropic", title: "Claude Code 101 · MCP Advanced" },
+    { issuer: "Hugging Face", title: "AI Agents Certificate" },
+    { issuer: "Google", title: "GenAI Intro (Skill Badge)" },
+    { issuer: "Autolinium & Cursa", title: "AI Automation (n8n, ChatGPT API)" },
+    { issuer: "Simplilearn", title: "Prompt Engineering" },
+    { issuer: "Udemy", title: "Canva Design Masterclass" },
+  ] satisfies CertificationEntry[],
+  leadership: [
+    "Organizing Secretary, Hatiya Student Forum",
+    "Member, Ek Takay Shikkha (education initiative)",
+  ],
+  languages: ["Bangla (Native)", "English (Fluent)", "Hindi (Basic)"],
   verifiedLinks: [
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/saif-hossain-845525380",
+      note: "Professional profile",
+    },
+    {
+      label: "Instagram — @rig_and_code",
+      href: "https://instagram.com/rig_and_code",
+      note: "Tech & AI Reels",
+    },
     {
       label: "Live Portfolio",
       href: "https://saifportfolio-nine.vercel.app/",
@@ -83,14 +138,14 @@ export const PROFILE = {
       note: "Public repository",
     },
     {
+      label: "NeoCut Digital",
+      href: "https://neocutdigital.vercel.app/",
+      note: "Creative video & content agency",
+    },
+    {
       label: "Time and Tide",
       href: "https://t-ime-tide.vercel.app/",
       note: "Watch e-commerce concept",
-    },
-    {
-      label: "NeoCut Digital",
-      href: "https://neocutdigital.vercel.app/",
-      note: "Creative agency website",
     },
     {
       label: "Sumeri",
@@ -103,8 +158,6 @@ export const PROFILE = {
       note: "Enterprise application",
     },
   ] satisfies ProfileLink[],
-  // Direct email / phone / LinkedIn are intentionally omitted because they are
-  // not confirmed in the supplied reference TXT files.
-  contactEmail: null as string | null,
+  contactEmail: "saifhossain153@gmail.com" as string | null,
   location: "Chattogram, Bangladesh",
 } as const;

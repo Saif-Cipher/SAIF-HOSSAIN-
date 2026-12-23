@@ -44,6 +44,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "Supabase", iconKey: "siSupabase" },
       { name: "Airtable", iconKey: "siAirtable" },
       { name: "Google Sheets", iconKey: "siGooglesheets" },
+      { name: "Google Workspace" },
+      { name: "Notion", iconKey: "siNotion" },
       { name: "Twilio" },
     ],
   },
@@ -53,8 +55,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { name: "n8n", iconKey: "siN8n" },
       { name: "Make.com", iconKey: "siMake" },
+      { name: "Zapier", iconKey: "siZapier" },
       { name: "Vapi" },
-      { name: "ChatGPT", iconKey: "siOpenai" },
+      { name: "ChatGPT / API", iconKey: "siOpenai" },
       { name: "Claude", iconKey: "siAnthropic" },
       { name: "Gemini", iconKey: "siGooglegemini" },
       { name: "Ollama", iconKey: "siOllama" },
@@ -84,7 +87,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "Adobe After Effects" },
       { name: "CapCut" },
       { name: "Filmora" },
-      { name: "Canva" },
+      { name: "Canva Pro" },
     ],
   },
 ];

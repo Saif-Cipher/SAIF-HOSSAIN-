@@ -13,6 +13,7 @@ import {
   siN8n,
   siNextdotjs,
   siNodedotjs,
+  siNotion,
   siOllama,
   siOpenai,
   siPydantic,
@@ -20,6 +21,7 @@ import {
   siSupabase,
   siTailwindcss,
   siVercel,
+  siZapier,
   type SimpleIcon,
 } from "simple-icons";
 
@@ -38,6 +40,7 @@ const ICON_MAP: Record<string, SimpleIcon> = {
   siN8n,
   siNextdotjs,
   siNodedotjs,
+  siNotion,
   siOllama,
   siOpenai,
   siPydantic,
@@ -45,6 +48,7 @@ const ICON_MAP: Record<string, SimpleIcon> = {
   siSupabase,
   siTailwindcss,
   siVercel,
+  siZapier,
 };
 
 interface SkillIconProps {

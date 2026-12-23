@@ -42,13 +42,11 @@ function drawCover(
 }
 
 /**
- * Apple-style scroll-controlled 120-frame Canvas hero driven by the
- * Remotion-rendered 8s camera-orbit MP4 (public/videos/hero-intro.mp4).
+ * Liquid-smooth scroll-controlled Canvas Silver MacBook Pro sequence.
  *
- * Why Canvas image sequence:
- *   - 120 WebP frames total only ~1.77 MB (15 KB/frame)
- *   - Zero HTTP 206 byte-range stalls, zero video.currentTime seek locks
- *   - Instantaneous 60fps forward AND reverse scrubbing on every browser
+ * Uses continuous `requestAnimationFrame` inertia lerping (`display += (target - display) * 0.14`)
+ * over 180 crisp WebP frames rendered from the single-shot Remotion composition
+ * so even notched mouse-wheel scrolling glides like a cinema gimbal with zero jumps.
  */
 export function CinematicHero() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -62,7 +60,9 @@ export function CinematicHero() {
   const framesRef = useRef<Array<HTMLImageElement | null>>(
     new Array(FRAME_COUNT).fill(null)
   );
-  const currentFrameRef = useRef<number>(0);
+  const targetFrameRef = useRef<number>(0);
+  const displayFrameRef = useRef<number>(0);
+  const lastDrawnRef = useRef<number>(-1);
 
   const [isDesktop, setIsDesktop] = useState(true);
   const prefersReduced = useReducedMotion();
@@ -75,7 +75,6 @@ export function CinematicHero() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Preload 120 compressed WebP frames & draw synchronously to Canvas
   useEffect(() => {
     if (!isDesktop || prefersReduced) return;
     const canvas = canvasRef.current;
@@ -84,25 +83,29 @@ export function CinematicHero() {
     if (!ctx) return;
 
     let cancelled = false;
+    let rafId = 0;
 
     const findNearestLoaded = (idx: number): HTMLImageElement | null => {
       const list = framesRef.current;
       if (list[idx]?.complete && list[idx]!.naturalWidth > 0) return list[idx];
       for (let d = 1; d < FRAME_COUNT; d++) {
-        const back = idx - d;
-        if (back >= 0 && list[back]?.complete && list[back]!.naturalWidth > 0) {
-          return list[back];
+        if (idx - d >= 0 && list[idx - d]?.complete && list[idx - d]!.naturalWidth > 0) {
+          return list[idx - d];
         }
-        const fwd = idx + d;
-        if (fwd < FRAME_COUNT && list[fwd]?.complete && list[fwd]!.naturalWidth > 0) {
-          return list[fwd];
+        if (
+          idx + d < FRAME_COUNT &&
+          list[idx + d]?.complete &&
+          list[idx + d]!.naturalWidth > 0
+        ) {
+          return list[idx + d];
         }
       }
       return null;
     };
 
-    const renderFrame = (idx: number) => {
+    const renderFrame = (idx: number, force = false) => {
       if (cancelled) return;
+      if (!force && idx === lastDrawnRef.current) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cssW = canvas.clientWidth || window.innerWidth;
       const cssH = canvas.clientHeight || window.innerHeight;
@@ -113,11 +116,31 @@ export function CinematicHero() {
         canvas.height = targetH;
       }
       const img = findNearestLoaded(idx);
-      if (img) drawCover(ctx, img, targetW, targetH);
+      if (img) {
+        drawCover(ctx, img, targetW, targetH);
+        lastDrawnRef.current = idx;
+      }
     };
 
-    // Load frame 1 immediately, then load remaining 119 frames in priority order
-    // (every 6th frame first so coarse orbit works instantly even on slow links, then fill gaps!)
+    // Inertia rAF loop: turns discrete mouse-wheel ticks into silky-smooth film motion
+    const tick = () => {
+      if (cancelled) return;
+      const diff = targetFrameRef.current - displayFrameRef.current;
+      if (Math.abs(diff) > 0.04) {
+        displayFrameRef.current += diff * 0.14;
+      } else {
+        displayFrameRef.current = targetFrameRef.current;
+      }
+      const idx = Math.min(
+        FRAME_COUNT - 1,
+        Math.max(0, Math.round(displayFrameRef.current))
+      );
+      renderFrame(idx);
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+
+    // Progressive priority preload (frame 0 -> every 6th frame -> all remaining frames)
     const order: number[] = [0];
     for (let i = 6; i < FRAME_COUNT; i += 6) order.push(i);
     for (let i = 0; i < FRAME_COUNT; i++) {
@@ -132,15 +155,13 @@ export function CinematicHero() {
       img.onload = () => {
         if (cancelled) return;
         framesRef.current[idx] = img;
-        if (idx === 0 && currentFrameRef.current === 0) {
-          renderFrame(0);
-        } else if (Math.abs(idx - currentFrameRef.current) <= 2) {
-          renderFrame(currentFrameRef.current);
+        if (idx === 0 && lastDrawnRef.current === -1) {
+          renderFrame(0, true);
         }
       };
     });
 
-    const onResize = () => renderFrame(currentFrameRef.current);
+    const onResize = () => renderFrame(Math.round(displayFrameRef.current), true);
     window.addEventListener("resize", onResize, { passive: true });
 
     ensureGsapRegistered();
@@ -149,6 +170,7 @@ export function CinematicHero() {
     if (!section || !stage) {
       return () => {
         cancelled = true;
+        window.cancelAnimationFrame(rafId);
         window.removeEventListener("resize", onResize);
       };
     }
@@ -158,20 +180,13 @@ export function CinematicHero() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=145%",
+          end: "+=175%",
           pin: stage,
-          scrub: true,
+          scrub: 0.45,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            const idx = Math.min(
-              FRAME_COUNT - 1,
-              Math.max(0, Math.round(self.progress * (FRAME_COUNT - 1)))
-            );
-            if (idx !== currentFrameRef.current) {
-              currentFrameRef.current = idx;
-              renderFrame(idx);
-            }
+            targetFrameRef.current = self.progress * (FRAME_COUNT - 1);
           },
         },
       });
@@ -179,21 +194,21 @@ export function CinematicHero() {
       if (leftTextRef.current) {
         tl.to(
           leftTextRef.current,
-          { opacity: 0, x: -40, ease: "power2.inOut", duration: 0.24 },
-          0.04
+          { opacity: 0, x: -40, ease: "power2.inOut", duration: 0.2 },
+          0.03
         );
       }
 
       if (rightTextRef.current) {
         tl.to(
           rightTextRef.current,
-          { opacity: 0, x: 40, ease: "power2.inOut", duration: 0.24 },
-          0.04
+          { opacity: 0, x: 40, ease: "power2.inOut", duration: 0.2 },
+          0.03
         );
       }
 
       if (cueRef.current) {
-        tl.to(cueRef.current, { opacity: 0, y: 10, duration: 0.12 }, 0);
+        tl.to(cueRef.current, { opacity: 0, y: 10, duration: 0.1 }, 0);
       }
 
       if (dissolveRef.current) {
@@ -219,7 +234,7 @@ export function CinematicHero() {
 
     const refresh = () => {
       ScrollTrigger.refresh();
-      renderFrame(currentFrameRef.current);
+      renderFrame(Math.round(displayFrameRef.current), true);
       handleHashScroll();
     };
     window.addEventListener("load", refresh);
@@ -229,6 +244,7 @@ export function CinematicHero() {
 
     return () => {
       cancelled = true;
+      window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", refresh);
       gsapCtx.revert();
@@ -246,14 +262,14 @@ export function CinematicHero() {
         ref={stageRef}
         className="relative flex h-[100dvh] min-h-[580px] w-full items-center overflow-hidden bg-studio"
       >
-        {/* Instant frame-0 poster layer beneath Canvas so first paint is immediate */}
+        {/* Instant frame-0 poster layer beneath Canvas */}
         <img
           src={ASSET_MANIFEST.heroVideo.poster ?? ASSET_MANIFEST.portrait.fallbackSrc}
           alt={ASSET_MANIFEST.heroVideo.ariaLabel}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_45%]"
         />
 
-        {/* Scroll-controlled 120-frame Canvas sequence (zero seek stalls, instant reverse!) */}
+        {/* Liquid-smooth 180-frame Canvas sequence */}
         {isDesktop && !prefersReduced && (
           <canvas
             ref={canvasRef}
@@ -262,7 +278,7 @@ export function CinematicHero() {
           />
         )}
 
-        {/* Overlaid editorial split typography matching the reference video */}
+        {/* Overlaid editorial split typography sitting cleanly in negative space */}
         <div className="relative z-10 mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-4 px-5 md:grid-cols-12 md:px-8 lg:px-12">
           <div ref={leftTextRef} className="hidden md:col-span-3 md:block">
             <div className="mb-3 h-px w-8 bg-accent" aria-hidden="true" />
