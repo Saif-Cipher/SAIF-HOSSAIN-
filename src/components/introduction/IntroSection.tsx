@@ -39,17 +39,34 @@ export function IntroSection() {
       const words = gsap.utils.toArray<HTMLElement>("[data-ink-word]");
       if (words.length > 0) {
         gsap.fromTo(
-          words,
-          { opacity: 0.22 },
+          "[data-ink-block]",
+          { filter: "blur(10px)", opacity: 0.35, y: 24 },
           {
+            filter: "blur(0px)",
             opacity: 1,
-            stagger: 0.08,
+            y: 0,
             ease: "none",
             scrollTrigger: {
               trigger: "[data-ink-block]",
-              start: "top 82%",
-              end: "bottom 55%",
+              start: "top 95%",
+              end: "top 48%",
               scrub: 0.4,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          words,
+          { opacity: 0.25 },
+          {
+            opacity: 1,
+            stagger: 0.06,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "[data-ink-block]",
+              start: "top 86%",
+              end: "bottom 58%",
+              scrub: 0.35,
             },
           }
         );
