@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
-    unoptimized: false,
+    // Serve local 1920x1080 WebP posters and portrait directly without proxy bottleneck
+    unoptimized: true,
   },
   poweredByHeader: false,
 };

@@ -1,27 +1,21 @@
 /**
  * Centralized asset manifest for Saif Hossain's portfolio.
- * Reflects Phase 1 audit documented in ASSET_MAPPING.md.
- *
- * Drop-in activation:
- * - Portrait: add `public/images/saif-portrait.webp` and set `portrait.src`.
- * - 8s Hero video: add `public/videos/hero-intro.mp4` (and optional poster)
- *   and set `heroVideo.src`.
- * - Resume PDF: add `public/resume/Saif-Hossain-Resume.pdf` and set
- *   `resume.src`.
+ * Updated with supplied portrait photo and Remotion-rendered scroll-synced hero video.
  */
 
 export const ASSET_MANIFEST = {
   portrait: {
-    src: null as string | null,
-    alt: "Portrait of Saif Hossain",
-    width: 900,
-    height: 1125,
+    src: "/images/saif-portrait.webp" as string | null,
+    fallbackSrc: "/images/saif-portrait.jpg",
+    alt: "Portrait of Saif Hossain wearing a navy blazer, white shirt, and glasses",
+    width: 771,
+    height: 1024,
   },
   heroVideo: {
-    src: null as string | null,
-    poster: null as string | null,
+    src: "/videos/hero-intro.mp4" as string | null,
+    poster: "/images/hero-poster.webp" as string | null,
     ariaLabel:
-      "Cinematic introduction sequence of Saif Hossain typing on a silver MacBook at a white desk",
+      "Scroll-controlled studio introduction sequence featuring Saif Hossain",
   },
   resume: {
     src: null as string | null,

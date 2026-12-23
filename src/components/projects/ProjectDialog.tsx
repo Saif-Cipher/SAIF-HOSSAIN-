@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
@@ -150,13 +149,10 @@ export function ProjectDialog({
                 project.lightPoster && "border border-hairline"
               )}
             >
-              <Image
+              <img
                 src={project.thumbnail}
                 alt={project.alt}
-                fill
-                sizes="(max-width: 1040px) 100vw, 1000px"
-                className="object-cover"
-                priority
+                className="h-full w-full object-cover"
               />
             </div>
             <p className="mt-3 text-xs text-muted">{project.artworkNote}</p>

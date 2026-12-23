@@ -1,110 +1,181 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { PROFILE } from "@/data/profile";
 import { ASSET_MANIFEST } from "@/lib/asset-manifest";
+import { EDITORIAL_EASE, ensureGsapRegistered } from "@/lib/animations";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function AboutSection() {
-  const portraitSrc = ASSET_MANIFEST.portrait.src;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    ensureGsapRegistered();
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      // Giant faint outlined name drifting behind section
+      gsap.to("[data-about-bg-name]", {
+        xPercent: -10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+
+      // Portrait slit-reveal: opens from a thin vertical slit while zooming & straightening
+      gsap.fromTo(
+        "[data-portrait-clip]",
+        { clipPath: "inset(0 36% 0 36%)", scale: 1.12, rotate: -1.8 },
+        {
+          clipPath: "inset(0 0% 0 0%)",
+          scale: 1,
+          rotate: 0,
+          duration: 1.05,
+          ease: EDITORIAL_EASE,
+          scrollTrigger: {
+            trigger: "[data-portrait-wrap]",
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+
+      // Vibrant red offset frame slides out behind portrait
+      gsap.fromTo(
+        "[data-portrait-frame]",
+        { x: 0, y: 0, opacity: 0 },
+        {
+          x: 18,
+          y: 18,
+          opacity: 1,
+          duration: 0.9,
+          delay: 0.15,
+          ease: EDITORIAL_EASE,
+          scrollTrigger: {
+            trigger: "[data-portrait-wrap]",
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+
+      // Divider lines draw themselves in
+      gsap.utils.toArray<HTMLElement>("[data-draw-rule]").forEach((rule) => {
+        gsap.fromTo(
+          rule,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            transformOrigin: "left center",
+            duration: 0.85,
+            ease: EDITORIAL_EASE,
+            scrollTrigger: {
+              trigger: rule,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [prefersReduced]);
 
   return (
     <section
       id="about"
+      ref={sectionRef}
       aria-labelledby="about-heading"
-      className="border-t border-hairline bg-surface py-24 sm:py-32"
+      className="relative overflow-hidden bg-canvas py-24 sm:py-32 lg:py-40"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 lg:items-start">
-          {/* Portrait plate — uses actual portrait once supplied; editorial monogram until then (no fake/AI portrait) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
-            {portraitSrc ? (
-              <figure className="max-w-[460px]">
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden border border-hairline bg-canvas">
-                  <Image
-                    src={portraitSrc}
-                    alt={ASSET_MANIFEST.portrait.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 460px"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="type-index mt-3 text-muted">
-                  Saif Hossain — {PROFILE.location}
-                </figcaption>
+      {/* Giant faint outlined background name drifting softly */}
+      <div
+        data-about-bg-name
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 left-0 whitespace-nowrap text-[clamp(5.5rem,3rem+11vw,14rem)] font-bold tracking-[-0.04em] leading-none opacity-45 select-none"
+      >
+        <span className="type-outline">Saif Hossain · Saif Hossain · </span>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Portrait with slit reveal & crimson backing frame */}
+          <div className="lg:col-span-5" data-portrait-wrap>
+            <div className="relative mx-auto max-w-[440px]">
+              <div
+                data-portrait-frame
+                aria-hidden="true"
+                className="absolute inset-0 bg-accent"
+              />
+              <figure
+                data-portrait-clip
+                className="relative aspect-[3/4] w-full overflow-hidden bg-surface shadow-xl"
+              >
+                <img
+                  src={ASSET_MANIFEST.portrait.src ?? ASSET_MANIFEST.portrait.fallbackSrc}
+                  alt={ASSET_MANIFEST.portrait.alt}
+                  className="h-full w-full object-cover object-[50%_18%]"
+                />
               </figure>
-            ) : (
-              <div className="flex aspect-[4/3.6] max-w-[460px] w-full flex-col justify-between border border-ink/15 bg-canvas p-7 sm:p-9">
-                <div className="flex items-center justify-between">
-                  <span className="type-index text-muted">Portrait Frame</span>
-                  <span className="type-index text-accent">SH · 01</span>
-                </div>
-
-                <div className="my-auto text-center">
-                  <p
-                    className="type-display text-ink select-none text-[clamp(4.6rem,3.6rem+3.5vw,7.4rem)] leading-none"
-                    aria-hidden="true"
-                  >
-                    {PROFILE.monogram}
-                    <span className="text-accent">.</span>
-                  </p>
-                  <p className="type-hand mt-3 text-2xl -rotate-2">
-                    automation · web · film
-                  </p>
-                </div>
-
-                <div className="border-t border-hairline pt-4">
-                  <p className="type-index text-[11px] text-muted">
-                    Supplied portrait pending · {PROFILE.location}
-                  </p>
-                </div>
-              </div>
-            )}
+            </div>
           </div>
 
           {/* Editorial bio */}
-          <div className="lg:col-span-7 lg:pl-6">
-            <p className="type-index text-muted">03 / About</p>
+          <div className="lg:col-span-7 lg:pl-4">
             <h2
               id="about-heading"
-              className="type-display mt-3 text-ink text-[clamp(2.2rem,1.4rem+3vw,4.25rem)] leading-[1.02]"
+              className="type-display text-ink text-[clamp(2.3rem,1.4rem+3.2vw,4.6rem)] leading-[1.01]"
             >
-              Systems thinking,{" "}
+              From the{" "}
               <span className="type-editorial-serif font-normal text-accent">
-                editorial craft
+                workflow
               </span>
-              .
+              <span className="block">to the last pixel.</span>
             </h2>
 
-            <p className="mt-8 max-w-[62ch] text-xl leading-[1.55] tracking-[-0.015em] text-ink">
+            <div data-draw-rule className="my-8 h-px w-full bg-hairline" />
+
+            <p className="max-w-[60ch] text-lg leading-[1.68] text-ink sm:text-xl">
               {PROFILE.aboutFirstPerson}
             </p>
 
-            <p className="mt-6 max-w-[62ch] text-base leading-[1.75] text-muted">
+            <p className="mt-5 max-w-[60ch] text-[15px] leading-[1.78] text-muted">
               {PROFILE.aboutDetails}
             </p>
 
-            <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-hairline pt-8 sm:grid-cols-2">
+            <div data-draw-rule className="my-8 h-px w-full bg-hairline" />
+
+            <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <dt className="type-index text-muted">Base</dt>
-                <dd className="mt-1.5 text-base font-medium text-ink">
+                <dd className="mt-1.5 text-base font-semibold text-ink">
                   {PROFILE.location}
                 </dd>
               </div>
               <div>
-                <dt className="type-index text-muted">Primary Focus</dt>
-                <dd className="mt-1.5 text-base font-medium text-ink">
+                <dt className="type-index text-muted">Core Discipline</dt>
+                <dd className="mt-1.5 text-base font-semibold text-ink">
                   AI Automation &amp; Workflow Engineering
                 </dd>
               </div>
               <div>
-                <dt className="type-index text-muted">Additional Practice</dt>
-                <dd className="mt-1.5 text-base font-medium text-ink">
-                  Web Development &amp; Video Production
+                <dt className="type-index text-muted">Creative Side</dt>
+                <dd className="mt-1.5 text-base font-semibold text-ink">
+                  Web Experiences &amp; Video Production
                 </dd>
               </div>
               <div>
-                <dt className="type-index text-muted">Documented Works</dt>
-                <dd className="mt-1.5 text-base font-medium text-ink">
+                <dt className="type-index text-muted">Portfolio Scope</dt>
+                <dd className="mt-1.5 text-base font-semibold text-ink">
                   7 Automation · 4 Web · 8 Video Categories
                 </dd>
               </div>

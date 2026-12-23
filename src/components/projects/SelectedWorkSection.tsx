@@ -1,150 +1,86 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
-import gsap from "gsap";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import {
-  AUTOMATION_PROJECTS,
-  CATEGORY_META,
-  PROJECTS,
-  VIDEO_PROJECTS,
-  WEB_PROJECTS,
-  type ProjectItem,
-} from "@/data/projects";
-import { EDITORIAL_EASE, ensureGsapRegistered } from "@/lib/animations";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { PROJECTS, type ProjectCategory, type ProjectItem } from "@/data/projects";
 import { cn, formatIndex } from "@/lib/utils";
 import { ProjectDialog } from "./ProjectDialog";
 
-interface PosterButtonProps {
-  project: ProjectItem;
-  total: number;
-  onOpen: (project: ProjectItem) => void;
-  variant?: "feature" | "standard" | "compact";
-  className?: string;
-}
+type FilterValue = "all" | ProjectCategory;
 
-function PosterItem({
-  project,
-  total,
-  onOpen,
-  variant = "standard",
-  className,
-}: PosterButtonProps) {
-  return (
-    <article
-      data-work-reveal
-      className={cn("group flex flex-col", className)}
-    >
-      <button
-        type="button"
-        onClick={() => onOpen(project)}
-        className="poster-trigger block w-full text-left"
-        aria-label={`View project details for ${project.title}`}
-      >
-        <div
-          className={cn(
-            "poster-frame relative aspect-video w-full overflow-hidden bg-surface",
-            project.lightPoster && "border border-hairline"
-          )}
-        >
-          <Image
-            src={project.thumbnail}
-            alt={project.alt}
-            fill
-            sizes={
-              variant === "feature"
-                ? "(max-width: 1024px) 100vw, 1200px"
-                : variant === "compact"
-                ? "(max-width: 768px) 100vw, 440px"
-                : "(max-width: 1024px) 100vw, 720px"
-            }
-            className="object-cover"
-          />
-        </div>
+const FILTERS: Array<{ value: FilterValue; label: string; count: number }> = [
+  { value: "all", label: "All", count: PROJECTS.length },
+  {
+    value: "automation",
+    label: "Automation",
+    count: PROJECTS.filter((p) => p.category === "automation").length,
+  },
+  {
+    value: "web",
+    label: "Websites",
+    count: PROJECTS.filter((p) => p.category === "web").length,
+  },
+  {
+    value: "video",
+    label: "Video",
+    count: PROJECTS.filter((p) => p.category === "video").length,
+  },
+];
 
-        <div className="mt-4 flex items-start justify-between gap-4 border-t border-hairline pt-3.5">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="type-index text-accent">
-                {formatIndex(project.order, total)}
-              </span>
-              <span className="type-index text-[11px] text-muted">
-                {project.statusLabel}
-              </span>
-            </div>
-
-            <h4
-              className={cn(
-                "mt-2 font-semibold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent",
-                variant === "feature"
-                  ? "text-[clamp(1.45rem,1.1rem+1.1vw,2.25rem)] leading-[1.08]"
-                  : variant === "compact"
-                  ? "text-lg leading-[1.2]"
-                  : "text-[clamp(1.2rem,1rem+0.6vw,1.6rem)] leading-[1.15]"
-              )}
-            >
-              {project.title}
-            </h4>
-
-            <p className="mt-2 max-w-[60ch] text-[14px] leading-[1.6] text-muted">
-              {project.summary}
-            </p>
-          </div>
-
-          <span
-            className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center border border-hairline text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-canvas"
-            aria-hidden="true"
-          >
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
-        </div>
-      </button>
-
-      {/* Direct verified external links without requiring modal open */}
-      {(project.liveUrl || project.repoUrl) && (
-        <div className="mt-3 flex flex-wrap items-center gap-4">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link type-index min-h-8 text-[11px] text-ink hover:text-accent"
-            >
-              Live Site
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </a>
-          )}
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link type-index min-h-8 text-[11px] text-muted hover:text-ink"
-            >
-              GitHub Repo
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </a>
-          )}
-        </div>
-      )}
-    </article>
-  );
-}
+/**
+ * Alternating editorial card skins matching the reference video's stacked deck:
+ * Dark obsidian -> Vibrant Red -> Warm Cream -> Pure White
+ */
+const CARD_SKINS = [
+  {
+    wrapper: "bg-dark text-white border border-white/10",
+    muted: "text-white/65",
+    index: "text-accent",
+    btn: "bg-white text-ink hover:bg-accent hover:text-white",
+    ghostBtn: "border-white/25 text-white hover:border-white",
+    divider: "border-white/12",
+  },
+  {
+    wrapper: "bg-accent text-white",
+    muted: "text-white/80",
+    index: "text-white/90",
+    btn: "bg-ink text-white hover:bg-white hover:text-ink",
+    ghostBtn: "border-white/35 text-white hover:border-white",
+    divider: "border-white/20",
+  },
+  {
+    wrapper: "bg-surface text-ink border border-hairline",
+    muted: "text-muted",
+    index: "text-accent",
+    btn: "bg-ink text-white hover:bg-accent",
+    ghostBtn: "border-ink/20 text-ink hover:border-ink",
+    divider: "border-ink/10",
+  },
+  {
+    wrapper: "bg-canvas text-ink border border-ink/12 shadow-[0_-18px_50px_rgba(17,17,17,0.06)]",
+    muted: "text-muted",
+    index: "text-accent",
+    btn: "bg-ink text-white hover:bg-accent",
+    ghostBtn: "border-ink/20 text-ink hover:border-ink",
+    divider: "border-hairline",
+  },
+] as const;
 
 export function SelectedWorkSection() {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const [filter, setFilter] = useState<FilterValue>("all");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
-  const prefersReduced = useReducedMotion();
 
-  const total = PROJECTS.length;
+  const visibleProjects = useMemo(
+    () => (filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
+    [filter]
+  );
+
   const selectedProject = useMemo(
     () => PROJECTS.find((p) => p.slug === selectedSlug) ?? null,
     [selectedSlug]
   );
 
-  // Sync URL query param `?project=<slug>` so browser Back closes the overlay
+  // Sync `?project=<slug>` for browser Back & scroll restoration
   useEffect(() => {
     const readFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
@@ -192,299 +128,192 @@ export function SelectedWorkSection() {
     });
   }, []);
 
-  useEffect(() => {
-    if (prefersReduced) return;
-    ensureGsapRegistered();
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-work-reveal]").forEach((node) => {
-        gsap.from(node, {
-          y: 28,
-          opacity: 0,
-          duration: 0.72,
-          ease: EDITORIAL_EASE,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: node,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, [prefersReduced]);
-
-  const [a1, a2, a3, a4, a5, a6, a7] = AUTOMATION_PROJECTS;
-  const [w1, w2, w3, w4] = WEB_PROJECTS;
-  const [v1, v2, v3, v4, v5, v6, v7, v8] = VIDEO_PROJECTS;
-
   return (
     <section
       id="selected-work"
-      ref={sectionRef}
       aria-labelledby="selected-work-heading"
       className="border-t border-hairline bg-canvas py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section header */}
-        <div className="flex flex-col justify-between gap-8 border-b border-ink pb-10 lg:flex-row lg:items-end">
-          <div>
-            <p className="type-index text-muted">02 / Selected Work</p>
-            <h2
-              id="selected-work-heading"
-              className="type-display mt-3 text-ink text-[clamp(2.5rem,1.6rem+3.8vw,5.25rem)]"
-            >
-              Selected{" "}
-              <span className="type-editorial-serif font-normal text-accent">
-                Work
-              </span>
-            </h2>
-          </div>
+        {/* Clean header + minimal filter pills (NO category head tags) */}
+        <div className="mb-14 flex flex-col justify-between gap-8 lg:mb-20 lg:flex-row lg:items-end">
+          <h2
+            id="selected-work-heading"
+            className="type-display text-ink text-[clamp(2.6rem,1.6rem+4vw,5.4rem)]"
+          >
+            Selected{" "}
+            <span className="type-editorial-serif font-normal text-accent">
+              Work
+            </span>
+          </h2>
 
-          <div className="flex flex-wrap gap-3">
-            {Object.values(CATEGORY_META).map((cat) => (
-              <a
-                key={cat.id}
-                href={`#${cat.id}`}
-                className="inline-flex min-h-10 items-center gap-2 border border-hairline px-4 text-xs font-medium uppercase tracking-[0.11em] text-ink transition-colors hover:border-ink hover:bg-surface"
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap gap-2"
+          >
+            {FILTERS.map((f) => {
+              const active = filter === f.value;
+              return (
+                <button
+                  key={f.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(f.value)}
+                  className={cn(
+                    "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-xs font-medium transition-colors",
+                    active
+                      ? "border-ink bg-ink text-white"
+                      : "border-hairline bg-canvas text-ink hover:border-ink"
+                  )}
+                >
+                  <span>{f.label}</span>
+                  <span
+                    className={cn(
+                      "tabular-nums text-[11px]",
+                      active ? "text-white/70" : "text-muted"
+                    )}
+                  >
+                    {f.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Near-fullscreen stacked deck — cards smoothly layer over each other */}
+        <div className="space-y-8 lg:space-y-12">
+          {visibleProjects.map((project, idx) => {
+            const skin = CARD_SKINS[idx % CARD_SKINS.length];
+            const topOffset = 82 + (idx % 4) * 14;
+
+            return (
+              <article
+                key={project.slug}
+                style={{ top: `${topOffset}px` }}
+                className={cn(
+                  "rounded-3xl p-5 sm:p-8 lg:sticky lg:p-10",
+                  skin.wrapper
+                )}
               >
-                <span className="text-accent">{cat.code}</span>
-                <span>{cat.label}</span>
-              </a>
-            ))}
-          </div>
-        </div>
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                  {/* Left: editorial project info */}
+                  <div className="flex h-full flex-col justify-between gap-6 lg:col-span-5">
+                    <div>
+                      <div className="flex items-center gap-4">
+                        <span className={cn("type-index tabular-nums", skin.index)}>
+                          {formatIndex(project.order, PROJECTS.length)}
+                        </span>
+                        <span className={cn("text-xs", skin.muted)}>
+                          {project.statusLabel}
+                        </span>
+                      </div>
 
-        {/* ================================================================
-            A. AI AUTOMATION & WORKFLOW SYSTEMS — EXACTLY 7 PROJECTS
-        ================================================================ */}
-        <div id={CATEGORY_META.automation.id} className="scroll-mt-24 pt-20 sm:pt-28">
-          <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="type-index text-accent">
-                {CATEGORY_META.automation.code} · {CATEGORY_META.automation.label} (7 Projects)
-              </p>
-              <h3 className="type-display mt-2 text-ink text-[clamp(1.9rem,1.3rem+2vw,3.3rem)]">
-                {CATEGORY_META.automation.headline}
-              </h3>
-            </div>
-            <p className="max-w-[52ch] text-[15px] leading-[1.65] text-muted lg:col-span-5 lg:text-right">
-              {CATEGORY_META.automation.description}
-            </p>
-          </div>
+                      <h3 className="type-display mt-5 text-[clamp(1.75rem,1.25rem+1.65vw,2.9rem)] leading-[1.02]">
+                        {project.title}
+                      </h3>
 
-          {/* 01 — Featured full-width asymmetric split */}
-          <PosterItem project={a1} total={total} onOpen={openProject} variant="feature" />
+                      <p className={cn("mt-4 max-w-[46ch] text-[15px] leading-[1.68]", skin.muted)}>
+                        {project.summary}
+                      </p>
 
-          {/* 02 & 03 — Asymmetric 7 / 5 staggered pair */}
-          <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-10">
-            <PosterItem
-              project={a2}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-7"
-            />
-            <PosterItem
-              project={a3}
-              total={total}
-              onOpen={openProject}
-              variant="compact"
-              className="lg:col-span-5 lg:mt-20"
-            />
-          </div>
+                      {project.tools && project.tools.length > 0 && (
+                        <ul className="mt-5 flex flex-wrap gap-2">
+                          {project.tools.map((tool) => (
+                            <li
+                              key={tool}
+                              className={cn(
+                                "rounded-full border px-3 py-1 text-[11px] font-medium",
+                                skin.ghostBtn
+                              )}
+                            >
+                              {tool}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
 
-          {/* 04 & 05 — Inverted 5 / 7 staggered pair */}
-          <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-10">
-            <PosterItem
-              project={a4}
-              total={total}
-              onOpen={openProject}
-              variant="compact"
-              className="lg:col-span-5 lg:mt-16"
-            />
-            <PosterItem
-              project={a5}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-7"
-            />
-          </div>
+                    <div className={cn("flex flex-wrap items-center gap-3 border-t pt-6", skin.divider)}>
+                      <button
+                        type="button"
+                        onClick={() => openProject(project)}
+                        className={cn(
+                          "inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
+                          skin.btn
+                        )}
+                      >
+                        Inspect Project
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
 
-          {/* 06 — Offset wide */}
-          <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-24 lg:grid-cols-12 lg:items-center">
-            <PosterItem
-              project={a6}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-8"
-            />
-            <div className="hidden lg:col-span-4 lg:flex lg:flex-col lg:pl-8">
-              <span className="type-hand text-3xl text-accent -rotate-3">
-                exact 7 confirmed systems
-              </span>
-              <p className="mt-4 text-sm leading-[1.7] text-muted">
-                This list reflects only the seven projects verified in the
-                corrected inventory. Additional workflow details and live
-                screenshots will be attached as each case study is documented.
-              </p>
-            </div>
-          </div>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn(
+                            "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-5 text-xs font-medium uppercase tracking-[0.11em] transition-colors",
+                            skin.ghostBtn
+                          )}
+                        >
+                          Live Site
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
 
-          {/* 07 — Full-width editorial centerpiece */}
-          <div className="mt-16 lg:mt-24">
-            <PosterItem
-              project={a7}
-              total={total}
-              onOpen={openProject}
-              variant="feature"
-            />
-          </div>
-        </div>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn(
+                            "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-5 text-xs font-medium uppercase tracking-[0.11em] transition-colors",
+                            skin.ghostBtn
+                          )}
+                        >
+                          GitHub
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
 
-        {/* ================================================================
-            B. WEBSITES & APPLICATIONS — 4 PROJECTS
-        ================================================================ */}
-        <div
-          id={CATEGORY_META.web.id}
-          className="mt-28 scroll-mt-24 border-t border-hairline pt-20 sm:mt-36 sm:pt-24"
-        >
-          <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="type-index text-accent">
-                {CATEGORY_META.web.code} · {CATEGORY_META.web.label} (4 Projects)
-              </p>
-              <h3 className="type-display mt-2 text-ink text-[clamp(1.9rem,1.3rem+2vw,3.3rem)]">
-                {CATEGORY_META.web.headline}
-              </h3>
-            </div>
-            <p className="max-w-[52ch] text-[15px] leading-[1.65] text-muted lg:col-span-5 lg:text-right">
-              {CATEGORY_META.web.description}
-            </p>
-          </div>
-
-          {/* 08 Time and Tide — Featured */}
-          <PosterItem project={w1} total={total} onOpen={openProject} variant="feature" />
-
-          {/* 09 Sumeri & 10 NeoCut Digital */}
-          <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-10">
-            <PosterItem
-              project={w2}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-6"
-            />
-            <PosterItem
-              project={w3}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-6 lg:mt-20"
-            />
-          </div>
-
-          {/* 11 SI Enterprise — Right-shifted editorial band */}
-          <div className="mt-16 grid grid-cols-1 lg:mt-24 lg:grid-cols-12">
-            <PosterItem
-              project={w4}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-8 lg:col-start-5"
-            />
-          </div>
-        </div>
-
-        {/* ================================================================
-            C. VIDEO & CREATIVE PRODUCTION — 8 CATEGORIES
-        ================================================================ */}
-        <div
-          id={CATEGORY_META.video.id}
-          className="mt-28 scroll-mt-24 border-t border-hairline pt-20 sm:mt-36 sm:pt-24"
-        >
-          <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="type-index text-accent">
-                {CATEGORY_META.video.code} · {CATEGORY_META.video.label} (8 Categories)
-              </p>
-              <h3 className="type-display mt-2 text-ink text-[clamp(1.9rem,1.3rem+2vw,3.3rem)]">
-                {CATEGORY_META.video.headline}
-              </h3>
-            </div>
-            <p className="max-w-[52ch] text-[15px] leading-[1.65] text-muted lg:col-span-5 lg:text-right">
-              {CATEGORY_META.video.description}
-            </p>
-          </div>
-
-          {/* 12 Freelance Video Editing & 13 Brand Promo */}
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-            <PosterItem
-              project={v1}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-7"
-            />
-            <PosterItem
-              project={v2}
-              total={total}
-              onOpen={openProject}
-              variant="compact"
-              className="lg:col-span-5 lg:mt-16"
-            />
-          </div>
-
-          {/* 14 AI Explainer Videos — asymmetric left-wide showcase */}
-          <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-24 lg:grid-cols-12 lg:items-center">
-            <PosterItem
-              project={v3}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-8"
-            />
-            <div className="hidden lg:col-span-4 lg:flex lg:flex-col lg:pl-8">
-              <span className="type-hand text-3xl text-accent -rotate-2">
-                story × rhythm
-              </span>
-              <p className="mt-4 text-sm leading-[1.7] text-muted">
-                Combining post-production pacing with AI-assisted visual
-                production across brand films, explainers, and social formats.
-              </p>
-            </div>
-          </div>
-
-          {/* 15 Cinematic Video Edits — Full-width showstopper */}
-          <div className="mt-16 lg:mt-24">
-            <PosterItem
-              project={v4}
-              total={total}
-              onOpen={openProject}
-              variant="feature"
-            />
-          </div>
-
-          {/* 16 Kids Animation, 17 Medical Explainer, 18 Product Promo — 3-up editorial row */}
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-24 lg:grid-cols-3">
-            <PosterItem project={v5} total={total} onOpen={openProject} variant="compact" />
-            <PosterItem project={v6} total={total} onOpen={openProject} variant="compact" />
-            <PosterItem project={v7} total={total} onOpen={openProject} variant="compact" />
-          </div>
-
-          {/* 19 Autolinium Social & Promo — Right-weighted editorial close */}
-          <div className="mt-16 grid grid-cols-1 lg:mt-24 lg:grid-cols-12">
-            <PosterItem
-              project={v8}
-              total={total}
-              onOpen={openProject}
-              className="lg:col-span-9 lg:col-start-4"
-            />
-          </div>
+                  {/* Right: guaranteed direct crisp 16:9 poster image (zero optimizer proxy failures) */}
+                  <div className="lg:col-span-7">
+                    <button
+                      type="button"
+                      onClick={() => openProject(project)}
+                      aria-label={`View project details for ${project.title}`}
+                      className="group block w-full overflow-hidden rounded-2xl bg-black/5 text-left"
+                    >
+                      <div
+                        className={cn(
+                          "relative aspect-video w-full overflow-hidden rounded-2xl bg-surface",
+                          project.lightPoster && "border border-hairline"
+                        )}
+                      >
+                        <img
+                          src={project.thumbnail}
+                          alt={project.alt}
+                          loading={idx < 3 ? "eager" : "lazy"}
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
       <ProjectDialog
         project={selectedProject}
-        totalProjects={total}
+        totalProjects={PROJECTS.length}
         onClose={closeProject}
         onPrev={() => stepProject(-1)}
         onNext={() => stepProject(1)}

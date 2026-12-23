@@ -1,0 +1,16 @@
+import React from "react";
+import { Composition } from "remotion";
+import { HeroIntro } from "./HeroIntro";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <Composition
+      id="HeroIntro"
+      component={HeroIntro}
+      durationInFrames={180}
+      fps={30}
+      width={1600}
+      height={900}
+    />
+  );
+};

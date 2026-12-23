@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Saif Hossain — HyperFrames Hero Sequence</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #111; overflow: hidden; font-family: "Helvetica Neue", Arial, sans-serif; }
+    .stage { position: relative; width: 100vw; height: 100vh; display: grid; place-items: center; }
+    .frame {
+      position: absolute;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #F3F2EE;
+      color: #111111;
+    }
+    .frame.active { display: flex; }
+    .frame img { width: 520px; height: 690px; object-fit: cover; object-position: 50% 18%; border: 10px solid #fff; box-shadow: 24px 24px 0 #E50914; }
+    .hud { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); height: 3px; width: 280px; background: rgba(255,255,255,0.2); }
+    .hud-fill { height: 100%; background: #E50914; width: 0%; transition: width 0.3s ease; }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <section class="frame active" style="gap: 96px;">
+      <div style="max-width: 520px;">
+        <div style="font-size: 96px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.95;">Saif<br/><span style="color:#E50914; font-family: Georgia, serif; font-style: italic; font-weight: 400;">Hossain.</span></div>
+      </div>
+      <img src="../../public/images/saif-portrait.jpg" alt="Saif Hossain" />
+    </section>
+    <!-- frame:1 duration:1800 transition:fade -->
+
+    <section class="frame" style="flex-direction: column; gap: 36px; background: #111111; color: #FFFFFF;">
+      <div style="font-size: 112px; font-weight: 700; letter-spacing: -0.04em;">Orbit &amp; <span style="color:#E50914; font-family: Georgia, serif; font-style: italic; font-weight: 400;">Depth.</span></div>
+    </section>
+    <!-- frame:2 duration:2200 transition:push -->
+
+    <section class="frame" style="flex-direction: column; gap: 28px; background: #FFFFFF; color: #111111;">
+      <div style="font-size: 96px; font-weight: 700; letter-spacing: -0.04em; text-align: center;">Workflows <span style="background:#E50914; color:#FFFFFF; padding: 0 22px;">end to end.</span></div>
+    </section>
+    <!-- frame:3 duration:2000 transition:fade -->
+  </div>
+  <div class="hud"><div class="hud-fill" id="fill"></div></div>
+  <script>
+    const frames = [...document.querySelectorAll('.frame')];
+    const fill = document.getElementById('fill');
+    let i = 0;
+    const fit = () => {
+      const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+      frames.forEach(f => f.style.transform = `scale(${s})`);
+    };
+    const show = idx => {
+      i = (idx + frames.length) % frames.length;
+      frames.forEach((f, n) => f.classList.toggle('active', n === i));
+      fill.style.width = `${((i + 1) / frames.length) * 100}%`;
+    };
+    fit(); addEventListener('resize', fit); show(0);
+    setInterval(() => show(i + 1), 2000);
+    addEventListener('click', () => show(i + 1));
+    addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  </script>
+  <!-- HYPERFRAMES_META: {"fps":30,"width":1920,"height":1080,"frames":[{"frame":1,"duration":1800,"transition":"fade","sceneSummary":"Studio portrait establish"},{"frame":2,"duration":2200,"transition":"push","sceneSummary":"3D orbital tilt and laptop reveal"},{"frame":3,"duration":2000,"transition":"fade","sceneSummary":"Seamless white portal dissolve"}]} -->
+</body>
+</html>

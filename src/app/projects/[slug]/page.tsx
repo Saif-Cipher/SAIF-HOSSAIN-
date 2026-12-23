@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
@@ -72,13 +71,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               project.lightPoster && "border border-hairline"
             )}
           >
-            <Image
+            <img
               src={project.thumbnail}
               alt={project.alt}
-              fill
-              sizes="(max-width: 1280px) 100vw, 1200px"
-              className="object-cover"
-              priority
+              className="h-full w-full object-cover"
             />
           </div>
           <figcaption className="mt-3 text-xs text-muted">
