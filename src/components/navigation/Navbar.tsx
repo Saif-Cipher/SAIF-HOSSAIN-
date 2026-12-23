@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -12,16 +12,58 @@ const NAV_ITEMS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
+/**
+ * Navigation bar featuring an elastic Prism Tabs lens capsule
+ * inspired by @moonshot/prism-tabs:
+ *   - Refractive glass pill springs smoothly horizontally to wrap the active tab
+ *   - Magnifies active label subtly (1.08x) inside the lens
+ *   - Subtle prismatic cyan / magenta / red rim dispersion along curved ends
+ *   - Adapts seamlessly over dark obsidian Contact footer
+ */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [onDark, setOnDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("");
+  const [activeId, setActiveId] = useState<string>("about");
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  const navRef = useRef<HTMLElement | null>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pill, setPill] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
+  const displayId = hoveredId ?? activeId;
+
+  const measurePill = useCallback((id: string) => {
+    const navEl = navRef.current;
+    const itemEl = itemRefs.current[id];
+    if (!navEl || !itemEl) return;
+    const navRect = navEl.getBoundingClientRect();
+    const itemRect = itemEl.getBoundingClientRect();
+    setPill({
+      left: itemRect.left - navRect.left,
+      width: itemRect.width,
+      ready: true,
+    });
+  }, []);
+
+  useEffect(() => {
+    measurePill(displayId);
+  }, [displayId, measurePill]);
+
+  useEffect(() => {
+    const onResize = () => measurePill(displayId);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, [displayId, measurePill]);
 
   useEffect(() => {
     const sections = [
-      { id: "home", nav: "" },
-      { id: "intro", nav: "" },
+      { id: "home", nav: "about" },
+      { id: "intro", nav: "about" },
       { id: "about", nav: "about" },
       { id: "skills", nav: "skills" },
       { id: "selected-work", nav: "selected-work" },
@@ -47,7 +89,7 @@ export function Navbar() {
       }
 
       const threshold = Math.max(140, window.innerHeight * 0.28);
-      let current = "";
+      let current = "about";
       for (const sec of sections) {
         const el = document.getElementById(sec.id);
         if (!el) continue;
@@ -96,7 +138,7 @@ export function Navbar() {
       </a>
 
       <div className="mx-auto flex h-18 max-w-[1480px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        {/* Block-letter brand mark: SAIF (h. removed per feedback) */}
+        {/* Block-letter brand mark: SAIF• */}
         <a
           href="#home"
           className={cn(
@@ -113,31 +155,54 @@ export function Navbar() {
           <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
         </a>
 
-        {/* Liquid Glass primary navigation capsule */}
+        {/* Prism Tabs refractive capsule */}
         <nav
+          ref={navRef}
           aria-label="Primary"
+          onMouseLeave={() => setHoveredId(null)}
           className={cn(
-            "hidden items-center gap-1 rounded-full p-1.5 transition-all duration-300 md:flex",
+            "relative hidden items-center gap-1 rounded-full p-1.5 transition-all duration-300 md:flex",
             onDark ? "liquid-glass-nav-dark" : "liquid-glass-nav"
           )}
         >
+          {/* Sliding elastic Prism glass lens with chromatic rim dispersion */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "prism-lens pointer-events-none absolute top-1.5 bottom-1.5 rounded-full",
+              onDark ? "prism-lens-dark" : "prism-lens-light"
+            )}
+            style={{
+              opacity: pill.ready ? 1 : 0,
+              width: `${pill.width}px`,
+              transform: `translate3d(${pill.left}px, 0, 0)`,
+            }}
+          />
+
           {NAV_ITEMS.map((item) => {
             const targetId = item.href.slice(1);
             const isActive = activeId === targetId;
+            const isInsideLens = displayId === targetId;
             return (
               <a
                 key={item.href}
+                ref={(el) => {
+                  itemRefs.current[targetId] = el;
+                }}
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
+                onMouseEnter={() => setHoveredId(targetId)}
+                onFocus={() => setHoveredId(targetId)}
+                onBlur={() => setHoveredId(null)}
                 className={cn(
-                  "inline-flex min-h-8 items-center rounded-full px-4 text-[13px] font-medium transition-all duration-200",
+                  "relative z-10 inline-flex min-h-8 items-center rounded-full px-4 text-[13px] font-medium transition-all duration-300",
                   onDark
-                    ? isActive
-                      ? "liquid-glass-pill-dark text-white"
-                      : "text-white/75 hover:bg-white/10 hover:text-white"
-                    : isActive
-                    ? "liquid-glass-pill text-ink"
-                    : "text-ink/70 hover:bg-white/45 hover:text-ink"
+                    ? isInsideLens
+                      ? "scale-[1.09] font-semibold text-white"
+                      : "text-white/65"
+                    : isInsideLens
+                    ? "scale-[1.09] font-semibold text-ink"
+                    : "text-ink/65"
                 )}
               >
                 {item.label}
