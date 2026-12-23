@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adaptive Human-in-the-Loop (HITL) RAG Orchestrator</title>
+<style>
+
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Anton'; src: url('../fonts/Anton-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Archivo Black'; src: url('../fonts/ArchivoBlack-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Six Caps'; src: url('../fonts/SixCaps-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  --c60: #0A1114;
+  --c30: #CDE3E5;
+  --c10: #5EFFB8;
+  --c30-80: rgba(205,227,229,0.8);
+  --c30-55: rgba(205,227,229,0.55);
+  --c30-28: rgba(205,227,229,0.28);
+  --c30-16: rgba(205,227,229,0.16);
+  --c30-09: rgba(205,227,229,0.09);
+  --c30-05: rgba(205,227,229,0.05);
+  --c10-65: rgba(94,255,184,0.65);
+  --c10-35: rgba(94,255,184,0.35);
+  --c10-18: rgba(94,255,184,0.18);
+  --c10-08: rgba(94,255,184,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+  color: var(--c30);
+  font-family: 'Space Grotesk', sans-serif;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+.poster {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 40;
+}
+.frame-border {
+  position: absolute;
+  inset: 34px;
+  border: 1px solid var(--c30-16);
+  pointer-events: none;
+  z-index: 30;
+}
+.reg {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--c10);
+  border-style: solid;
+  z-index: 32;
+  pointer-events: none;
+}
+.reg.tl { top: 28px; left: 28px; border-width: 2px 0 0 2px; }
+.reg.tr { top: 28px; right: 28px; border-width: 2px 2px 0 0; }
+.reg.bl { bottom: 28px; left: 28px; border-width: 0 0 2px 2px; }
+.reg.br { bottom: 28px; right: 28px; border-width: 0 2px 2px 0; }
+.hud-top {
+  position: absolute;
+  top: 56px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.hud-top .idx {
+  color: var(--c10);
+  font-weight: 700;
+}
+.hud-top .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c10);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.hud-bottom {
+  position: absolute;
+  bottom: 54px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.palette-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.swatch-strip {
+  display: flex;
+  width: 110px;
+  height: 10px;
+  border: 1px solid var(--c30-28);
+  overflow: hidden;
+}
+.swatch-strip .s60 { width: 60%; background: var(--c60); }
+.swatch-strip .s30 { width: 30%; background: var(--c30); }
+.swatch-strip .s10 { width: 10%; background: var(--c10); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.accent { color: var(--c10); }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--c30-28);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c30);
+}
+.tag.hot {
+  border-color: var(--c10);
+  color: var(--c10);
+  background: var(--c10-08);
+}
+
+.glow-07 { position:absolute; right:330px; top:200px; width:720px; height:720px; background:radial-gradient(circle, rgba(94,255,184,0.13) 0%, transparent 62%); }
+.seam-07 { position:absolute; left:92px; right:92px; top:420px; height:1px; background:var(--c30-16); }
+.header-07 { position:absolute; left:92px; top:146px; z-index:10; max-width:960px; }
+.kicker { font-size:14px; letter-spacing:0.22em; margin-bottom:24px; font-weight:700; }
+.h1-07 { font-family:'DM Serif Display', serif; font-size:118px; line-height:0.95; letter-spacing:-0.02em; color:var(--c30); }
+.italic-07 { font-style:italic; color:var(--c10); }
+.visual-07 { position:absolute; right:74px; top:215px; width:860px; z-index:8; }
+.foot-07 { position:absolute; left:92px; bottom:138px; width:760px; z-index:10; }
+.sub-07 { font-size:23px; line-height:1.48; color:var(--c30-80); margin-bottom:28px; }
+.tags-07 { display:flex; gap:12px; }
+
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="frame-border"></div>
+  <div class="reg tl"></div><div class="reg tr"></div>
+  <div class="reg bl"></div><div class="reg br"></div>
+  <div class="hud-top">
+    <div><span class="dot"></span><span class="idx">07 / 19</span> &nbsp;—&nbsp; AI Automation &amp; Workflow Systems</div>
+    <div>SAIF HOSSAIN PORTFOLIO &nbsp;//&nbsp; SEAM // HITL</div>
+  </div>
+  
+<div class="seam-07"></div>
+<div class="glow-07"></div>
+<div class="header-07">
+  <div class="kicker mono accent">INTELLIGENCE ORCHESTRATION // 07</div>
+  <h1 class="h1-07">Adaptive <span class="italic-07">HITL</span><br>RAG Orchestrator</h1>
+</div>
+<div class="visual-07">
+  <svg viewBox="0 0 860 590" width="860" height="590">
+    <!-- Left: Vector Retrieval Lattice -->
+    <line x1="160" y1="180" x2="260" y2="130" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="160" y1="180" x2="280" y2="260" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="160" y1="180" x2="190" y2="340" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="160" y1="180" x2="140" y2="265" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="160" y1="180" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="160" cy="180" r="6" fill="#CDE3E5"/><line x1="260" y1="130" x2="280" y2="260" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="260" y1="130" x2="360" y2="210" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="260" y1="130" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="260" cy="130" r="6" fill="#CDE3E5"/><line x1="280" y1="260" x2="190" y2="340" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="280" y1="260" x2="330" y2="360" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="280" y1="260" x2="360" y2="210" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="280" y1="260" x2="140" y2="265" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="280" y1="260" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="280" cy="260" r="6" fill="#CDE3E5"/><line x1="190" y1="340" x2="330" y2="360" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="190" y1="340" x2="220" y2="460" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="190" y1="340" x2="140" y2="265" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="190" y1="340" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="190" cy="340" r="6" fill="#CDE3E5"/><line x1="330" y1="360" x2="220" y2="460" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="330" y1="360" x2="360" y2="210" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="330" y1="360" x2="370" y2="450" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="330" y1="360" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="330" cy="360" r="6" fill="#CDE3E5"/><line x1="220" y1="460" x2="370" y2="450" stroke="rgba(205,227,229,0.28)" stroke-width="1.2"/><line x1="220" y1="460" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="220" cy="460" r="6" fill="#CDE3E5"/><line x1="360" y1="210" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="360" cy="210" r="6" fill="#CDE3E5"/><line x1="370" y1="450" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="370" cy="450" r="6" fill="#CDE3E5"/><line x1="140" y1="265" x2="430" y2="295" stroke="rgba(94,255,184,0.22)" stroke-width="1"/><circle cx="140" cy="265" r="6" fill="#CDE3E5"/>
+    <text x="220" y="545" text-anchor="middle" fill="rgba(205,227,229,0.6)" font-family="JetBrains Mono" font-size="13" letter-spacing="2.5">RETRIEVAL // VECTOR CORPUS</text>
+    <!-- Center Seam Checkpoint -->
+    <line x1="430" y1="30" x2="430" y2="530" stroke="#5EFFB8" stroke-width="2.5"/>
+    <circle cx="430" cy="295" r="56" fill="#0A1114" stroke="#5EFFB8" stroke-width="3"/>
+    <circle cx="430" cy="295" r="36" fill="rgba(94,255,184,0.14)" stroke="#5EFFB8" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <circle cx="430" cy="295" r="10" fill="#5EFFB8"/>
+    <!-- Right: Human-in-the-Loop Iris Rings -->
+    <circle cx="620" cy="295" r="185" fill="none" stroke="rgba(205,227,229,0.22)" stroke-width="1.2"/>
+    <circle cx="620" cy="295" r="135" fill="none" stroke="rgba(205,227,229,0.38)" stroke-width="1.6" stroke-dasharray="18 8"/>
+    <circle cx="620" cy="295" r="88" fill="none" stroke="#5EFFB8" stroke-width="2.2"/>
+    <path d="M560,295 Q620,235 680,295 Q620,355 560,295 Z" fill="rgba(94,255,184,0.12)" stroke="#5EFFB8" stroke-width="2.2"/>
+    <circle cx="620" cy="295" r="18" fill="none" stroke="#CDE3E5" stroke-width="2"/>
+    <circle cx="620" cy="295" r="6" fill="#5EFFB8"/>
+    <text x="620" y="545" text-anchor="middle" fill="#5EFFB8" font-family="JetBrains Mono" font-size="13" letter-spacing="2.5">HUMAN // REVIEW GATE</text>
+  </svg>
+</div>
+<div class="foot-07">
+  <p class="sub-07">Combining retrieval-augmented generation (RAG) orchestration with adaptive human-in-the-loop review and intervention.</p>
+  <div class="tags-07">
+    <span class="tag hot">HITL Review</span>
+    <span class="tag">RAG Pipeline</span>
+  </div>
+</div>
+
+  <div class="hud-bottom">
+    <div>60-30-10 &nbsp;·&nbsp; #0A1114 / #CDE3E5 / #5EFFB8</div>
+    <div class="palette-bar">
+      <div class="swatch-strip"><div class="s60"></div><div class="s30"></div><div class="s10"></div></div>
+      <span>16:9 // 1920×1080</span>
+    </div>
+  </div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

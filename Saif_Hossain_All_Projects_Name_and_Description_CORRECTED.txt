@@ -1,0 +1,145 @@
+SAIF HOSSAIN — ALL PROJECTS: NAMES & DESCRIPTIONS
+=================================================
+
+This inventory is based on the project names and information available.
+Descriptions are kept conservative where implementation details are not confirmed.
+
+A. AI AUTOMATION & WORKFLOW SYSTEMS
+-----------------------------------
+
+The automation project list below is corrected to include only the seven projects
+shown in the user's project-folder screenshot. Other automation concepts that
+appeared in the earlier version have been removed.
+
+1. SOCIAL MEDIA AGENT / AUTOMATION
+An automation project focused on supporting social media activities through an
+AI agent or connected workflow. The exact supported platforms, tasks, agent
+behavior, integrations, and automation steps have not yet been documented.
+
+2. AI CONTENT PUBLISHING SYSTEM
+An AI-assisted system for managing content publishing workflows. The exact
+content formats, publishing platforms, approval process, integrations, and
+automation stages have not yet been documented.
+
+3. AI-POWERED LEAD GENERATION & PERSONALIZED OUTREACH
+An automation project focused on lead generation and personalized outreach.
+The exact lead sources, enrichment process, personalization logic, outreach
+channels, and integrations have not yet been documented.
+
+4. BULK EMAIL AUTOMATION
+An automation project for handling bulk email workflows. The specific email
+provider, contact-data source, campaign logic, scheduling, and sending
+configuration have not yet been documented.
+
+5. LEAD QUALIFICATION & APPOINTMENT BOOKING SYSTEM
+An automation system focused on qualifying incoming leads and supporting
+appointment booking. The qualification criteria, booking process, calendar
+integration, communication channels, and technical implementation have not
+yet been documented.
+
+6. HYBRID LOW-CODE ENTERPRISE AUTOMATION SYSTEM
+A low-code enterprise automation project intended to connect business
+processes and digital tools into coordinated workflows. The exact business
+processes, platforms, integrations, and system architecture have not yet
+been documented.
+
+7. ADAPTIVE HUMAN-IN-THE-LOOP (HITL) RAG ORCHESTRATOR
+A retrieval-augmented generation (RAG) orchestration project that includes a
+human-in-the-loop process. The project name indicates a workflow combining
+RAG orchestration with human review or intervention. The exact retrieval
+pipeline, orchestration logic, review points, models, and integrations have
+not yet been documented.
+
+B. WEBSITES & WEB APPLICATIONS
+------------------------------
+
+8. TIME AND TIDE — WATCH E-COMMERCE WEBSITE
+URL: https://t-ime-tide.vercel.app/
+A premium fashion-watch website concept for the Bangladesh market. It focuses
+on presenting watches through a cinematic, editorial shopping experience,
+with a dark visual direction and product-focused presentation. Development
+discussions included a scroll-controlled hero experience using an image sequence.
+Tools discussed: Next.js, React, Tailwind CSS, GitHub, Vercel.
+
+9. SUMERI — WEBSITE PROJECT
+URL: https://sumeri.vercel.app/
+A website project included in the user's web portfolio. Its business purpose,
+specific features, design contribution, and technology stack have not been
+documented in the available project information. Inspect the live website and
+project assets before writing a more detailed case study.
+
+10. NEOCUT DIGITAL — CREATIVE AGENCY WEBSITE
+URL: https://neocutdigital.vercel.app/
+A digital presence for NeoCut Digital, a creative video and content agency.
+Its service areas include AI explanation videos, cinematic edits, kids'
+animation, promotional videos, and branding videos. The visual identity was
+discussed with a navy-based, premium direction.
+Exact website implementation stack and development contribution: To be confirmed.
+
+11. SI ENTERPRISE — ENTERPRISE APPLICATION
+URL: https://sienterprise.vercel.app/
+An enterprise application included in the user's portfolio. Its business
+purpose, modules, user workflows, technical architecture, and implementation
+details have not been documented in the available project information.
+Inspect the actual application and project files before writing detailed claims.
+
+C. VIDEO PRODUCTION & CREATIVE WORK
+-----------------------------------
+
+12. FREELANCE VIDEO EDITING
+Freelance video-editing work covering promotional content, brand videos,
+product-focused edits, explainers, cinematic edits, and social-media content.
+The work combines editing and post-production with AI-assisted visual
+production where appropriate.
+Tools discussed: Adobe Premiere Pro, Adobe After Effects, CapCut, Filmora,
+and AI video-generation tools.
+
+13. BRAND PROMOTIONAL VIDEOS
+Promotional video production for businesses and brands. The work focuses on
+presenting products, services, and brand identity through short-form visual
+storytelling and marketing-oriented edits.
+Example mentioned: A promotional video for Square Feet, a turf company.
+
+14. AUTOLINIUM SOCIAL MEDIA & PROMOTIONAL VIDEOS
+Marketing and promotional video content created in the Autolinium Ltd. work
+context. This work supported the company's social media and product-related
+communication.
+
+15. AI EXPLAINER VIDEOS
+Explainer-style video production using AI-assisted visuals and editing to
+communicate concepts, products, or services in a clear visual format.
+
+16. CINEMATIC VIDEO EDITS
+Cinematic editing work focused on visual pacing, shot selection, transitions,
+color treatment, and polished presentation for promotional or storytelling
+content.
+
+17. KIDS' ANIMATION & CARTOON VIDEOS
+Animated video production for children-oriented content, including cartoon
+visuals and character-based storytelling.
+
+18. MEDICAL EXPLAINER & 3D VISUALIZATION VIDEOS
+Medical and educational explainer-video concepts using visual storytelling,
+including hand-drawn-style and realistic 3D approaches. Add only verified
+completed client deliverables to the public portfolio.
+
+19. PRODUCT PROMOTION VIDEOS
+Product-focused promotional content designed to highlight product features,
+presentation, and brand value through edited or AI-assisted video.
+
+PROJECT STATUS NOTES
+--------------------
+
+The seven automation projects above are the complete automation project list
+confirmed by the user. Their descriptions should be expanded only when the
+actual workflows, screenshots, configurations, or implementation details are
+available.
+
+Do not invent project outcomes, client names, performance metrics, revenue,
+user counts, integrations, or features. Clearly distinguish completed work,
+prototypes, work in progress, and concepts before presenting any project as a
+finished case study.
+
+For website projects, use actual screenshots and inspect the live site or
+source files before adding detailed claims. For video projects, use actual
+frames or final video thumbnails.

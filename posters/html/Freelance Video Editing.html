@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Freelance Video Editing</title>
+<style>
+
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Anton'; src: url('../fonts/Anton-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Archivo Black'; src: url('../fonts/ArchivoBlack-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Six Caps'; src: url('../fonts/SixCaps-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  --c60: #0F1013;
+  --c30: #E6E8EE;
+  --c10: #F43F5E;
+  --c30-80: rgba(230,232,238,0.8);
+  --c30-55: rgba(230,232,238,0.55);
+  --c30-28: rgba(230,232,238,0.28);
+  --c30-16: rgba(230,232,238,0.16);
+  --c30-09: rgba(230,232,238,0.09);
+  --c30-05: rgba(230,232,238,0.05);
+  --c10-65: rgba(244,63,94,0.65);
+  --c10-35: rgba(244,63,94,0.35);
+  --c10-18: rgba(244,63,94,0.18);
+  --c10-08: rgba(244,63,94,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+  color: var(--c30);
+  font-family: 'Space Grotesk', sans-serif;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+.poster {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 40;
+}
+.frame-border {
+  position: absolute;
+  inset: 34px;
+  border: 1px solid var(--c30-16);
+  pointer-events: none;
+  z-index: 30;
+}
+.reg {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--c10);
+  border-style: solid;
+  z-index: 32;
+  pointer-events: none;
+}
+.reg.tl { top: 28px; left: 28px; border-width: 2px 0 0 2px; }
+.reg.tr { top: 28px; right: 28px; border-width: 2px 2px 0 0; }
+.reg.bl { bottom: 28px; left: 28px; border-width: 0 0 2px 2px; }
+.reg.br { bottom: 28px; right: 28px; border-width: 0 2px 2px 0; }
+.hud-top {
+  position: absolute;
+  top: 56px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.hud-top .idx {
+  color: var(--c10);
+  font-weight: 700;
+}
+.hud-top .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c10);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.hud-bottom {
+  position: absolute;
+  bottom: 54px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.palette-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.swatch-strip {
+  display: flex;
+  width: 110px;
+  height: 10px;
+  border: 1px solid var(--c30-28);
+  overflow: hidden;
+}
+.swatch-strip .s60 { width: 60%; background: var(--c60); }
+.swatch-strip .s30 { width: 30%; background: var(--c30); }
+.swatch-strip .s10 { width: 10%; background: var(--c10); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.accent { color: var(--c10); }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--c30-28);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c30);
+}
+.tag.hot {
+  border-color: var(--c10);
+  color: var(--c10);
+  background: var(--c10-08);
+}
+
+.playhead { position:absolute; left:1080px; top:34px; bottom:34px; width:3px; background:var(--c10); z-index:20; }
+.playhead-head { position:absolute; left:1080px; top:112px; transform:translateX(-50%); background:var(--c10); color:var(--c60); padding:6px 14px; font-size:13px; font-weight:700; letter-spacing:0.14em; z-index:22; }
+.top-12 { position:absolute; left:92px; top:166px; width:940px; z-index:12; }
+.kicker { font-size:14px; letter-spacing:0.22em; margin-bottom:20px; font-weight:700; }
+.h1-12 { font-family:'Anton', sans-serif; font-size:180px; line-height:0.9; letter-spacing:0.01em; text-transform:uppercase; color:var(--c30); }
+.sub-12 { font-size:22px; line-height:1.48; color:var(--c30-80); max-width:740px; margin-top:28px; }
+.timeline-12 { position:absolute; left:90px; right:90px; bottom:112px; z-index:10; }
+
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="frame-border"></div>
+  <div class="reg tl"></div><div class="reg tr"></div>
+  <div class="reg bl"></div><div class="reg br"></div>
+  <div class="hud-top">
+    <div><span class="dot"></span><span class="idx">12 / 19</span> &nbsp;—&nbsp; Video Production &amp; Creative Work</div>
+    <div>SAIF HOSSAIN PORTFOLIO &nbsp;//&nbsp; TIMELINE CUT</div>
+  </div>
+  
+<div class="playhead"></div>
+<div class="playhead-head mono">00:01:24:12</div>
+<div class="top-12">
+  <div class="kicker mono accent">POST-PRODUCTION &amp; AI WORKFLOW // 12</div>
+  <h1 class="h1-12">FREELANCE<br>VIDEO <span class="accent">EDITING</span></h1>
+  <p class="sub-12">Promotional content, brand videos, product edits, explainers, and cinematic cuts — Premiere Pro · After Effects · CapCut · Filmora · AI.</p>
+</div>
+<div class="timeline-12">
+  <svg viewBox="0 0 1740 270" width="1740" height="270">
+    <!-- Time ruler -->
+    <line x1="0" y1="30" x2="1740" y2="30" stroke="rgba(230,232,238,0.35)" stroke-width="1"/>
+    <line x1="0" y1="16" x2="0" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="30" y1="22" x2="30" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="60" y1="22" x2="60" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="90" y1="22" x2="90" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="120" y1="22" x2="120" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="150" y1="22" x2="150" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="180" y1="16" x2="180" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="210" y1="22" x2="210" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="240" y1="22" x2="240" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="270" y1="22" x2="270" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="300" y1="22" x2="300" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="330" y1="22" x2="330" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="360" y1="16" x2="360" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="390" y1="22" x2="390" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="420" y1="22" x2="420" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="450" y1="22" x2="450" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="480" y1="22" x2="480" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="510" y1="22" x2="510" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="540" y1="16" x2="540" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="570" y1="22" x2="570" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="600" y1="22" x2="600" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="630" y1="22" x2="630" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="660" y1="22" x2="660" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="690" y1="22" x2="690" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="720" y1="16" x2="720" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="750" y1="22" x2="750" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="780" y1="22" x2="780" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="810" y1="22" x2="810" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="840" y1="22" x2="840" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="870" y1="22" x2="870" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="900" y1="16" x2="900" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="930" y1="22" x2="930" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="960" y1="22" x2="960" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="990" y1="22" x2="990" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1020" y1="22" x2="1020" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1050" y1="22" x2="1050" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1080" y1="16" x2="1080" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1110" y1="22" x2="1110" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1140" y1="22" x2="1140" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1170" y1="22" x2="1170" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1200" y1="22" x2="1200" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1230" y1="22" x2="1230" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1260" y1="16" x2="1260" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1290" y1="22" x2="1290" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1320" y1="22" x2="1320" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1350" y1="22" x2="1350" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1380" y1="22" x2="1380" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1410" y1="22" x2="1410" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1440" y1="16" x2="1440" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1470" y1="22" x2="1470" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1500" y1="22" x2="1500" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1530" y1="22" x2="1530" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1560" y1="22" x2="1560" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1590" y1="22" x2="1590" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1620" y1="16" x2="1620" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1650" y1="22" x2="1650" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1680" y1="22" x2="1680" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1710" y1="22" x2="1710" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/><line x1="1740" y1="22" x2="1740" y2="30" stroke="rgba(230,232,238,0.45)" stroke-width="1"/>
+    <!-- Track labels -->
+    <text x="8" y="82" fill="rgba(230,232,238,0.55)" font-family="JetBrains Mono" font-size="13" letter-spacing="2">V2</text>
+    <text x="8" y="146" fill="rgba(230,232,238,0.55)" font-family="JetBrains Mono" font-size="13" letter-spacing="2">V1</text>
+    <text x="8" y="210" fill="rgba(230,232,238,0.55)" font-family="JetBrains Mono" font-size="13" letter-spacing="2">FX</text>
+    <!-- Video Clips -->
+    <rect x="65" y="54" width="380" height="44" rx="3" fill="rgba(230,232,238,0.12)" stroke="rgba(230,232,238,0.4)" stroke-width="1.4"/>
+    <rect x="462" y="54" width="290" height="44" rx="3" fill="rgba(244,63,94,0.22)" stroke="#F43F5E" stroke-width="2"/>
+    <rect x="770" y="54" width="520" height="44" rx="3" fill="rgba(230,232,238,0.1)" stroke="rgba(230,232,238,0.35)" stroke-width="1.4"/>
+    <rect x="1308" y="54" width="390" height="44" rx="3" fill="rgba(230,232,238,0.14)" stroke="rgba(230,232,238,0.4)" stroke-width="1.4"/>
+    <!-- V1 -->
+    <rect x="65" y="118" width="600" height="44" rx="3" fill="rgba(230,232,238,0.16)" stroke="#E6E8EE" stroke-width="1.4"/>
+    <rect x="682" y="118" width="480" height="44" rx="3" fill="rgba(230,232,238,0.12)" stroke="rgba(230,232,238,0.45)" stroke-width="1.4"/>
+    <rect x="1180" y="118" width="518" height="44" rx="3" fill="rgba(244,63,94,0.16)" stroke="#F43F5E" stroke-width="1.8"/>
+    <!-- FX / Audio -->
+    <rect x="65" y="182" width="1633" height="44" rx="3" fill="rgba(230,232,238,0.06)" stroke="rgba(230,232,238,0.25)" stroke-width="1.2"/>
+    <rect x="85" y="199" width="6" height="10" fill="rgba(230,232,238,0.42)"/><rect x="99" y="191" width="6" height="27" fill="rgba(230,232,238,0.42)"/><rect x="113" y="195" width="6" height="18" fill="rgba(230,232,238,0.42)"/><rect x="127" y="187" width="6" height="35" fill="rgba(230,232,238,0.42)"/><rect x="141" y="191" width="6" height="26" fill="rgba(230,232,238,0.42)"/><rect x="155" y="196" width="6" height="17" fill="rgba(230,232,238,0.42)"/><rect x="169" y="187" width="6" height="34" fill="rgba(230,232,238,0.42)"/><rect x="183" y="192" width="6" height="25" fill="rgba(230,232,238,0.42)"/><rect x="197" y="196" width="6" height="16" fill="rgba(230,232,238,0.42)"/><rect x="211" y="188" width="6" height="33" fill="rgba(230,232,238,0.42)"/><rect x="225" y="192" width="6" height="24" fill="rgba(230,232,238,0.42)"/><rect x="239" y="197" width="6" height="15" fill="rgba(230,232,238,0.42)"/><rect x="253" y="188" width="6" height="32" fill="rgba(230,232,238,0.42)"/><rect x="267" y="193" width="6" height="23" fill="rgba(230,232,238,0.42)"/><rect x="281" y="197" width="6" height="14" fill="rgba(230,232,238,0.42)"/><rect x="295" y="189" width="6" height="31" fill="rgba(230,232,238,0.42)"/><rect x="309" y="193" width="6" height="22" fill="rgba(230,232,238,0.42)"/><rect x="323" y="198" width="6" height="13" fill="rgba(230,232,238,0.42)"/><rect x="337" y="189" width="6" height="30" fill="rgba(230,232,238,0.42)"/><rect x="351" y="194" width="6" height="21" fill="rgba(230,232,238,0.42)"/><rect x="365" y="198" width="6" height="12" fill="rgba(230,232,238,0.42)"/><rect x="379" y="190" width="6" height="29" fill="rgba(230,232,238,0.42)"/><rect x="393" y="194" width="6" height="20" fill="rgba(230,232,238,0.42)"/><rect x="407" y="199" width="6" height="11" fill="rgba(230,232,238,0.42)"/><rect x="421" y="190" width="6" height="28" fill="rgba(230,232,238,0.42)"/><rect x="435" y="195" width="6" height="19" fill="rgba(230,232,238,0.42)"/><rect x="449" y="199" width="6" height="10" fill="rgba(230,232,238,0.42)"/><rect x="463" y="191" width="6" height="27" fill="rgba(230,232,238,0.42)"/><rect x="477" y="195" width="6" height="18" fill="rgba(230,232,238,0.42)"/><rect x="491" y="187" width="6" height="35" fill="rgba(230,232,238,0.42)"/><rect x="505" y="191" width="6" height="26" fill="rgba(230,232,238,0.42)"/><rect x="519" y="196" width="6" height="17" fill="rgba(230,232,238,0.42)"/><rect x="533" y="187" width="6" height="34" fill="rgba(230,232,238,0.42)"/><rect x="547" y="192" width="6" height="25" fill="rgba(230,232,238,0.42)"/><rect x="561" y="196" width="6" height="16" fill="rgba(230,232,238,0.42)"/><rect x="575" y="188" width="6" height="33" fill="rgba(230,232,238,0.42)"/><rect x="589" y="192" width="6" height="24" fill="rgba(230,232,238,0.42)"/><rect x="603" y="197" width="6" height="15" fill="rgba(230,232,238,0.42)"/><rect x="617" y="188" width="6" height="32" fill="rgba(230,232,238,0.42)"/><rect x="631" y="193" width="6" height="23" fill="rgba(230,232,238,0.42)"/><rect x="645" y="197" width="6" height="14" fill="rgba(230,232,238,0.42)"/><rect x="659" y="189" width="6" height="31" fill="rgba(230,232,238,0.42)"/><rect x="673" y="193" width="6" height="22" fill="rgba(230,232,238,0.42)"/><rect x="687" y="198" width="6" height="13" fill="rgba(230,232,238,0.42)"/><rect x="701" y="189" width="6" height="30" fill="rgba(230,232,238,0.42)"/><rect x="715" y="194" width="6" height="21" fill="rgba(230,232,238,0.42)"/><rect x="729" y="198" width="6" height="12" fill="rgba(230,232,238,0.42)"/><rect x="743" y="190" width="6" height="29" fill="rgba(230,232,238,0.42)"/><rect x="757" y="194" width="6" height="20" fill="rgba(230,232,238,0.42)"/><rect x="771" y="199" width="6" height="11" fill="rgba(230,232,238,0.42)"/><rect x="785" y="190" width="6" height="28" fill="rgba(230,232,238,0.42)"/><rect x="799" y="195" width="6" height="19" fill="rgba(230,232,238,0.42)"/><rect x="813" y="199" width="6" height="10" fill="rgba(230,232,238,0.42)"/><rect x="827" y="191" width="6" height="27" fill="rgba(230,232,238,0.42)"/><rect x="841" y="195" width="6" height="18" fill="rgba(230,232,238,0.42)"/><rect x="855" y="187" width="6" height="35" fill="rgba(230,232,238,0.42)"/><rect x="869" y="191" width="6" height="26" fill="rgba(230,232,238,0.42)"/><rect x="883" y="196" width="6" height="17" fill="rgba(230,232,238,0.42)"/><rect x="897" y="187" width="6" height="34" fill="rgba(230,232,238,0.42)"/><rect x="911" y="192" width="6" height="25" fill="#F43F5E"/><rect x="925" y="196" width="6" height="16" fill="#F43F5E"/><rect x="939" y="188" width="6" height="33" fill="#F43F5E"/><rect x="953" y="192" width="6" height="24" fill="#F43F5E"/><rect x="967" y="197" width="6" height="15" fill="#F43F5E"/><rect x="981" y="188" width="6" height="32" fill="#F43F5E"/><rect x="995" y="193" width="6" height="23" fill="#F43F5E"/><rect x="1009" y="197" width="6" height="14" fill="#F43F5E"/><rect x="1023" y="189" width="6" height="31" fill="#F43F5E"/><rect x="1037" y="193" width="6" height="22" fill="#F43F5E"/><rect x="1051" y="198" width="6" height="13" fill="#F43F5E"/><rect x="1065" y="189" width="6" height="30" fill="#F43F5E"/><rect x="1079" y="194" width="6" height="21" fill="#F43F5E"/><rect x="1093" y="198" width="6" height="12" fill="#F43F5E"/><rect x="1107" y="190" width="6" height="29" fill="#F43F5E"/><rect x="1121" y="194" width="6" height="20" fill="#F43F5E"/><rect x="1135" y="199" width="6" height="11" fill="#F43F5E"/><rect x="1149" y="190" width="6" height="28" fill="#F43F5E"/><rect x="1163" y="195" width="6" height="19" fill="#F43F5E"/><rect x="1177" y="199" width="6" height="10" fill="#F43F5E"/><rect x="1191" y="191" width="6" height="27" fill="rgba(230,232,238,0.42)"/><rect x="1205" y="195" width="6" height="18" fill="rgba(230,232,238,0.42)"/><rect x="1219" y="187" width="6" height="35" fill="rgba(230,232,238,0.42)"/><rect x="1233" y="191" width="6" height="26" fill="rgba(230,232,238,0.42)"/><rect x="1247" y="196" width="6" height="17" fill="rgba(230,232,238,0.42)"/><rect x="1261" y="187" width="6" height="34" fill="rgba(230,232,238,0.42)"/><rect x="1275" y="192" width="6" height="25" fill="rgba(230,232,238,0.42)"/><rect x="1289" y="196" width="6" height="16" fill="rgba(230,232,238,0.42)"/><rect x="1303" y="188" width="6" height="33" fill="rgba(230,232,238,0.42)"/><rect x="1317" y="192" width="6" height="24" fill="rgba(230,232,238,0.42)"/><rect x="1331" y="197" width="6" height="15" fill="rgba(230,232,238,0.42)"/><rect x="1345" y="188" width="6" height="32" fill="rgba(230,232,238,0.42)"/><rect x="1359" y="193" width="6" height="23" fill="rgba(230,232,238,0.42)"/><rect x="1373" y="197" width="6" height="14" fill="rgba(230,232,238,0.42)"/><rect x="1387" y="189" width="6" height="31" fill="rgba(230,232,238,0.42)"/><rect x="1401" y="193" width="6" height="22" fill="rgba(230,232,238,0.42)"/><rect x="1415" y="198" width="6" height="13" fill="rgba(230,232,238,0.42)"/><rect x="1429" y="189" width="6" height="30" fill="rgba(230,232,238,0.42)"/><rect x="1443" y="194" width="6" height="21" fill="rgba(230,232,238,0.42)"/><rect x="1457" y="198" width="6" height="12" fill="rgba(230,232,238,0.42)"/><rect x="1471" y="190" width="6" height="29" fill="rgba(230,232,238,0.42)"/><rect x="1485" y="194" width="6" height="20" fill="rgba(230,232,238,0.42)"/><rect x="1499" y="199" width="6" height="11" fill="rgba(230,232,238,0.42)"/><rect x="1513" y="190" width="6" height="28" fill="rgba(230,232,238,0.42)"/><rect x="1527" y="195" width="6" height="19" fill="rgba(230,232,238,0.42)"/><rect x="1541" y="199" width="6" height="10" fill="rgba(230,232,238,0.42)"/><rect x="1555" y="191" width="6" height="27" fill="rgba(230,232,238,0.42)"/><rect x="1569" y="195" width="6" height="18" fill="rgba(230,232,238,0.42)"/><rect x="1583" y="187" width="6" height="35" fill="rgba(230,232,238,0.42)"/><rect x="1597" y="191" width="6" height="26" fill="rgba(230,232,238,0.42)"/><rect x="1611" y="196" width="6" height="17" fill="rgba(230,232,238,0.42)"/><rect x="1625" y="187" width="6" height="34" fill="rgba(230,232,238,0.42)"/><rect x="1639" y="192" width="6" height="25" fill="rgba(230,232,238,0.42)"/><rect x="1653" y="196" width="6" height="16" fill="rgba(230,232,238,0.42)"/><rect x="1667" y="188" width="6" height="33" fill="rgba(230,232,238,0.42)"/>
+  </svg>
+</div>
+
+  <div class="hud-bottom">
+    <div>60-30-10 &nbsp;·&nbsp; #0F1013 / #E6E8EE / #F43F5E</div>
+    <div class="palette-bar">
+      <div class="swatch-strip"><div class="s60"></div><div class="s30"></div><div class="s10"></div></div>
+      <span>16:9 // 1920×1080</span>
+    </div>
+  </div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #ffffff;
+  --color-accent: #e50914;
+  --color-ink: #111111;
+  --color-surface: #f4f4f4;
+  --color-muted: #525252;
+  --color-hairline: #e5e5e5;
+
+  --font-sans: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --canvas: #ffffff;
+  --accent: #e50914;
+  --ink: #111111;
+  --surface: #f4f4f4;
+  --muted: #525252;
+  --hairline: #e5e5e5;
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* High-contrast accessible focus indicator */
+:where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Accessible visually-hidden utility (keeps focusable skip links visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll containment (no html/body overflow lock) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(1040px, calc(100dvw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  width: 100%;
+  overflow: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(17, 17, 17, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Editorial typography helpers (clamp max <= 2.5x min for 200% WCAG zoom) */
+.type-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+.type-editorial-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+
+.type-hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+
+.type-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Subtle hairline editorial grid lines */
+.editorial-rule {
+  border-color: var(--hairline);
+}
+
+/* Poster container hover & motion opt-in */
+.poster-frame img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .poster-trigger:hover .poster-frame img,
+  .poster-trigger:focus-visible .poster-frame img {
+    transform: scale(1.03);
+  }
+}
+
+/* Underline reveal for minimal nav and editorial links */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Native dialog reveal animation */
+dialog.project-dialog {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.project-dialog {
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+  }
+}
+
+dialog.project-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.project-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+/* Smooth fade-in subtle scrollbar on white canvas */
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Editorial red hand-drawn strike / accent underline */
+.red-underline {
+  text-decoration: none;
+  background-image: linear-gradient(transparent 84%, rgba(229, 9, 20, 0.92) 84%, rgba(229, 9, 20, 0.92) 94%, transparent 94%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Architectural hero laptop stage grid */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Keep scroll indicator breathing only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue-line {
+    animation: scrollCue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}
+
+@keyframes scrollCue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.2;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.2;
+  }
+}

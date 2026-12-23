@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hybrid Low-Code Enterprise Automation System</title>
+<style>
+
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Anton'; src: url('../fonts/Anton-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Archivo Black'; src: url('../fonts/ArchivoBlack-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Six Caps'; src: url('../fonts/SixCaps-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  --c60: #141413;
+  --c30: #DCDAD5;
+  --c10: #FF6A2B;
+  --c30-80: rgba(220,218,213,0.8);
+  --c30-55: rgba(220,218,213,0.55);
+  --c30-28: rgba(220,218,213,0.28);
+  --c30-16: rgba(220,218,213,0.16);
+  --c30-09: rgba(220,218,213,0.09);
+  --c30-05: rgba(220,218,213,0.05);
+  --c10-65: rgba(255,106,43,0.65);
+  --c10-35: rgba(255,106,43,0.35);
+  --c10-18: rgba(255,106,43,0.18);
+  --c10-08: rgba(255,106,43,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+  color: var(--c30);
+  font-family: 'Space Grotesk', sans-serif;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+.poster {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 40;
+}
+.frame-border {
+  position: absolute;
+  inset: 34px;
+  border: 1px solid var(--c30-16);
+  pointer-events: none;
+  z-index: 30;
+}
+.reg {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--c10);
+  border-style: solid;
+  z-index: 32;
+  pointer-events: none;
+}
+.reg.tl { top: 28px; left: 28px; border-width: 2px 0 0 2px; }
+.reg.tr { top: 28px; right: 28px; border-width: 2px 2px 0 0; }
+.reg.bl { bottom: 28px; left: 28px; border-width: 0 0 2px 2px; }
+.reg.br { bottom: 28px; right: 28px; border-width: 0 2px 2px 0; }
+.hud-top {
+  position: absolute;
+  top: 56px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.hud-top .idx {
+  color: var(--c10);
+  font-weight: 700;
+}
+.hud-top .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c10);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.hud-bottom {
+  position: absolute;
+  bottom: 54px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.palette-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.swatch-strip {
+  display: flex;
+  width: 110px;
+  height: 10px;
+  border: 1px solid var(--c30-28);
+  overflow: hidden;
+}
+.swatch-strip .s60 { width: 60%; background: var(--c60); }
+.swatch-strip .s30 { width: 30%; background: var(--c30); }
+.swatch-strip .s10 { width: 10%; background: var(--c10); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.accent { color: var(--c10); }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--c30-28);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c30);
+}
+.tag.hot {
+  border-color: var(--c10);
+  color: var(--c10);
+  background: var(--c10-08);
+}
+
+.bp-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(220,218,213,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(220,218,213,0.04) 1px, transparent 1px); background-size:80px 80px; }
+.top-06 { position:absolute; left:92px; right:92px; top:142px; display:flex; justify-content:space-between; align-items:flex-end; z-index:10; }
+.kicker { font-size:14px; letter-spacing:0.22em; margin-bottom:20px; font-weight:700; }
+.h1-06 { font-family:'Oswald', sans-serif; font-weight:700; font-size:112px; line-height:0.94; letter-spacing:0.01em; text-transform:uppercase; }
+.sub-06 { font-size:22px; line-height:1.45; color:var(--c30-80); max-width:440px; text-align:right; padding-bottom:10px; }
+.diagram-06 { position:absolute; left:100px; right:100px; bottom:132px; z-index:10; border-top:1px solid var(--c30-16); padding-top:24px; }
+
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="frame-border"></div>
+  <div class="reg tl"></div><div class="reg tr"></div>
+  <div class="reg bl"></div><div class="reg br"></div>
+  <div class="hud-top">
+    <div><span class="dot"></span><span class="idx">06 / 19</span> &nbsp;—&nbsp; AI Automation &amp; Workflow Systems</div>
+    <div>SAIF HOSSAIN PORTFOLIO &nbsp;//&nbsp; MODULAR BLUEPRINT</div>
+  </div>
+  
+<div class="bp-grid"></div>
+<div class="top-06">
+  <div>
+    <div class="kicker mono accent">ENTERPRISE ARCHITECTURE // 06</div>
+    <h1 class="h1-06">HYBRID LOW-CODE<br>ENTERPRISE <span class="accent">AUTOMATION</span></h1>
+  </div>
+  <p class="sub-06">A low-code enterprise automation project connecting business processes and digital tools into coordinated workflows.</p>
+</div>
+<div class="diagram-06">
+  <svg viewBox="0 0 1720 470" width="1720" height="470">
+    <!-- Bus lines -->
+    <polyline points="210,145 500,145 500,235 660,235" fill="none" stroke="rgba(220,218,213,0.4)" stroke-width="2"/>
+    <polyline points="210,335 500,335 500,235 660,235" fill="none" stroke="rgba(220,218,213,0.4)" stroke-width="2"/>
+    <line x1="1060" y1="235" x2="1220" y2="145" stroke="#FF6A2B" stroke-width="2.5"/>
+    <line x1="1060" y1="235" x2="1220" y2="235" stroke="#FF6A2B" stroke-width="2.5"/>
+    <line x1="1060" y1="235" x2="1220" y2="335" stroke="#FF6A2B" stroke-width="2.5"/>
+    <!-- Left Input Modules -->
+    <g transform="translate(30,90)">
+      <polygon points="0,0 320,0 340,20 340,110 0,110" fill="rgba(220,218,213,0.06)" stroke="#DCDAD5" stroke-width="1.8"/>
+      <text x="28" y="45" fill="rgba(220,218,213,0.55)" font-family="JetBrains Mono" font-size="13" letter-spacing="2">MOD.A // INPUT</text>
+      <text x="28" y="84" fill="#DCDAD5" font-family="Oswald" font-size="34" font-weight="600" letter-spacing="1">BUSINESS DATA</text>
+    </g>
+    <g transform="translate(30,280)">
+      <polygon points="0,0 320,0 340,20 340,110 0,110" fill="rgba(220,218,213,0.06)" stroke="#DCDAD5" stroke-width="1.8"/>
+      <text x="28" y="45" fill="rgba(220,218,213,0.55)" font-family="JetBrains Mono" font-size="13" letter-spacing="2">MOD.B // TOOLS</text>
+      <text x="28" y="84" fill="#DCDAD5" font-family="Oswald" font-size="34" font-weight="600" letter-spacing="1">DIGITAL STACK</text>
+    </g>
+    <!-- Rebel Central Orange Orchestration Bridge -->
+    <g transform="translate(660,110)">
+      <polygon points="24,0 400,0 400,226 376,250 0,250 0,24" fill="#FF6A2B"/>
+      <text x="36" y="54" fill="#141413" font-family="JetBrains Mono" font-size="14" font-weight="700" letter-spacing="3">HUB // HYBRID CORE</text>
+      <text x="36" y="138" fill="#141413" font-family="Oswald" font-size="68" font-weight="700">LOW-CODE</text>
+      <text x="36" y="198" fill="#141413" font-family="Oswald" font-size="46" font-weight="500">ORCHESTRATOR</text>
+    </g>
+    <!-- Right Output Modules -->
+    <g transform="translate(1220,90)">
+      <rect width="460" height="90" fill="none" stroke="rgba(220,218,213,0.45)" stroke-width="1.6"/>
+      <rect x="0" y="0" width="8" height="90" fill="#FF6A2B"/>
+      <text x="30" y="38" fill="rgba(220,218,213,0.55)" font-family="JetBrains Mono" font-size="12" letter-spacing="2">OUT.01</text>
+      <text x="30" y="70" fill="#DCDAD5" font-family="Oswald" font-size="30" font-weight="600">COORDINATED WORKFLOWS</text>
+    </g>
+    <g transform="translate(1220,190)">
+      <rect width="460" height="90" fill="none" stroke="rgba(220,218,213,0.45)" stroke-width="1.6"/>
+      <rect x="0" y="0" width="8" height="90" fill="#FF6A2B"/>
+      <text x="30" y="38" fill="rgba(220,218,213,0.55)" font-family="JetBrains Mono" font-size="12" letter-spacing="2">OUT.02</text>
+      <text x="30" y="70" fill="#DCDAD5" font-family="Oswald" font-size="30" font-weight="600">PROCESS AUTOMATION</text>
+    </g>
+    <g transform="translate(1220,290)">
+      <rect width="460" height="90" fill="none" stroke="rgba(220,218,213,0.45)" stroke-width="1.6"/>
+      <rect x="0" y="0" width="8" height="90" fill="#FF6A2B"/>
+      <text x="30" y="38" fill="rgba(220,218,213,0.55)" font-family="JetBrains Mono" font-size="12" letter-spacing="2">OUT.03</text>
+      <text x="30" y="70" fill="#DCDAD5" font-family="Oswald" font-size="30" font-weight="600">CONNECTED OPERATIONS</text>
+    </g>
+    <!-- Junction Nodes -->
+    <circle cx="500" cy="235" r="8" fill="#DCDAD5"/>
+    <circle cx="660" cy="235" r="8" fill="#141413" stroke="#FF6A2B" stroke-width="3"/>
+    <circle cx="1060" cy="235" r="8" fill="#141413" stroke="#FF6A2B" stroke-width="3"/>
+  </svg>
+</div>
+
+  <div class="hud-bottom">
+    <div>60-30-10 &nbsp;·&nbsp; #141413 / #DCDAD5 / #FF6A2B</div>
+    <div class="palette-bar">
+      <div class="swatch-strip"><div class="s60"></div><div class="s30"></div><div class="s10"></div></div>
+      <span>16:9 // 1920×1080</span>
+    </div>
+  </div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

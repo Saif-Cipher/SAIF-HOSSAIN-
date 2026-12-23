@@ -1,0 +1,595 @@
+SAIF HOSSAIN
+PORTFOLIO WEBSITE — MASTER CONTENT & PROJECT REFERENCE
+======================================================
+
+PURPOSE
+-------
+This document contains the available profile information, professional
+positioning, skills, experience, portfolio projects, links, and content
+guidelines for building Saif Hossain's personal portfolio website.
+
+Use this as the source of truth when writing portfolio copy. Do not invent
+clients, project features, outcomes, performance metrics, dates, or technical
+details. Items marked "verify" should be confirmed before publication.
+
+
+1. PROFESSIONAL IDENTITY
+------------------------
+
+Name:
+Saif Hossain
+
+Primary professional positioning:
+AI Automation Specialist | AI Workflow Engineer | AI Content Systems Developer
+
+Additional areas of work:
+- Web Development
+- AI-Powered Application Prototyping
+- Freelance Video Editing
+- AI-Assisted Video Production
+- Brand and Product Promotional Content
+
+Suggested short headline:
+I build AI-powered workflows, automation systems, and digital experiences.
+
+Suggested supporting statement:
+I work across AI automation, workflow engineering, web development, and
+creative production—turning ideas and repetitive processes into practical
+digital systems and engaging visual content.
+
+Do not present every role as a separate full-time job. These are professional
+capabilities and service areas.
+
+
+2. ABOUT / PROFILE
+------------------
+
+Saif Hossain is an AI automation and creative technology practitioner working
+across workflow automation, AI-powered systems, web experiences, and video
+production.
+
+His technical interests include connecting AI models with business tools,
+designing automated workflows, building voice-agent experiences, and creating
+systems that reduce repetitive manual work. His creative work includes
+promotional videos, cinematic edits, explainers, product videos, and
+AI-assisted visual production.
+
+His portfolio brings together technical projects and creative work to show
+both system-building ability and visual communication skills.
+
+Suggested first-person About copy:
+"I'm Saif Hossain, an AI Automation Specialist and creative technology
+practitioner. I build connected workflows, AI-powered systems, and web
+experiences, while also producing video content for brands and digital
+platforms. My work sits at the intersection of automation, technology, and
+visual storytelling."
+
+
+3. CORE SPECIALIZATIONS
+-----------------------
+
+AI & Workflow Automation
+- AI agent workflows
+- Business process automation
+- Human-in-the-loop workflow design
+- RAG orchestration concepts
+- Lead generation and lead qualification workflows
+- Personalized outreach workflows
+- Bulk email automation
+- Social media workflow automation
+- AI content publishing workflows
+- Low-code system integration
+
+Voice AI
+- AI voice-agent workflows
+- Voice-based lead qualification
+- Telephony integrations
+- Automated call workflows
+
+Web & Application Development
+- Website development
+- Responsive web interfaces
+- Interactive website experiences
+- AI-assisted application development
+- Front-end development
+- Deployment and version-control workflows
+
+Creative Production
+- Freelance video editing
+- Brand promotional videos
+- Product promotional videos
+- Cinematic edits
+- AI explainer videos
+- Kids' animation and cartoon videos
+- Medical and educational explainer concepts
+- AI-assisted video production
+
+
+4. TECHNICAL SKILLS & TOOLS
+---------------------------
+
+Automation & Integration:
+- n8n
+- Make.com
+- Airtable
+- Google Sheets
+- Twilio
+- Vapi
+- Supabase
+
+AI & LLM Tools:
+- ChatGPT
+- Claude
+- Gemini
+- Ollama
+- OpenAI tools and APIs (specific API work should be verified)
+- LlamaParse
+- Pydantic
+
+AI Image, Video & Audio:
+- Veo 3
+- Nano Banana
+- Kling
+- Runway
+- Midjourney
+- Sora
+- Pika
+- ElevenLabs
+
+Web Development:
+- HTML
+- CSS
+- JavaScript
+- React
+- Next.js
+- Tailwind CSS
+- Node.js
+- Git
+- GitHub
+- Vercel
+
+Video Editing & Design:
+- Adobe Premiere Pro
+- Adobe After Effects
+- CapCut
+- Filmora
+- Canva
+
+Important:
+The list combines tools discussed or used across projects. Before publishing a
+formal skills rating or claiming expert-level proficiency, verify the actual
+depth of experience with each tool. Do not display a technology as part of a
+project stack unless it was used in that project.
+
+
+5. PROFESSIONAL EXPERIENCE
+--------------------------
+
+AUTOLINIUM LTD. — CHATTOGRAM
+Role discussed: AI Automation Intern
+Period discussed: Started 1 December 2025; exact end date and final duration
+should be verified before publication.
+
+Work and exposure discussed:
+- Worked around AI automation and workflow-related projects.
+- Contributed to the Voicium AI voice-agent workflow context.
+- Worked with tools associated with voice-agent automation, including n8n,
+  Vapi, Twilio, Google Sheets, and Airtable.
+- Created marketing and promotional video content for company communication.
+- Contributed to branding and creative content tasks.
+- Worked on scripts, SEO-oriented blog content, carousel content, and
+  product-related documentation.
+
+Products referenced in the company context:
+- Voicium
+- SUPPLYWEAVE
+- AUTOPOS
+- FlexQuiz
+
+Portfolio wording:
+"Worked across AI workflow initiatives and creative marketing deliverables at
+Autolinium Ltd., gaining practical exposure to voice-agent automation,
+workflow integrations, and product-focused content production."
+
+Do not claim ownership of the company's products. Clearly identify work as
+internship contributions, not independent product ownership.
+
+VOICIUM — RELATED WORK CONTEXT
+An AI voice-agent workflow discussed in connection with Autolinium. The
+workflow connected a Vapi voice agent with n8n and telephony/data tools such
+as Twilio, Google Sheets, and Airtable. It was associated with automated
+business calls, lead qualification, and passing lead information into
+structured records.
+
+Note:
+Voicium is included here as part of the Autolinium experience context. It is
+not added to the seven-item automation project-folder list below.
+
+
+6. AUTOMATION PROJECTS
+----------------------
+
+IMPORTANT PROJECT LIST RULE:
+The seven projects below are the complete automation project list confirmed
+by the user through the supplied project-folder screenshot. Do not add other
+automation projects to this list unless the user confirms them.
+
+1. SOCIAL MEDIA AGENT/AUTOMATION
+
+Description:
+An AI-assisted social media automation project. The project is intended to
+support social media activities through an agent or connected workflow.
+
+Details to verify before writing a detailed case study:
+- Supported social media platforms
+- Tasks handled by the agent
+- Content creation or scheduling capabilities
+- Publishing and approval workflow
+- Integrations and automation sequence
+
+2. AI CONTENT PUBLISHING SYSTEM
+
+Description:
+An AI-assisted content publishing system focused on supporting and organizing
+content publishing workflows.
+
+Details to verify:
+- Content formats
+- Content generation steps
+- Publishing platforms
+- Scheduling and approval process
+- Integrations and workflow sequence
+
+3. AI-POWERED LEAD GENERATION & PERSONALIZED OUTREACH
+
+Description:
+An automation project focused on lead generation and personalized outreach.
+The project name indicates a workflow for finding potential leads and
+preparing tailored communication.
+
+Details to verify:
+- Lead sources
+- Data enrichment process
+- Personalization logic
+- Outreach channels
+- CRM or data-storage integrations
+
+4. BULK EMAIL AUTOMATION
+
+Description:
+An automation project focused on streamlining bulk email workflows and
+reducing repetitive manual sending tasks.
+
+Details to verify:
+- Email provider
+- Contact data source
+- Campaign and segmentation logic
+- Scheduling and sending configuration
+- Tracking or reporting capabilities
+
+5. LEAD QUALIFICATION & APPOINTMENT BOOKING SYSTEM
+
+Description:
+An automation system focused on handling incoming leads, qualifying them,
+and supporting appointment booking.
+
+Details to verify:
+- Lead qualification questions and criteria
+- Communication channels
+- Booking and calendar integrations
+- Confirmation and follow-up workflow
+- Data storage and CRM integrations
+
+6. HYBRID LOW-CODE ENTERPRISE AUTOMATION SYSTEM
+
+Description:
+A low-code enterprise automation project intended to connect business
+processes and digital tools into coordinated workflows.
+
+Details to verify:
+- Business process being automated
+- Platforms and services connected
+- Workflow architecture
+- Human review or approval steps
+- Data flow and integration details
+
+7. ADAPTIVE HUMAN-IN-THE-LOOP (HITL) RAG ORCHESTRATOR
+
+Description:
+A retrieval-augmented generation (RAG) orchestration project with a
+human-in-the-loop component. The project name indicates a system that combines
+retrieval and orchestration with human review or intervention.
+
+Details to verify:
+- Knowledge sources and retrieval method
+- RAG pipeline and orchestration logic
+- Model(s) used
+- Human review or intervention points
+- Evaluation and error-handling process
+
+Automation project presentation rules:
+- Use the exact seven project names above.
+- Do not invent integrations, diagrams, features, or outcomes.
+- Mark each project accurately as completed, prototype, in progress, or concept.
+  The status of each project has not been confirmed in this document.
+- Use screenshots of the actual workflows and configurations.
+- Only show real tools and interfaces that were used.
+
+
+7. WEBSITE & WEB APPLICATION PROJECTS
+-------------------------------------
+
+1. TIME AND TIDE — WATCH E-COMMERCE WEBSITE
+Live URL:
+https://t-ime-tide.vercel.app/
+
+Description:
+A premium fashion-watch website concept for the Bangladesh market. The
+experience focuses on product presentation through a cinematic and editorial
+shopping interface, using a dark visual direction. Development discussions
+included a scroll-controlled hero animation built from an image sequence.
+
+Tools discussed:
+Next.js, React, Tailwind CSS, GitHub, Vercel.
+
+2. SUMERI — WEBSITE PROJECT
+Live URL:
+https://sumeri.vercel.app/
+
+Description:
+A website project included in the personal web portfolio. The business
+purpose, feature set, technical stack, and exact development contribution have
+not been documented here.
+
+Before publication:
+Inspect the live website and project files. Write the case study from the
+actual product and implementation. Do not invent its business category or
+features.
+
+3. NEOCUT DIGITAL — CREATIVE AGENCY WEBSITE
+Live URL:
+https://neocutdigital.vercel.app/
+
+Description:
+A website for NeoCut Digital, a creative video and content agency. The agency's
+service areas include AI explanation videos, cinematic edits, kids'
+animation, promotional videos, and branding videos. The visual identity was
+discussed with a premium navy-based direction.
+
+Before publication:
+Verify the live website features and the exact development stack. Distinguish
+personal development work from agency services.
+
+4. SI ENTERPRISE — ENTERPRISE APPLICATION
+Live URL:
+https://sienterprise.vercel.app/
+
+Description:
+An enterprise application included in the portfolio. Its business purpose,
+modules, user workflows, technical architecture, and implementation details
+have not been documented here.
+
+Before publication:
+Inspect the application and source files. Describe only the modules and
+workflows that can be verified.
+
+
+8. VIDEO PRODUCTION & CREATIVE PORTFOLIO
+----------------------------------------
+
+FREELANCE VIDEO EDITING
+Description:
+Freelance editing work across promotional videos, brand content, product
+videos, explainers, cinematic edits, and social media content. Work combines
+editing and post-production with AI-assisted visual production where useful.
+
+BRAND PROMOTIONAL VIDEOS
+Description:
+Promotional video production for businesses and brands, focused on presenting
+products, services, and brand identity through short-form visual storytelling
+and marketing-oriented editing.
+
+Example previously mentioned:
+A promotional video for Square Feet, a turf company.
+
+AI EXPLAINER VIDEOS
+Description:
+Explainer-style videos using AI-assisted visuals and editing to communicate
+ideas, products, or services in a clear visual format.
+
+CINEMATIC VIDEO EDITS
+Description:
+Cinematic editing focused on pacing, shot selection, transitions, color
+treatment, and polished visual presentation.
+
+KIDS' ANIMATION & CARTOON VIDEOS
+Description:
+Children-oriented animated content, including cartoon visuals and
+character-based storytelling.
+
+MEDICAL EXPLAINER & 3D VISUALIZATION VIDEOS
+Description:
+Medical and educational explainer-video concepts using visual storytelling.
+Approaches discussed include hand-drawn-style visuals and realistic 3D
+visualization.
+
+PRODUCT PROMOTION VIDEOS
+Description:
+Product-focused promotional content designed to highlight product features,
+presentation, and brand value through edited or AI-assisted video.
+
+AUTOLINIUM SOCIAL MEDIA & PROMOTIONAL VIDEOS
+Description:
+Marketing and promotional video content created in the Autolinium Ltd. work
+context to support social media and product-related communication.
+
+Creative tools discussed:
+Adobe Premiere Pro, Adobe After Effects, CapCut, Filmora, Veo 3, Nano Banana,
+Kling, Runway, Midjourney, Sora, Pika, and ElevenLabs.
+
+Portfolio evidence:
+Use actual final videos, selected frames, thumbnails, or links. Do not present
+a concept or storyboard as a completed client deliverable.
+
+
+9. SERVICES THAT CAN BE PRESENTED
+---------------------------------
+
+Potential service categories based on the work described:
+
+AI AUTOMATION
+- Workflow automation
+- AI agent workflow development
+- Business process automation
+- Human-in-the-loop workflow design
+- Lead qualification and outreach workflows
+- Social media and content workflow automation
+
+VOICE AI
+- AI voice-agent workflow setup
+- Voice-based lead handling
+- Telephony and workflow integrations
+
+WEB DEVELOPMENT
+- Business and portfolio websites
+- Landing pages
+- Interactive web experiences
+- AI-assisted web application prototypes
+
+VIDEO & CREATIVE PRODUCTION
+- Brand promotional videos
+- Product promotional videos
+- AI explainer videos
+- Cinematic video editing
+- Social media video content
+- AI-assisted video production
+
+Do not publish fixed prices unless current pricing is confirmed.
+
+
+10. EDUCATION
+-------------
+
+Education details previously mentioned:
+- BSS in Political Science at the University of Chittagong.
+- International Islamic University Chittagong, Department of English, was also
+  mentioned in a separate context.
+
+These references are inconsistent or may refer to different periods or
+circumstances. Confirm the correct institution, department, degree, and current
+status before adding an education section to the public website.
+
+Do not publish an assumed graduation year, CGPA, or academic status.
+
+
+11. PUBLIC LINKS & CONTACT
+--------------------------
+
+Portfolio website:
+https://saifportfolio-nine.vercel.app/
+
+Older portfolio:
+https://saifportfolio.tiiny.site/
+
+Project websites:
+- Time and Tide: https://t-ime-tide.vercel.app/
+- Sumeri: https://sumeri.vercel.app/
+- NeoCut Digital: https://neocutdigital.vercel.app/
+- SI Enterprise: https://sienterprise.vercel.app/
+
+GitHub repository previously shared:
+https://github.com/Saif-Cipher/TIme-Tide
+
+Biniyog application portfolio link previously used:
+http://saifportfoliome.vercel.app/
+
+Contact details:
+Add the user's confirmed professional email, phone number, LinkedIn profile,
+GitHub profile, and other public contact links. These details are not included
+here because confirmed current values are not available in this document.
+
+
+12. SUGGESTED PORTFOLIO WEBSITE STRUCTURE
+-----------------------------------------
+
+1. HOME
+   - Name and professional headline
+   - Short introduction
+   - Primary calls to action: View Projects / Contact
+   - Selected project previews
+
+2. ABOUT
+   - Professional introduction
+   - Core specializations
+   - Experience summary
+   - Tools and technologies
+
+3. PROJECTS
+   - AI Automation
+   - Websites & Applications
+   - Video & Creative Production
+   - Each project should have a detail page or case-study section when enough
+     verified information is available.
+
+4. SERVICES
+   - AI Automation
+   - Voice AI
+   - Web Development
+   - Video Editing & AI Video Production
+
+5. EXPERIENCE
+   - Autolinium Ltd. internship
+   - Verified freelance work, if the user wants it listed separately
+
+6. CONTACT
+   - Professional email
+   - LinkedIn
+   - GitHub
+   - Relevant social links
+
+
+13. PORTFOLIO CONTENT & ACCURACY RULES
+--------------------------------------
+
+- Use "Saif Hossain" as the portfolio name.
+- Keep the professional positioning centered on AI automation, workflow
+  engineering, and creative technology.
+- The automation section must contain exactly the seven confirmed project
+  names in Section 6.
+- Voicium belongs in the Autolinium experience context unless the user
+  separately confirms it as an independent portfolio project.
+- Do not add Automated AI Video-Making System, Invoice & Receipt Extraction /
+  ETL Pipeline, Mess Monthly Cost Automation, Weekly KPI Reporter, or other
+  unconfirmed projects to the seven-project automation list.
+- Do not invent project descriptions beyond the evidence available.
+- Do not invent project status, client names, testimonials, statistics,
+  revenue, time saved, conversion improvements, or user counts.
+- Clearly distinguish employment contributions, freelance work, personal
+  projects, prototypes, and concepts.
+- Use real screenshots, real workflow canvases, actual app interfaces, and
+  actual video frames.
+- Keep each project's technology stack specific to that project.
+- Confirm education, dates, contact details, and project status before
+  publishing.
+- A portfolio should prioritize evidence of work over unsupported claims.
+
+
+14. INFORMATION STILL TO VERIFY
+-------------------------------
+
+[ ] Confirm current education details and institution.
+[ ] Confirm Autolinium internship end date and exact title.
+[ ] Confirm which of the seven automation projects are completed, prototypes,
+    in progress, or concepts.
+[ ] Add actual tools and integrations for each automation project.
+[ ] Add screenshots or workflow exports for automation projects.
+[ ] Confirm the purpose and features of Sumeri.
+[ ] Confirm the purpose, modules, and stack of SI Enterprise.
+[ ] Confirm the exact development contribution and stack for NeoCut Digital.
+[ ] Confirm which video projects are completed and publicly shareable.
+[ ] Confirm whether the previously mentioned 50+ project count is accurate
+    and suitable for public use.
+[ ] Add current professional email and social links.
+[ ] Add client testimonials or measurable outcomes only when evidence exists.
+
+END OF PORTFOLIO MASTER CONTENT

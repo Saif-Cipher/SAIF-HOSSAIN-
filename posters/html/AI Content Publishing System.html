@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Content Publishing System</title>
+<style>
+
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/DMSerifDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/PlayfairDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/BigShouldersDisplay-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Anton'; src: url('../fonts/Anton-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('../fonts/Oswald-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/Fraunces-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/CormorantGaramond-700-italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-400-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/BodoniModa-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Space Grotesk'; src: url('../fonts/SpaceGrotesk-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/JetBrainsMono-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Syne'; src: url('../fonts/Syne-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-800-normal.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Unbounded'; src: url('../fonts/Unbounded-900-normal.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Archivo Black'; src: url('../fonts/ArchivoBlack-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Six Caps'; src: url('../fonts/SixCaps-400-normal.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-500-normal.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-600-normal.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Teko'; src: url('../fonts/Teko-700-normal.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  --c60: #F2EFE9;
+  --c30: #19202B;
+  --c10: #FF491C;
+  --c30-80: rgba(25,32,43,0.8);
+  --c30-55: rgba(25,32,43,0.55);
+  --c30-28: rgba(25,32,43,0.28);
+  --c30-16: rgba(25,32,43,0.16);
+  --c30-09: rgba(25,32,43,0.09);
+  --c30-05: rgba(25,32,43,0.05);
+  --c10-65: rgba(255,73,28,0.65);
+  --c10-35: rgba(255,73,28,0.35);
+  --c10-18: rgba(255,73,28,0.18);
+  --c10-08: rgba(255,73,28,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+  color: var(--c30);
+  font-family: 'Space Grotesk', sans-serif;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+.poster {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--c60);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 40;
+}
+.frame-border {
+  position: absolute;
+  inset: 34px;
+  border: 1px solid var(--c30-16);
+  pointer-events: none;
+  z-index: 30;
+}
+.reg {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--c10);
+  border-style: solid;
+  z-index: 32;
+  pointer-events: none;
+}
+.reg.tl { top: 28px; left: 28px; border-width: 2px 0 0 2px; }
+.reg.tr { top: 28px; right: 28px; border-width: 2px 2px 0 0; }
+.reg.bl { bottom: 28px; left: 28px; border-width: 0 0 2px 2px; }
+.reg.br { bottom: 28px; right: 28px; border-width: 0 2px 2px 0; }
+.hud-top {
+  position: absolute;
+  top: 56px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.hud-top .idx {
+  color: var(--c10);
+  font-weight: 700;
+}
+.hud-top .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c10);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.hud-bottom {
+  position: absolute;
+  bottom: 54px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c30-55);
+  z-index: 25;
+}
+.palette-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.swatch-strip {
+  display: flex;
+  width: 110px;
+  height: 10px;
+  border: 1px solid var(--c30-28);
+  overflow: hidden;
+}
+.swatch-strip .s60 { width: 60%; background: var(--c60); }
+.swatch-strip .s30 { width: 30%; background: var(--c30); }
+.swatch-strip .s10 { width: 10%; background: var(--c10); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.accent { color: var(--c10); }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--c30-28);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c30);
+}
+.tag.hot {
+  border-color: var(--c10);
+  color: var(--c10);
+  background: var(--c10-08);
+}
+
+.stripe-bg { position:absolute; right:0; top:0; bottom:0; width:640px; background:repeating-linear-gradient(135deg, rgba(25,32,43,0.035) 0, rgba(25,32,43,0.035) 2px, transparent 2px, transparent 22px); pointer-events:none; }
+.band-top { position:absolute; left:72px; right:72px; top:104px; height:2px; background:var(--c30); }
+.hero-02 { position:absolute; left:72px; right:72px; top:126px; display:flex; justify-content:space-between; align-items:flex-end; }
+.kicker { font-size:14px; letter-spacing:0.22em; margin-bottom:14px; font-weight:700; }
+.h1-02 { font-family:'Six Caps', sans-serif; font-size:178px; line-height:0.93; letter-spacing:0.015em; text-transform:uppercase; color:var(--c30); }
+.h-right { width:540px; display:flex; flex-direction:column; align-items:flex-end; padding-bottom:18px; }
+.lead-02 { font-size:22px; line-height:1.45; color:rgba(25,32,43,0.82); text-align:right; max-width:460px; margin-top:10px; }
+.conveyor { position:absolute; left:72px; right:72px; bottom:112px; display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; }
+.stage { border:2px solid; padding:30px 28px; height:215px; display:flex; flex-direction:column; justify-content:space-between; }
+.st-top { display:flex; justify-content:space-between; align-items:center; }
+.st-dot { width:12px; height:12px; border-radius:50%; }
+.st-title { font-family:'Big Shoulders Display', sans-serif; font-weight:900; font-size:64px; line-height:0.9; letter-spacing:0.02em; }
+.st-desc { font-size:18px; line-height:1.35; }
+
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="frame-border"></div>
+  <div class="reg tl"></div><div class="reg tr"></div>
+  <div class="reg bl"></div><div class="reg br"></div>
+  <div class="hud-top">
+    <div><span class="dot"></span><span class="idx">02 / 19</span> &nbsp;—&nbsp; AI Automation &amp; Workflow Systems</div>
+    <div>SAIF HOSSAIN PORTFOLIO &nbsp;//&nbsp; EDITORIAL PIPELINE</div>
+  </div>
+  
+<div class="band-top"></div>
+<div class="stripe-bg"></div>
+<div class="hero-02">
+  <div class="h-left">
+    <div class="kicker mono" style="color:#FF491C;">PIPELINE ARCHITECTURE // 02</div>
+    <h1 class="h1-02">CONTENT<br>PUBLISHING<br><span style="color:#FF491C;">SYSTEM</span></h1>
+  </div>
+  <div class="h-right">
+    <svg viewBox="0 0 380 340" width="380" height="340">
+      <rect x="20" y="20" width="200" height="260" fill="none" stroke="#19202B" stroke-width="2"/>
+      <rect x="75" y="55" width="200" height="260" fill="rgba(25,32,43,0.08)" stroke="#19202B" stroke-width="2"/>
+      <rect x="130" y="30" width="210" height="270" fill="#F2EFE9" stroke="#FF491C" stroke-width="3"/>
+      <line x1="158" y1="78" x2="310" y2="78" stroke="#FF491C" stroke-width="6"/>
+      <line x1="158" y1="112" x2="292" y2="112" stroke="#19202B" stroke-width="2.5"/>
+      <line x1="158" y1="138" x2="310" y2="138" stroke="rgba(25,32,43,0.45)" stroke-width="2"/>
+      <line x1="158" y1="164" x2="270" y2="164" stroke="rgba(25,32,43,0.45)" stroke-width="2"/>
+      <rect x="158" y="200" width="152" height="66" fill="rgba(255,73,28,0.12)" stroke="#FF491C" stroke-width="1.5"/>
+      <circle cx="294" cy="233" r="14" fill="#FF491C"/>
+      <polyline points="288,233 292,238 301,228" fill="none" stroke="#F2EFE9" stroke-width="2.5"/>
+      <text x="172" y="238" fill="#19202B" font-family="JetBrains Mono" font-size="13" font-weight="700" letter-spacing="2">READY</text>
+    </svg>
+    <p class="lead-02">An AI-assisted system designed to structure and streamline content publishing workflows end to end.</p>
+  </div>
+</div>
+<div class="conveyor">
+  
+    <div class="stage" style="background:transparent; border-color:rgba(25,32,43,0.35); color:#19202B;">
+      <div class="st-top">
+        <span class="mono" style="font-size:14px; letter-spacing:0.18em; opacity:0.55;">STAGE 01</span>
+        <span class="st-dot" style="background:#FF491C;"></span>
+      </div>
+      <div class="st-title">INGEST</div>
+      <div class="st-desc" style="color:rgba(25,32,43,0.68);">Source brief & media assets</div>
+    </div>
+    
+    <div class="stage" style="background:transparent; border-color:rgba(25,32,43,0.35); color:#19202B;">
+      <div class="st-top">
+        <span class="mono" style="font-size:14px; letter-spacing:0.18em; opacity:0.55;">STAGE 02</span>
+        <span class="st-dot" style="background:#FF491C;"></span>
+      </div>
+      <div class="st-title">COMPOSE</div>
+      <div class="st-desc" style="color:rgba(25,32,43,0.68);">AI-assisted workflow drafting</div>
+    </div>
+    
+    <div class="stage" style="background:#FF491C; border-color:#FF491C; color:#F2EFE9;">
+      <div class="st-top">
+        <span class="mono" style="font-size:14px; letter-spacing:0.18em; opacity:0.95;">STAGE 03</span>
+        <span class="st-dot" style="background:#F2EFE9;"></span>
+      </div>
+      <div class="st-title">VERIFY</div>
+      <div class="st-desc" style="color:rgba(242,239,233,0.88);">Editorial & approval gate</div>
+    </div>
+    
+    <div class="stage" style="background:transparent; border-color:rgba(25,32,43,0.35); color:#19202B;">
+      <div class="st-top">
+        <span class="mono" style="font-size:14px; letter-spacing:0.18em; opacity:0.55;">STAGE 04</span>
+        <span class="st-dot" style="background:#FF491C;"></span>
+      </div>
+      <div class="st-title">PUBLISH</div>
+      <div class="st-desc" style="color:rgba(25,32,43,0.68);">Coordinated channel dispatch</div>
+    </div>
+    
+</div>
+
+  <div class="hud-bottom">
+    <div>60-30-10 &nbsp;·&nbsp; #F2EFE9 / #19202B / #FF491C</div>
+    <div class="palette-bar">
+      <div class="swatch-strip"><div class="s60"></div><div class="s30"></div><div class="s10"></div></div>
+      <span>16:9 // 1920×1080</span>
+    </div>
+  </div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>
