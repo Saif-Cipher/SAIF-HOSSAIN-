@@ -1,5 +1,4 @@
 import { Navbar } from "@/components/navigation/Navbar";
-import { CustomCursor } from "@/components/shared/CustomCursor";
 import { CompanionRobot } from "@/components/shared/CompanionRobot";
 import { CinematicHero } from "@/components/hero/CinematicHero";
 import { IntroSection } from "@/components/introduction/IntroSection";
@@ -12,7 +11,6 @@ import { ContactSection } from "@/components/contact/ContactSection";
 export default function HomePage() {
   return (
     <>
-      <CustomCursor />
       <CompanionRobot />
       <Navbar />
       <main id="main-content">
