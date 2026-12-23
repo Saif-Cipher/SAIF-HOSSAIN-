@@ -125,12 +125,12 @@ function CircularLinkBadge({ item }: { item: CircularLinkSpec }) {
       rel="noopener noreferrer"
       aria-label={item.label}
       className={cn(
-        "avara-badge group relative flex h-[156px] w-[156px] items-center justify-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        item.variant === "plain" && "border border-white/15 bg-transparent hover:border-accent hover:bg-accent",
-        item.variant === "disc" && "border border-white/18 bg-white/[0.06] shadow-[0_12px_36px_rgba(0,0,0,0.35)] hover:border-accent hover:bg-accent",
-        item.variant === "soft" && "border border-white/10 bg-white/[0.09] hover:border-accent hover:bg-accent",
-        item.variant === "solid" && "border border-accent bg-accent hover:border-white hover:bg-white",
-        item.variant === "aura" && "border border-white/20 bg-white/[0.05] shadow-[0_0_40px_rgba(229,9,20,0.18)] hover:border-accent hover:bg-accent"
+        "avara-badge group relative flex aspect-square w-[clamp(124px,37vw,156px)] sm:w-[clamp(134px,18vw,156px)] items-center justify-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95",
+        item.variant === "plain" && "border border-white/15 bg-transparent hover:border-accent hover:bg-accent active:border-accent active:bg-accent",
+        item.variant === "disc" && "border border-white/18 bg-white/[0.06] shadow-[0_12px_36px_rgba(0,0,0,0.35)] hover:border-accent hover:bg-accent active:border-accent active:bg-accent",
+        item.variant === "soft" && "border border-white/10 bg-white/[0.09] hover:border-accent hover:bg-accent active:border-accent active:bg-accent",
+        item.variant === "solid" && "border border-accent bg-accent hover:border-white hover:bg-white active:border-white active:bg-white",
+        item.variant === "aura" && "border border-white/20 bg-white/[0.05] shadow-[0_0_40px_rgba(229,9,20,0.18)] hover:border-accent hover:bg-accent active:border-accent active:bg-accent"
       )}
     >
       {/* Rotating SVG circular headline text */}
@@ -249,8 +249,8 @@ export function ContactSection() {
         </div>
 
         {/* Avara Circular Text badge grid (headlines only!) */}
-        <div className="mt-20 border-t border-white/12 pt-14">
-          <ul className="grid grid-cols-2 place-items-center gap-8 sm:grid-cols-4 sm:gap-10">
+        <div className="mt-16 border-t border-white/12 pt-12 sm:mt-20 sm:pt-14">
+          <ul className="grid grid-cols-2 place-items-center gap-4 sm:grid-cols-4 sm:gap-8 lg:gap-10">
             {CIRCULAR_LINKS.map((item) => (
               <li key={item.href}>
                 <CircularLinkBadge item={item} />

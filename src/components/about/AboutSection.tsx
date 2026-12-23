@@ -110,7 +110,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Portrait with slit reveal & crimson backing frame */}
           <div className="lg:col-span-5" data-portrait-wrap>
-            <div className="relative mx-auto max-w-[440px]">
+            <div className="relative mx-auto max-w-[min(440px,calc(100%-18px))]">
               <div
                 data-portrait-frame
                 aria-hidden="true"
@@ -118,7 +118,7 @@ export function AboutSection() {
               />
               <figure
                 data-portrait-clip
-                className="relative aspect-[3/4] w-full overflow-hidden bg-surface shadow-xl"
+                className="relative aspect-[3/4] w-full overflow-hidden bg-surface shadow-xl transition-transform duration-300 active:scale-[0.99]"
               >
                 <img
                   src={ASSET_MANIFEST.portrait.src ?? ASSET_MANIFEST.portrait.fallbackSrc}

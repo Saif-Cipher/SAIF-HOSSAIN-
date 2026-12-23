@@ -55,6 +55,7 @@ export function CinematicHero() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const leftTextRef = useRef<HTMLDivElement | null>(null);
   const rightTextRef = useRef<HTMLDivElement | null>(null);
+  const mobileTextRef = useRef<HTMLDivElement | null>(null);
   const cueRef = useRef<HTMLDivElement | null>(null);
   const dissolveRef = useRef<HTMLDivElement | null>(null);
 
@@ -77,7 +78,7 @@ export function CinematicHero() {
   }, []);
 
   useEffect(() => {
-    if (!isDesktop || prefersReduced) return;
+    if (prefersReduced) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
@@ -123,7 +124,7 @@ export function CinematicHero() {
       }
     };
 
-    // Inertia rAF loop: turns discrete mouse-wheel ticks into silky-smooth film motion
+    // Inertia rAF loop: turns mouse-wheel and touch swipes into silky film motion
     const tick = () => {
       if (cancelled) return;
       const diff = targetFrameRef.current - displayFrameRef.current;
@@ -162,27 +163,74 @@ export function CinematicHero() {
       };
     });
 
-    const onResize = () => renderFrame(Math.round(displayFrameRef.current), true);
-    window.addEventListener("resize", onResize, { passive: true });
-
-    ensureGsapRegistered();
+    const stageEl = stageRef.current;
     const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) {
+    const onResize = () => {
+      renderFrame(Math.round(displayFrameRef.current), true);
+      if (isDesktop) ScrollTrigger.refresh();
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+    let ro: ResizeObserver | undefined;
+    if (stageEl && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => renderFrame(Math.round(displayFrameRef.current), true));
+      ro.observe(stageEl);
+    }
+
+    if (!section || !stageEl) {
       return () => {
         cancelled = true;
         window.cancelAnimationFrame(rafId);
         window.removeEventListener("resize", onResize);
+        ro?.disconnect();
       };
     }
 
+    // Mobile (<768px): pure sticky container scrub — zero scroll lock, native touch momentum
+    if (!isDesktop) {
+      const updateMobileScroll = () => {
+        const rect = section.getBoundingClientRect();
+        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        targetFrameRef.current = progress * (FRAME_COUNT - 1);
+
+        if (mobileTextRef.current) {
+          const textOp = 1 - Math.min(1, Math.max(0, (progress - 0.02) / 0.2));
+          mobileTextRef.current.style.opacity = String(textOp);
+          mobileTextRef.current.style.transform = `translate3d(0, ${(1 - textOp) * 16}px, 0)`;
+        }
+        if (cueRef.current) {
+          cueRef.current.style.opacity = String(1 - Math.min(1, progress / 0.1));
+        }
+        if (canvasWrapRef.current) {
+          const zoomProgress = Math.min(1, Math.max(0, (progress - 0.82) / 0.18));
+          const s = 1 + zoomProgress * 0.24;
+          canvasWrapRef.current.style.transform = `scale(${s})`;
+        }
+        if (dissolveRef.current) {
+          const disProgress = Math.min(1, Math.max(0, (progress - 0.89) / 0.11));
+          dissolveRef.current.style.opacity = String(disProgress);
+        }
+      };
+
+      updateMobileScroll();
+      window.addEventListener("scroll", updateMobileScroll, { passive: true });
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(rafId);
+        window.removeEventListener("resize", onResize);
+        window.removeEventListener("scroll", updateMobileScroll);
+        ro?.disconnect();
+      };
+    }
+
+    ensureGsapRegistered();
     const gsapCtx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
           end: "+=200%",
-          pin: stage,
+          pin: stageEl,
           scrub: 0.35,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -212,7 +260,6 @@ export function CinematicHero() {
         tl.to(cueRef.current, { opacity: 0, y: 10, duration: 0.09 }, 0);
       }
 
-      // Push subtly past the black laptop bezel on final frames so only pure glowing white fills the viewport
       if (canvasWrapRef.current) {
         tl.fromTo(
           canvasWrapRef.current,
@@ -258,6 +305,7 @@ export function CinematicHero() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", refresh);
+      ro?.disconnect();
       gsapCtx.revert();
     };
   }, [isDesktop, prefersReduced]);
@@ -267,11 +315,11 @@ export function CinematicHero() {
       id="home"
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative bg-studio"
+      className="relative bg-studio max-md:h-[205dvh]"
     >
       <div
         ref={stageRef}
-        className="relative flex h-[100dvh] min-h-[580px] w-full items-center overflow-hidden bg-studio"
+        className="relative flex h-[100dvh] min-h-[540px] w-full items-center overflow-hidden bg-studio max-md:sticky max-md:top-0"
       >
         {/* Scale wrapper smoothly pushes past the laptop bezel into pure white on final scroll */}
         <div
@@ -285,8 +333,8 @@ export function CinematicHero() {
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_45%]"
           />
 
-          {/* Liquid-smooth 180-frame Canvas sequence from the real 10s camera-orbit video */}
-          {isDesktop && !prefersReduced && (
+          {/* Liquid-smooth 180-frame Canvas sequence on both desktop and mobile */}
+          {!prefersReduced && (
             <canvas
               ref={canvasRef}
               aria-label={ASSET_MANIFEST.heroVideo.ariaLabel}
@@ -330,16 +378,21 @@ export function CinematicHero() {
         </div>
 
         {/* Mobile name overlay */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex flex-col items-center px-6 text-center md:hidden">
-          <h1 className="type-display text-4xl text-ink">
-            Saif{" "}
-            <span className="type-editorial-serif font-normal text-accent">
-              Hossain.
-            </span>
-          </h1>
-          <p className="mt-1.5 text-xs font-medium text-muted">
-            AI Automation Specialist · Workflow Engineer
-          </p>
+        <div
+          ref={mobileTextRef}
+          className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex flex-col items-center px-5 text-center md:hidden"
+        >
+          <div className="rounded-2xl bg-canvas/75 px-4 py-2.5 backdrop-blur-md">
+            <h1 className="type-display text-[clamp(1.85rem,6.8vw,2.5rem)] text-ink">
+              Saif{" "}
+              <span className="type-editorial-serif font-normal text-accent">
+                Hossain.
+              </span>
+            </h1>
+            <p className="mt-1 text-[11px] font-medium text-muted">
+              AI Automation Specialist · Workflow Engineer
+            </p>
+          </div>
         </div>
 
         {/* Minimal bottom Scroll to Enter cue */}

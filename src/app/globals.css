@@ -31,6 +31,7 @@ html {
   background-color: var(--studio);
   color: var(--ink);
   scroll-behavior: smooth;
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
   overflow-x: clip;
 }
 
@@ -46,8 +47,24 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
+  overflow-wrap: break-word;
   text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+@media (pointer: coarse) {
+  :where(button, [role="button"], nav a) {
+    min-block-size: 40px;
+  }
 }
 
 :where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
@@ -403,13 +420,31 @@ dialog::backdrop {
 }
 
 .avara-badge:hover .avara-roll-out,
+.avara-badge:active .avara-roll-out,
 .avara-badge:focus-visible .avara-roll-out {
   transform: translate(150%, -150%);
 }
 
 .avara-badge:hover .avara-roll-in,
+.avara-badge:active .avara-roll-in,
 .avara-badge:focus-visible .avara-roll-in {
   transform: translate(0, 0);
+}
+
+/* Companion Robot chest LED glow pulse */
+@media (prefers-reduced-motion: no-preference) {
+  .robot-chest-pulse {
+    animation: robotChestPulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes robotChestPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* Native dialog reveal animation */

@@ -140,8 +140,8 @@ export function SkillsSection() {
               </span>
             </h2>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.65] text-muted">
-              Click any node to inspect its connection across AI models,
-              automation workflows, and web engineering. Click the center orb to
+              Tap or click any node to inspect its connection across AI models,
+              automation workflows, and web engineering. Tap the center orb to
               pause or resume motion.
             </p>
           </div>
@@ -166,8 +166,11 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* 3-ring concentric Orbit stage */}
-        <div className="relative mx-auto mt-14 aspect-square w-full max-w-[680px] select-none sm:mt-16">
+        {/* 3-ring concentric Orbit stage — fluidly scaled with CSS container query units */}
+        <div
+          className="relative mx-auto mt-12 aspect-square w-full max-w-[min(680px,92vw)] select-none sm:mt-16"
+          style={{ containerType: "inline-size" }}
+        >
           {/* Static orbit track rings + glowing accent dots + dashed radial connectors */}
           <svg
             viewBox="0 0 640 640"
@@ -295,17 +298,24 @@ export function SkillsSection() {
                             aria-label={`${node.label} — ${node.group}`}
                             aria-pressed={isSelected}
                             className={cn(
-                              "pointer-events-auto relative flex h-11 w-11 items-center justify-center rounded-full border bg-canvas shadow-[0_6px_20px_rgba(17,17,17,0.08)] transition-all duration-200 sm:h-13 sm:w-13",
+                              "pointer-events-auto relative flex items-center justify-center rounded-full border bg-canvas shadow-[0_6px_20px_rgba(17,17,17,0.08)] transition-all duration-200 after:absolute after:inset-[-7px] after:content-['']",
                               isSelected
                                 ? "scale-115 border-accent ring-4 ring-accent/15 shadow-[0_10px_28px_rgba(229,9,20,0.2)]"
-                                : "border-ink/10 hover:scale-105 hover:border-accent/60"
+                                : "border-ink/10 hover:scale-105 hover:border-accent/60 active:scale-95"
                             )}
+                            style={{
+                              width: "clamp(28px, 8.2cqi, 54px)",
+                              height: "clamp(28px, 8.2cqi, 54px)",
+                            }}
                           >
                             <svg
                               aria-hidden="true"
                               viewBox="0 0 24 24"
                               fill={node.brandColor ?? "#111111"}
-                              className="h-5 w-5 sm:h-5.5 sm:w-5.5"
+                              style={{
+                                width: "clamp(13px, 3.6cqi, 22px)",
+                                height: "clamp(13px, 3.6cqi, 22px)",
+                              }}
                             >
                               <path d={node.icon.path} />
                             </svg>
@@ -314,7 +324,7 @@ export function SkillsSection() {
                           {isSelected && (
                             <span
                               role="status"
-                              className="pointer-events-none absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[11px] font-semibold tracking-[0.01em] text-white shadow-lg"
+                              className="pointer-events-none absolute top-[calc(100%+6px)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 text-[clamp(9.5px,1.8cqi,11.5px)] font-semibold tracking-[0.01em] text-white shadow-lg"
                             >
                               {node.label}
                             </span>
@@ -333,15 +343,23 @@ export function SkillsSection() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={effectivePaused ? "Resume orbit motion" : "Pause orbit motion"}
-            className="group absolute left-1/2 top-1/2 z-40 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/20 bg-canvas shadow-[0_14px_40px_rgba(229,9,20,0.14)] transition-transform hover:scale-105 sm:h-28 sm:w-28"
+            className="group absolute left-1/2 top-1/2 z-40 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/20 bg-canvas shadow-[0_14px_40px_rgba(229,9,20,0.14)] transition-transform hover:scale-105 active:scale-95"
+            style={{
+              width: "clamp(62px, 18.5cqi, 114px)",
+              height: "clamp(62px, 18.5cqi, 114px)",
+            }}
           >
             <svg
               viewBox="0 0 100 100"
               aria-hidden="true"
               className={cn(
-                "h-16 w-16 text-accent transition-opacity group-hover:opacity-25 sm:h-20 sm:w-20",
+                "text-accent transition-opacity group-hover:opacity-25",
                 !effectivePaused && "orbit-cw-slow"
               )}
+              style={{
+                width: "clamp(42px, 12.5cqi, 80px)",
+                height: "clamp(42px, 12.5cqi, 80px)",
+              }}
             >
               <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.6" />
               <ellipse cx="50" cy="50" rx="36" ry="14" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />

@@ -275,12 +275,13 @@ export function SelectedWorkSection() {
                 if (dragStartRef.current === null) return;
                 const delta = e.clientX - dragStartRef.current;
                 dragStartRef.current = null;
-                if (Math.abs(delta) > 28) {
+                if (Math.abs(delta) > 22) {
                   setAutoPlay(false);
                   setActiveIdx((i) => (delta < 0 ? (i + 1) % count : (i - 1 + count) % count));
                 }
               }}
-              className="relative aspect-square w-full max-w-[440px] cursor-grab select-none active:cursor-grabbing focus-visible:outline-accent"
+              className="relative aspect-square w-full max-w-[min(440px,92vw)] cursor-grab select-none active:cursor-grabbing focus-visible:outline-accent"
+              style={{ containerType: "inline-size", touchAction: "pan-y" }}
             >
               <svg viewBox="0 0 440 440" className="h-full w-full">
                 {/* Outer Gauge Tick Ring */}
@@ -377,15 +378,24 @@ export function SelectedWorkSection() {
                 </g>
               </svg>
 
-              {/* Center circular hub showing active project title & category */}
-              <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-[176px] w-[176px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full px-5 text-center">
+              {/* Center circular hub showing active project title & category — fluid container sizing */}
+              <div
+                className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full px-3 text-center"
+                style={{ width: "39cqi", height: "39cqi" }}
+              >
                 <p
-                  className="text-lg font-bold tracking-[-0.03em] leading-[1.15] text-white line-clamp-2"
-                  style={{ transition: "opacity 0.3s ease" }}
+                  className="font-bold tracking-[-0.03em] leading-[1.14] text-white line-clamp-2"
+                  style={{
+                    fontSize: "clamp(0.78rem, 4.1cqi, 1.15rem)",
+                    transition: "opacity 0.3s ease",
+                  }}
                 >
                   {activeProject.shortTitle}
                 </p>
-                <p className="mt-2 text-[11px] font-medium text-white/55 line-clamp-1">
+                <p
+                  className="mt-1.5 font-medium text-white/55 line-clamp-1"
+                  style={{ fontSize: "clamp(9.5px, 2.5cqi, 11.5px)" }}
+                >
                   {activeProject.categoryLabel.split(" ")[0]}
                 </p>
               </div>
@@ -438,9 +448,24 @@ export function SelectedWorkSection() {
             </div>
           </div>
 
-          {/* RIGHT: Live 16:9 Project Stage */}
+          {/* RIGHT: Live 16:9 Project Stage (swipeable on mobile touchscreens) */}
           <div className="lg:col-span-7">
-            <article className="rounded-3xl border border-white/12 bg-white/[0.03] p-5 sm:p-7">
+            <article
+              onPointerDown={(e) => {
+                dragStartRef.current = e.clientX;
+              }}
+              onPointerUp={(e) => {
+                if (dragStartRef.current === null) return;
+                const delta = e.clientX - dragStartRef.current;
+                dragStartRef.current = null;
+                if (Math.abs(delta) > 40) {
+                  setAutoPlay(false);
+                  setActiveIdx((i) => (delta < 0 ? (i + 1) % count : (i - 1 + count) % count));
+                }
+              }}
+              className="rounded-3xl border border-white/12 bg-white/[0.03] p-4 sm:p-7"
+              style={{ touchAction: "pan-y" }}
+            >
               <button
                 type="button"
                 onClick={() => openProject(activeProject)}

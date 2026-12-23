@@ -57,7 +57,15 @@ export function Navbar() {
   useEffect(() => {
     const onResize = () => measurePill(displayId);
     window.addEventListener("resize", onResize, { passive: true });
-    return () => window.removeEventListener("resize", onResize);
+    let ro: ResizeObserver | undefined;
+    if (navRef.current && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(onResize);
+      ro.observe(navRef.current);
+    }
+    return () => {
+      window.removeEventListener("resize", onResize);
+      ro?.disconnect();
+    };
   }, [displayId, measurePill]);
 
   useEffect(() => {
@@ -129,6 +137,7 @@ export function Navbar() {
         "fixed inset-x-0 top-0 z-50 transition-[color,opacity] duration-300",
         onDark ? "text-white" : "text-ink"
       )}
+      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
       <a
         href="#intro"
@@ -137,7 +146,7 @@ export function Navbar() {
         Skip to main content
       </a>
 
-      <div className="mx-auto flex h-18 max-w-[1480px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-18 max-w-[1480px] items-center justify-between px-4 sm:px-8 lg:px-12">
         {/* Block-letter brand mark: SAIF• */}
         <a
           href="#home"
@@ -246,25 +255,52 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <nav
-          id="mobile-nav-panel"
-          aria-label="Mobile"
-          className="border-t border-hairline bg-canvas px-5 py-6 text-ink md:hidden"
-        >
-          <ul className="flex flex-col divide-y divide-hairline">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-12 items-center justify-between py-2 text-lg font-medium tracking-[-0.02em] text-ink hover:text-accent"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px] md:hidden"
+          />
+          <nav
+            id="mobile-nav-panel"
+            aria-label="Mobile"
+            className={cn(
+              "relative z-50 mx-4 mt-1 rounded-3xl p-4 shadow-2xl md:hidden",
+              onDark ? "liquid-glass-nav-dark text-white" : "liquid-glass-nav text-ink"
+            )}
+          >
+            <ul className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => {
+                const targetId = item.href.slice(1);
+                const isActive = activeId === targetId;
+                return (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isActive ? "location" : undefined}
+                      className={cn(
+                        "flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-medium tracking-[-0.02em] transition-colors",
+                        isActive
+                          ? onDark
+                            ? "bg-white/15 font-semibold text-white"
+                            : "bg-white/85 font-semibold text-ink shadow-sm"
+                          : onDark
+                          ? "text-white/80 active:bg-white/10"
+                          : "text-ink/80 active:bg-white/60"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </>
       )}
     </header>
   );

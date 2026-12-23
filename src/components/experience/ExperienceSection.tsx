@@ -6,6 +6,7 @@ import { EXPERIENCE_ENTRIES } from "@/data/experience";
 import { PROFILE } from "@/data/profile";
 import { EDITORIAL_EASE, ensureGsapRegistered } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { CertificationsBookshelf } from "./CertificationsBookshelf";
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -168,7 +169,7 @@ export function ExperienceSection() {
         {/* Education, Certifications, Leadership & Languages */}
         <div className="mt-28 grid grid-cols-1 gap-16 border-t border-hairline pt-20 lg:grid-cols-12">
           {/* Education (#5 confirmed from CV) */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <h2 className="type-display text-ink text-[clamp(2rem,1.4rem+2.2vw,3.4rem)]">
               Education
             </h2>
@@ -194,27 +195,13 @@ export function ExperienceSection() {
             </ul>
           </div>
 
-          {/* Certifications & Leadership / Languages */}
-          <div className="space-y-12 lg:col-span-5">
+          {/* Certifications Bookshelf & Leadership / Languages */}
+          <div className="space-y-12 lg:col-span-6">
             <div>
               <h2 className="type-display text-ink text-[clamp(2rem,1.4rem+2.2vw,3.4rem)]">
                 Certifications
               </h2>
-              <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {PROFILE.certifications.map((cert) => (
-                  <li
-                    key={`${cert.issuer}-${cert.title}`}
-                    className="rounded-2xl border border-hairline bg-surface p-4"
-                  >
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                      {cert.issuer}
-                    </span>
-                    <span className="mt-1.5 block text-sm font-medium leading-snug text-ink">
-                      {cert.title}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <CertificationsBookshelf />
             </div>
 
             <div className="grid grid-cols-1 gap-8 border-t border-hairline pt-8 sm:grid-cols-2">

@@ -116,7 +116,7 @@ export function ProjectDialog({
                 type="button"
                 onClick={onPrev}
                 aria-label="Previous project"
-                className="inline-flex h-10 w-10 items-center justify-center border border-hairline text-ink transition-colors hover:border-ink"
+                className="inline-flex h-11 w-11 items-center justify-center border border-hairline text-ink transition-colors hover:border-ink"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -124,7 +124,7 @@ export function ProjectDialog({
                 type="button"
                 onClick={onNext}
                 aria-label="Next project"
-                className="inline-flex h-10 w-10 items-center justify-center border border-hairline text-ink transition-colors hover:border-ink"
+                className="inline-flex h-11 w-11 items-center justify-center border border-hairline text-ink transition-colors hover:border-ink"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -133,7 +133,7 @@ export function ProjectDialog({
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close project detail"
-                className="inline-flex h-10 items-center gap-2 border border-ink bg-ink px-4 text-xs font-medium uppercase tracking-[0.12em] text-canvas transition-colors hover:border-accent hover:bg-accent"
+                className="inline-flex h-11 items-center gap-2 border border-ink bg-ink px-4 text-xs font-medium uppercase tracking-[0.12em] text-canvas transition-colors hover:border-accent hover:bg-accent"
               >
                 Close
                 <X className="h-4 w-4" aria-hidden="true" />

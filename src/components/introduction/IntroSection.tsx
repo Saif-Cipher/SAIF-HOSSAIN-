@@ -101,7 +101,7 @@ export function IntroSection() {
           <h2
             id="intro-heading"
             tabIndex={-1}
-            className="type-display text-ink text-[clamp(2.35rem,1.2rem+4.6vw,5.6rem)] leading-[1.03]"
+            className="type-display text-ink text-[clamp(2.05rem,1rem+4.4vw,5.6rem)] leading-[1.03]"
           >
             <span data-ink-word className="inline-block mr-[0.22em]">
               Hello,
