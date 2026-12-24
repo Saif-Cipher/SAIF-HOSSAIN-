@@ -6,8 +6,8 @@ const CSP_HEADER = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "img-src 'self' data: blob:",
-  "font-src 'self' https://fonts.gstatic.com data:",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data:",
+  "style-src 'self' 'unsafe-inline'",
   // Static Next.js 15 App Router emits inline RSC bootstrap scripts without per-request nonces
   "script-src 'self' 'unsafe-inline'",
   "connect-src 'self'",
