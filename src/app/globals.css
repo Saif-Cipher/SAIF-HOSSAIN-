@@ -358,6 +358,62 @@ dialog::backdrop {
   }
 }
 
+/* =====================================================================
+   21st.dev-inspired: Scanner Card Stream (@rahil1202)
+   ===================================================================== */
+.scanner-normal-layer {
+  clip-path: inset(0 0 0 var(--clip-left, 0%));
+}
+
+.scanner-ascii-layer {
+  clip-path: inset(0 calc(100% - var(--clip-reveal, 0%)) 0 0);
+}
+
+.scanner-ascii-flicker {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.72) 45%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.72) 45%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scanner-laser-pulse {
+    animation: scanBeamPulse 1.5s infinite alternate ease-in-out;
+  }
+  .scanner-ascii-flicker {
+    animation: asciiFlicker 0.16s infinite linear alternate-reverse;
+  }
+}
+
+@keyframes scanBeamPulse {
+  0% {
+    transform: translateX(-50%) scaleY(0.98);
+  }
+  100% {
+    transform: translateX(-50%) scaleY(1.02);
+  }
+}
+
+@keyframes asciiFlicker {
+  0%, 20%, 55%, 100% {
+    opacity: 1;
+  }
+  18%, 92% {
+    opacity: 0.88;
+  }
+  52% {
+    opacity: 0.78;
+  }
+}
+
 /* Native dialog reveal animation */
 dialog.project-dialog {
   opacity: 0;

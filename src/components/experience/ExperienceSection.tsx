@@ -6,7 +6,8 @@ import { EXPERIENCE_ENTRIES } from "@/data/experience";
 import { PROFILE } from "@/data/profile";
 import { EDITORIAL_EASE, ensureGsapRegistered } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { CertificationsBookshelf } from "./CertificationsBookshelf";
+import { CertificationsFolder } from "./CertificationsFolder";
+import { EducationScannerStream } from "./EducationScannerStream";
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -168,31 +169,12 @@ export function ExperienceSection() {
 
         {/* Education, Certifications, Leadership & Languages */}
         <div className="mt-28 grid grid-cols-1 gap-16 border-t border-hairline pt-20 lg:grid-cols-12">
-          {/* Education (#5 confirmed from CV) */}
+          {/* Education Scanner Card Stream (#5 confirmed from CV) */}
           <div className="lg:col-span-6">
             <h2 className="type-display text-ink text-[clamp(2rem,1.4rem+2.2vw,3.4rem)]">
               Education
             </h2>
-            <ul className="mt-8 divide-y divide-hairline border-t border-hairline">
-              {PROFILE.education.map((edu) => (
-                <li
-                  key={edu.degree}
-                  className="flex flex-col justify-between gap-2 py-6 sm:flex-row sm:items-baseline"
-                >
-                  <div>
-                    <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">
-                      {edu.degree}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted">
-                      {edu.institution} · {edu.meta}
-                    </p>
-                  </div>
-                  <span className="type-index shrink-0 text-accent">
-                    {edu.period}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <EducationScannerStream />
           </div>
 
           {/* Certifications Bookshelf & Leadership / Languages */}
@@ -201,7 +183,7 @@ export function ExperienceSection() {
               <h2 className="type-display text-ink text-[clamp(2rem,1.4rem+2.2vw,3.4rem)]">
                 Certifications
               </h2>
-              <CertificationsBookshelf />
+              <CertificationsFolder />
             </div>
 
             <div className="grid grid-cols-1 gap-8 border-t border-hairline pt-8 sm:grid-cols-2">
