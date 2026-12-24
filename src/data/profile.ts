@@ -129,7 +129,7 @@ export const PROFILE = {
     },
     {
       label: "Live Portfolio",
-      href: "https://saifportfolio-nine.vercel.app/",
+      href: "https://saifportfoliome.vercel.app/",
       note: "Vercel deployment",
     },
     {

@@ -45,7 +45,7 @@ const CIRCULAR_LINKS: CircularLinkSpec[] = [
   },
   {
     label: "Live Portfolio",
-    href: "https://saifportfolio-nine.vercel.app/",
+    href: "https://saifportfoliome.vercel.app/",
     ringText: "Live Portfolio · Live Portfolio · ",
     variant: "plain",
     icon: "globe",

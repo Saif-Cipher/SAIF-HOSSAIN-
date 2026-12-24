@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: "Saif Hossain — AI Automation Specialist & Workflow Engineer",
   description:
     "Personal portfolio of Saif Hossain — AI Automation Specialist, AI Workflow Engineer, and AI Content Systems Developer. Selected work across AI automation systems, web experiences, and creative video production.",
-  metadataBase: new URL("https://saifportfolio-nine.vercel.app"),
+  metadataBase: new URL("https://saifportfoliome.vercel.app"),
   openGraph: {
     title: "Saif Hossain — AI Automation Specialist & Workflow Engineer",
     description:
