@@ -271,14 +271,14 @@ export function CinematicHero() {
         if (mobileTextRef.current) {
           const textOp = 1 - Math.min(1, Math.max(0, (progress - 0.02) / 0.2));
           mobileTextRef.current.style.opacity = String(textOp);
-          mobileTextRef.current.style.transform = `translate3d(0, ${(1 - textOp) * -12}px, 0)`;
+          mobileTextRef.current.style.transform = `translate3d(0, ${(1 - textOp) * 16}px, 0)`;
         }
         if (cueRef.current) {
           cueRef.current.style.opacity = String(1 - Math.min(1, progress / 0.1));
         }
         if (canvasWrapRef.current) {
-          const zoomProgress = Math.min(1, Math.max(0, (progress - 0.8) / 0.2));
-          const s = 1 + zoomProgress * 1.15;
+          const zoomProgress = Math.min(1, Math.max(0, (progress - 0.82) / 0.18));
+          const s = 1 + zoomProgress * 0.24;
           canvasWrapRef.current.style.transform = `scale(${s})`;
         }
         if (dissolveRef.current) {
@@ -392,31 +392,12 @@ export function CinematicHero() {
     >
       <div
         ref={stageRef}
-        className="relative flex h-[100dvh] min-h-[540px] w-full overflow-hidden bg-studio max-md:sticky max-md:top-0 max-md:flex-col max-md:items-center max-md:justify-between max-md:pt-20 max-md:pb-7 md:items-center"
+        className="relative flex h-[100dvh] min-h-[540px] w-full items-center overflow-hidden bg-studio max-md:sticky max-md:top-0"
       >
-        {/* Mobile editorial header positioned cleanly above the proportional video frame */}
-        <div
-          ref={mobileTextRef}
-          className="pointer-events-none relative z-10 w-full px-5 pt-2 text-center md:hidden"
-        >
-          <div className="mx-auto mb-2.5 h-px w-8 bg-accent" aria-hidden="true" />
-          <h1 className="text-ink">
-            <span className="type-display block text-[clamp(2rem,8.4vw,2.75rem)] leading-[0.94]">
-              {PROFILE.firstName}
-            </span>
-            <span className="type-editorial-serif block text-accent text-[clamp(2.2rem,9vw,3rem)] leading-[0.96]">
-              {PROFILE.lastName}.
-            </span>
-          </h1>
-          <p className="mx-auto mt-2.5 max-w-[32ch] text-xs font-medium leading-relaxed text-muted">
-            AI Automation Specialist · Workflow Engineer
-          </p>
-        </div>
-
-        {/* Scale wrapper: proportionally framed 16:9 cinema box on mobile, full-bleed studio on desktop */}
+        {/* Scale wrapper smoothly pushes past the laptop bezel into pure white on final scroll */}
         <div
           ref={canvasWrapRef}
-          className="pointer-events-none relative z-0 will-change-transform max-md:my-auto max-md:aspect-video max-md:w-[min(92vw,540px)] max-md:overflow-hidden max-md:rounded-2xl max-md:shadow-[0_20px_50px_rgba(17,17,17,0.12)] max-md:ring-1 max-md:ring-ink/8 md:absolute md:inset-0 md:h-full md:w-full"
+          className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
         >
           {/* Instant frame-0 poster layer beneath Canvas */}
           <img
@@ -439,9 +420,9 @@ export function CinematicHero() {
           )}
         </div>
 
-        {/* Overlaid desktop split typography sitting cleanly in negative space */}
-        <div className="relative z-10 mx-auto hidden w-full max-w-[1480px] grid-cols-1 items-center gap-4 px-5 md:grid md:grid-cols-12 md:px-8 lg:px-12">
-          <div ref={leftTextRef} className="md:col-span-3">
+        {/* Overlaid editorial split typography sitting cleanly in negative space */}
+        <div className="relative z-10 mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-4 px-5 md:grid-cols-12 md:px-8 lg:px-12">
+          <div ref={leftTextRef} className="hidden md:col-span-3 md:block">
             <div className="mb-3 h-px w-8 bg-accent" aria-hidden="true" />
             <h1 className="text-ink">
               <span className="type-display block text-[clamp(2.2rem,1.2rem+2.4vw,4.6rem)] leading-[0.94]">
@@ -453,11 +434,11 @@ export function CinematicHero() {
             </h1>
           </div>
 
-          <div className="md:col-span-6" aria-hidden="true" />
+          <div className="hidden md:col-span-6 md:block" aria-hidden="true" />
 
           <div
             ref={rightTextRef}
-            className="md:col-span-3 md:flex md:flex-col md:items-end md:text-right"
+            className="hidden md:col-span-3 md:flex md:flex-col md:items-end md:text-right"
           >
             <p className="text-[clamp(1.05rem,0.8rem+0.8vw,1.7rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-ink">
               AI Automation
@@ -473,10 +454,28 @@ export function CinematicHero() {
           </div>
         </div>
 
+        {/* Mobile name overlay */}
+        <div
+          ref={mobileTextRef}
+          className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex flex-col items-center px-5 text-center md:hidden"
+        >
+          <div className="rounded-2xl bg-canvas/75 px-4 py-2.5 backdrop-blur-md">
+            <h1 className="type-display text-[clamp(1.85rem,6.8vw,2.5rem)] text-ink">
+              Saif{" "}
+              <span className="type-editorial-serif font-normal text-accent">
+                Hossain.
+              </span>
+            </h1>
+            <p className="mt-1 text-[11px] font-medium text-muted">
+              AI Automation Specialist · Workflow Engineer
+            </p>
+          </div>
+        </div>
+
         {/* Minimal bottom Scroll to Enter cue */}
         <div
           ref={cueRef}
-          className="pointer-events-none relative z-10 flex justify-center md:absolute md:inset-x-0 md:bottom-7"
+          className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-center md:bottom-7"
         >
           <span className="type-index text-[10px] tracking-[0.22em] text-ink/60">
             Scroll to enter
