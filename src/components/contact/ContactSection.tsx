@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
 import {
   ArrowUpRight,
@@ -114,7 +114,7 @@ function BadgeIcon({ icon, className }: { icon: CircularLinkSpec["icon"]; classN
  *   - Hover fills smoothly with vibrant red #E50914 / crisp contrast
  *   - Center icon executes Avara's diagonal Roll transition on hover
  */
-function CircularLinkBadge({ item }: { item: CircularLinkSpec }) {
+function CircularLinkBadge({ item, paused }: { item: CircularLinkSpec; paused: boolean }) {
   const pathId = useId().replace(/:/g, "");
   const isSolid = item.variant === "solid";
 
@@ -138,6 +138,7 @@ function CircularLinkBadge({ item }: { item: CircularLinkSpec }) {
         viewBox="0 0 156 156"
         aria-hidden="true"
         className="avara-spin h-full w-full"
+        style={{ animationPlayState: paused ? "paused" : "running" }}
       >
         <defs>
           <path
@@ -182,7 +183,19 @@ function CircularLinkBadge({ item }: { item: CircularLinkSpec }) {
 export function ContactSection() {
   const footerRef = useRef<HTMLElement | null>(null);
   const prefersReduced = useReducedMotion();
+  const [inView, setInView] = useState(false);
   const email = PROFILE.contactEmail;
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "160px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -215,7 +228,7 @@ export function ContactSection() {
       id="contact"
       ref={footerRef}
       aria-labelledby="contact-heading"
-      className="bg-dark pt-28 pb-14 text-white sm:pt-36"
+      className="scroll-mt-20 bg-dark pt-28 pb-14 text-white sm:pt-36"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
@@ -253,7 +266,7 @@ export function ContactSection() {
           <ul className="grid grid-cols-2 place-items-center gap-4 sm:grid-cols-4 sm:gap-8 lg:gap-10">
             {CIRCULAR_LINKS.map((item) => (
               <li key={item.href}>
-                <CircularLinkBadge item={item} />
+                <CircularLinkBadge item={item} paused={!inView || prefersReduced} />
               </li>
             ))}
           </ul>

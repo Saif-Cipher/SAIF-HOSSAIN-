@@ -135,7 +135,7 @@ export function CertificationsBookshelf() {
   }, [books, selectedIdx]);
 
   const maxSpan = Math.max(positions.totalWidth + 24, 460);
-  const scale = Math.max(0.6, Math.min(1, (stageWidth - 8) / maxSpan));
+  const scale = Math.max(0.48, Math.min(1, (stageWidth - 8) / maxSpan));
   const scaledHeight = Math.round(BOOK_HEIGHT * scale + 34);
 
   const toggleBook = useCallback(

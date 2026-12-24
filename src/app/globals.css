@@ -12,7 +12,6 @@
 
   --font-sans: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-hand: var(--font-caveat), cursive;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -121,12 +120,6 @@ dialog::backdrop {
   line-height: 1.02;
 }
 
-.type-hand {
-  font-family: var(--font-hand);
-  font-weight: 600;
-  color: var(--accent);
-}
-
 .type-index {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -138,16 +131,6 @@ dialog::backdrop {
 .type-outline {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.34);
-}
-
-.type-outline-light {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
-}
-
-.type-outline-red {
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(229, 9, 20, 0.45);
 }
 
 /* Kinetic marquee tracks */
@@ -244,28 +227,6 @@ dialog::backdrop {
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3),
     0 12px 32px rgba(0, 0, 0, 0.35);
-}
-
-.liquid-glass-pill {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.56) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 8px rgba(17, 17, 17, 0.07);
-}
-
-.liquid-glass-pill-dark {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.09) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 /* =====================================================================

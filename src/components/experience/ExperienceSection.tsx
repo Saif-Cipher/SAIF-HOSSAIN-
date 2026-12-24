@@ -76,7 +76,7 @@ export function ExperienceSection() {
       id="experience"
       ref={sectionRef}
       aria-labelledby="experience-heading"
-      className="border-t border-hairline bg-canvas py-24 sm:py-32 lg:py-40"
+      className="scroll-mt-20 border-t border-hairline bg-canvas py-24 sm:py-32 lg:py-40"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <h2

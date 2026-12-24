@@ -108,7 +108,7 @@ export function CinematicHero() {
     const renderFrame = (idx: number, force = false) => {
       if (cancelled) return;
       if (!force && idx === lastDrawnRef.current) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isDesktop ? 2 : 1.5);
       const cssW = canvas.clientWidth || window.innerWidth;
       const cssH = canvas.clientHeight || window.innerHeight;
       const targetW = Math.round(cssW * dpr);
@@ -124,47 +124,118 @@ export function CinematicHero() {
       }
     };
 
-    // Inertia rAF loop: turns mouse-wheel and touch swipes into silky film motion
+    // On-demand rAF inertia loop: sleeps when settled or tab is hidden to save battery
+    const scheduleTick = () => {
+      if (cancelled || rafId || document.visibilityState === "hidden") return;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
     const tick = () => {
-      if (cancelled) return;
+      rafId = 0;
+      if (cancelled || document.visibilityState === "hidden") return;
       const diff = targetFrameRef.current - displayFrameRef.current;
-      if (Math.abs(diff) > 0.04) {
-        displayFrameRef.current += diff * 0.16;
-      } else {
+      const settled = Math.abs(diff) <= 0.04;
+      if (settled) {
         displayFrameRef.current = targetFrameRef.current;
+      } else {
+        displayFrameRef.current += diff * 0.16;
       }
       const idx = Math.min(
         FRAME_COUNT - 1,
         Math.max(0, Math.round(displayFrameRef.current))
       );
       renderFrame(idx);
-      rafId = window.requestAnimationFrame(tick);
+      if (!settled) {
+        scheduleTick();
+      }
     };
-    rafId = window.requestAnimationFrame(tick);
 
-    // Progressive priority preload (frame 0 -> every 6th frame -> all remaining frames)
-    const order: number[] = [0];
-    for (let i = 6; i < FRAME_COUNT; i += 6) order.push(i);
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      if (i % 6 !== 0) order.push(i);
+    // Concurrency-bounded progressive loader: keeps initial FCP/LCP & mobile bandwidth free
+    const pendingSet = new Set<number>();
+    const anchors: number[] = [0];
+    for (let i = 12; i < FRAME_COUNT; i += 12) anchors.push(i);
+    const step = isDesktop ? 1 : 3; // 60 crisp frames on mobile (~1 MB), all 180 on desktop
+    const secondary: number[] = [];
+    for (let i = 0; i < FRAME_COUNT; i += step) {
+      if (i % 12 !== 0) secondary.push(i);
     }
 
-    order.forEach((idx) => {
-      if (framesRef.current[idx]) return;
-      const img = new window.Image();
-      img.decoding = "async";
-      img.src = ASSET_MANIFEST.heroVideo.framePath(idx + 1);
-      img.onload = () => {
-        if (cancelled) return;
-        framesRef.current[idx] = img;
-        if (idx === 0 && lastDrawnRef.current === -1) {
-          renderFrame(0, true);
+    let anchorIdx = 0;
+    let activeLoads = 0;
+    const maxConcurrent = isDesktop ? 4 : 3;
+
+    const pickNextIndex = (): number | null => {
+      while (anchorIdx < anchors.length) {
+        const idx = anchors[anchorIdx++];
+        if (!framesRef.current[idx] && !pendingSet.has(idx)) return idx;
+      }
+      // Prioritize secondary frames nearest to current scroll frame
+      let bestPos = -1;
+      let bestDist = Infinity;
+      const cur = Math.round(targetFrameRef.current);
+      for (let i = 0; i < secondary.length; i++) {
+        const idx = secondary[i];
+        if (framesRef.current[idx] || pendingSet.has(idx)) continue;
+        const d = Math.abs(idx - cur);
+        if (d < bestDist) {
+          bestDist = d;
+          bestPos = i;
         }
-      };
-    });
+      }
+      if (bestPos !== -1) {
+        return secondary.splice(bestPos, 1)[0];
+      }
+      return null;
+    };
+
+    const pumpQueue = () => {
+      if (cancelled) return;
+      while (activeLoads < maxConcurrent) {
+        const nextIdx = pickNextIndex();
+        if (nextIdx === null) break;
+        pendingSet.add(nextIdx);
+        activeLoads += 1;
+        const img = new window.Image();
+        img.decoding = "async";
+        img.src = ASSET_MANIFEST.heroVideo.framePath(nextIdx + 1);
+        const finish = (ok: boolean) => {
+          activeLoads = Math.max(0, activeLoads - 1);
+          pendingSet.delete(nextIdx);
+          if (cancelled) return;
+          if (ok) {
+            framesRef.current[nextIdx] = img;
+            const cur = Math.round(displayFrameRef.current);
+            if (nextIdx === cur || (nextIdx === 0 && lastDrawnRef.current === -1)) {
+              renderFrame(cur, true);
+            }
+          }
+          pumpQueue();
+        };
+        img.onload = () => finish(true);
+        img.onerror = () => finish(false);
+      }
+    };
+
+    // Start frame 0 + coarse anchors right after first paint frame settles
+    const startTimer = window.setTimeout(() => pumpQueue(), 40);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") scheduleTick();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     const stageEl = stageRef.current;
     const section = sectionRef.current;
+    const handleHashScroll = () => {
+      if (!window.location.hash) return;
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) {
+        requestAnimationFrame(() => {
+          if (isDesktop) ScrollTrigger.refresh();
+          target.scrollIntoView({ behavior: "auto" });
+        });
+      }
+    };
+
     const onResize = () => {
       renderFrame(Math.round(displayFrameRef.current), true);
       if (isDesktop) ScrollTrigger.refresh();
@@ -179,7 +250,9 @@ export function CinematicHero() {
     if (!section || !stageEl) {
       return () => {
         cancelled = true;
-        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(startTimer);
+        if (rafId) window.cancelAnimationFrame(rafId);
+        document.removeEventListener("visibilitychange", onVisibility);
         window.removeEventListener("resize", onResize);
         ro?.disconnect();
       };
@@ -192,6 +265,8 @@ export function CinematicHero() {
         const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
         targetFrameRef.current = progress * (FRAME_COUNT - 1);
+        scheduleTick();
+        pumpQueue();
 
         if (mobileTextRef.current) {
           const textOp = 1 - Math.min(1, Math.max(0, (progress - 0.02) / 0.2));
@@ -213,11 +288,16 @@ export function CinematicHero() {
       };
 
       updateMobileScroll();
+      if (document.readyState === "complete") handleHashScroll();
+      window.addEventListener("load", handleHashScroll);
       window.addEventListener("scroll", updateMobileScroll, { passive: true });
       return () => {
         cancelled = true;
-        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(startTimer);
+        if (rafId) window.cancelAnimationFrame(rafId);
+        document.removeEventListener("visibilitychange", onVisibility);
         window.removeEventListener("resize", onResize);
+        window.removeEventListener("load", handleHashScroll);
         window.removeEventListener("scroll", updateMobileScroll);
         ro?.disconnect();
       };
@@ -236,6 +316,8 @@ export function CinematicHero() {
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             targetFrameRef.current = self.progress * (FRAME_COUNT - 1);
+            scheduleTick();
+            pumpQueue();
           },
         },
       });
@@ -279,17 +361,6 @@ export function CinematicHero() {
       }
     }, section);
 
-    const handleHashScroll = () => {
-      if (!window.location.hash) return;
-      const target = document.getElementById(window.location.hash.slice(1));
-      if (target) {
-        requestAnimationFrame(() => {
-          ScrollTrigger.refresh();
-          target.scrollIntoView({ behavior: "auto" });
-        });
-      }
-    };
-
     const refresh = () => {
       ScrollTrigger.refresh();
       renderFrame(Math.round(displayFrameRef.current), true);
@@ -302,7 +373,9 @@ export function CinematicHero() {
 
     return () => {
       cancelled = true;
-      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(startTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", refresh);
       ro?.disconnect();
@@ -330,6 +403,10 @@ export function CinematicHero() {
           <img
             src={ASSET_MANIFEST.heroVideo.poster ?? ASSET_MANIFEST.portrait.fallbackSrc}
             alt={ASSET_MANIFEST.heroVideo.ariaLabel}
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            decoding="sync"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_45%]"
           />
 

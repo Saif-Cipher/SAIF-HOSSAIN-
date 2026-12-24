@@ -95,7 +95,7 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-canvas py-24 sm:py-32 lg:py-40"
+      className="relative scroll-mt-20 overflow-hidden bg-canvas py-24 sm:py-32 lg:py-40"
     >
       {/* Giant faint outlined background name drifting softly */}
       <div
@@ -123,6 +123,10 @@ export function AboutSection() {
                 <img
                   src={ASSET_MANIFEST.portrait.src ?? ASSET_MANIFEST.portrait.fallbackSrc}
                   alt={ASSET_MANIFEST.portrait.alt}
+                  width={ASSET_MANIFEST.portrait.width}
+                  height={ASSET_MANIFEST.portrait.height}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-[50%_18%]"
                 />
               </figure>

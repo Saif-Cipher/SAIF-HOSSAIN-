@@ -423,7 +423,7 @@ export function SelectedWorkSection() {
     <section
       id="selected-work"
       aria-labelledby="selected-work-heading"
-      className="border-t border-hairline bg-canvas py-24 sm:py-32"
+      className="scroll-mt-20 border-t border-hairline bg-canvas py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Header with Circle Dialer category filter (restored asymmetric deck below) */}
@@ -553,6 +553,8 @@ export function SelectedWorkSection() {
                         <img
                           src={project.thumbnail}
                           alt={project.alt}
+                          width={1920}
+                          height={1080}
                           loading={idx < 3 ? "eager" : "lazy"}
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"

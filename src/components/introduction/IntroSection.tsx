@@ -25,6 +25,21 @@ const MARQUEE_ROW_2 = [
   "ELEVENLABS",
 ];
 
+const INTRO_WORDS = [
+  { text: "Hello,", accent: false, highlight: false },
+  { text: "I'm", accent: false, highlight: false },
+  { text: "Saif", accent: true, highlight: false },
+  { text: "—", accent: false, highlight: false },
+  { text: "an", accent: false, highlight: false },
+  { text: "AI", accent: false, highlight: false },
+  { text: "automation", accent: false, highlight: false },
+  { text: "engineer", accent: false, highlight: false },
+  { text: "who", accent: false, highlight: false },
+  { text: "builds", accent: false, highlight: false },
+  { text: "systems", accent: false, highlight: false },
+  { text: "end to end.", accent: false, highlight: true },
+] as const;
+
 export function IntroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReduced = useReducedMotion();
@@ -38,49 +53,49 @@ export function IntroSection() {
     const ctx = gsap.context(() => {
       const words = gsap.utils.toArray<HTMLElement>("[data-ink-word]");
       if (words.length > 0) {
+        // Compositor-only transform + opacity reveal (avoids mobile software blur repaints)
         gsap.fromTo(
           "[data-ink-block]",
-          { filter: "blur(10px)", opacity: 0.35, y: 24 },
+          { opacity: 0.45, y: 20 },
           {
-            filter: "blur(0px)",
             opacity: 1,
             y: 0,
             ease: "none",
             scrollTrigger: {
               trigger: "[data-ink-block]",
               start: "top 95%",
-              end: "top 48%",
-              scrub: 0.4,
+              end: "top 52%",
+              scrub: 0.35,
             },
           }
         );
 
         gsap.fromTo(
           words,
-          { opacity: 0.25 },
+          { opacity: 0.28 },
           {
             opacity: 1,
-            stagger: 0.06,
+            stagger: 0.05,
             ease: "none",
             scrollTrigger: {
               trigger: "[data-ink-block]",
               start: "top 86%",
               end: "bottom 58%",
-              scrub: 0.35,
+              scrub: 0.3,
             },
           }
         );
       }
 
       gsap.from("[data-intro-sub]", {
-        y: 24,
+        y: 20,
         opacity: 0,
-        duration: 0.72,
+        duration: 0.65,
         ease: EDITORIAL_EASE,
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: "[data-intro-sub]",
-          start: "top 86%",
+          start: "top 88%",
           once: true,
         },
       });
@@ -94,7 +109,7 @@ export function IntroSection() {
       id="intro"
       ref={sectionRef}
       aria-labelledby="intro-heading"
-      className="relative bg-canvas pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28"
+      className="relative scroll-mt-20 bg-canvas pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div data-ink-block className="max-w-[1120px]">
@@ -103,52 +118,22 @@ export function IntroSection() {
             tabIndex={-1}
             className="type-display text-ink text-[clamp(2.05rem,1rem+4.4vw,5.6rem)] leading-[1.03]"
           >
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              Hello,
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              I&apos;m
-            </span>
-            <span
-              data-ink-word
-              className="type-editorial-serif inline-block mr-[0.22em] font-normal text-accent"
-            >
-              Saif
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              —
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              an
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              AI
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              automation
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              engineer
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              who
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              builds
-            </span>
-            <span data-ink-word className="inline-block mr-[0.22em]">
-              systems
-            </span>
-            <span
-              data-ink-word
-              className="inline-block bg-accent px-3 py-0.5 text-white mr-[0.18em]"
-            >
-              end to end.
-            </span>
-            <span
-              data-ink-word
-              className="inline-block text-ink/85"
-            >
+            {INTRO_WORDS.map((word) => (
+              <span
+                key={word.text}
+                data-ink-word
+                className={
+                  word.highlight
+                    ? "inline-block bg-accent px-3 py-0.5 text-white mr-[0.18em]"
+                    : word.accent
+                    ? "type-editorial-serif inline-block mr-[0.22em] font-normal text-accent"
+                    : "inline-block mr-[0.22em]"
+                }
+              >
+                {word.text}
+              </span>
+            ))}
+            <span data-ink-word className="inline-block text-ink/85">
               Workflows on the wire,
             </span>{" "}
             <span

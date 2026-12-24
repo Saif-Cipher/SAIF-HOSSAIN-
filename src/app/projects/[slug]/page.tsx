@@ -74,6 +74,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <img
               src={project.thumbnail}
               alt={project.alt}
+              width={1920}
+              height={1080}
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>

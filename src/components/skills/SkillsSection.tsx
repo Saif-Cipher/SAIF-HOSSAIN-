@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import {
   siAirtable,
@@ -74,6 +74,13 @@ const EXTRA_TOOLS = [
   { group: "Post-Production", items: ["Adobe Premiere Pro", "Adobe After Effects", "CapCut", "Filmora", "Canva Pro"] },
 ];
 
+const EXTRA_ICON_MAP: Record<string, { path: string; fill: string }> = {
+  HTML: { path: siHtml5.path, fill: "#E34F26" },
+  CSS: { path: siCss.path, fill: "#1572B6" },
+  Git: { path: siGit.path, fill: "#F05032" },
+  Pydantic: { path: siPydantic.path, fill: "#E92063" },
+};
+
 // Normalized SVG coordinate space (640x640 square)
 const CENTER = 320;
 const RING_RADIUS: Record<1 | 2 | 3, number> = { 1: 112, 2: 196, 3: 274 };
@@ -95,11 +102,24 @@ function polar(radius: number, angleDeg: number) {
  *   - Zero invented proficiency ratings or percentages
  */
 export function SkillsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [selectedId, setSelectedId] = useState<string>("n8n");
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
   const prefersReduced = useReducedMotion();
 
-  const effectivePaused = paused || prefersReduced;
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "160px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const effectivePaused = paused || prefersReduced || !inView;
   const selectedNode = useMemo(
     () => ORBIT_NODES.find((n) => n.id === selectedId) ?? ORBIT_NODES[5],
     [selectedId]
@@ -124,8 +144,9 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
+      ref={sectionRef}
       aria-labelledby="skills-heading"
-      className="relative overflow-hidden border-t border-hairline bg-[#faf8f8] py-24 sm:py-32"
+      className="relative scroll-mt-20 overflow-hidden border-t border-hairline bg-[#faf8f8] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
@@ -385,34 +406,22 @@ export function SkillsSection() {
                 {bucket.group}
               </h3>
               <ul className="mt-3.5 flex flex-wrap gap-2">
-                {bucket.items.map((item) => (
-                  <li
-                    key={item}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink"
-                  >
-                    {item === "HTML" && (
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="#E34F26" className="h-3.5 w-3.5">
-                        <path d={siHtml5.path} />
-                      </svg>
-                    )}
-                    {item === "CSS" && (
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="#1572B6" className="h-3.5 w-3.5">
-                        <path d={siCss.path} />
-                      </svg>
-                    )}
-                    {item === "Git" && (
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="#F05032" className="h-3.5 w-3.5">
-                        <path d={siGit.path} />
-                      </svg>
-                    )}
-                    {item === "Pydantic" && (
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="#E92063" className="h-3.5 w-3.5">
-                        <path d={siPydantic.path} />
-                      </svg>
-                    )}
-                    <span>{item}</span>
-                  </li>
-                ))}
+                {bucket.items.map((item) => {
+                  const badgeIcon = EXTRA_ICON_MAP[item];
+                  return (
+                    <li
+                      key={item}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink"
+                    >
+                      {badgeIcon && (
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill={badgeIcon.fill} className="h-3.5 w-3.5">
+                          <path d={badgeIcon.path} />
+                        </svg>
+                      )}
+                      <span>{item}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

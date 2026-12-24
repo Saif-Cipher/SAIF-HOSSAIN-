@@ -229,6 +229,8 @@ export function CompanionRobot() {
     window.addEventListener("pointerdown", onGlobalPointerDown, { passive: true });
 
     const loop = () => {
+      rafId = 0;
+      if (document.visibilityState === "hidden") return;
       const p = phys.current;
       idleTick += 1;
 
@@ -295,13 +297,28 @@ export function CompanionRobot() {
       rafId = window.requestAnimationFrame(loop);
     };
 
-    rafId = window.requestAnimationFrame(loop);
+    const startLoop = () => {
+      if (!rafId && document.visibilityState === "visible") {
+        rafId = window.requestAnimationFrame(loop);
+      }
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        startLoop();
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    startLoop();
 
     return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", onGlobalPointerDown);
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [ready, robotWidth, prefersReduced, getBounds]);
 

@@ -25,36 +25,6 @@ export interface ProjectItem {
   artworkNote: string;
 }
 
-export const CATEGORY_META: Record<
-  ProjectCategory,
-  { id: string; code: string; label: string; headline: string; description: string }
-> = {
-  automation: {
-    id: "work-automation",
-    code: "A",
-    label: "AI Automation & Workflow Systems",
-    headline: "Systems that connect.",
-    description:
-      "The seven confirmed automation and workflow projects documented in the corrected project inventory.",
-  },
-  web: {
-    id: "work-web",
-    code: "B",
-    label: "Websites & Applications",
-    headline: "Interfaces built to be felt.",
-    description:
-      "Live deployed web concepts, agency websites, and application projects linked from the master portfolio reference.",
-  },
-  video: {
-    id: "work-video",
-    code: "C",
-    label: "Video & Creative Production",
-    headline: "Pacing, cut, and story.",
-    description:
-      "Creative editing, promotional films, explainers, animation, and AI-assisted visual production categories.",
-  },
-};
-
 export const PROJECTS: ProjectItem[] = [
   // =========================================================================
   // A. AI AUTOMATION & WORKFLOW SYSTEMS — EXACTLY 7 CONFIRMED PROJECTS
