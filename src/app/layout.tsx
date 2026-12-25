@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   description:
     "Official portfolio of Saif Hossain — AI Automation Specialist, AI Workflow Engineer, and AI Content Systems Developer. Explore n8n systems, voice AI, web apps, and video production.",
-  metadataBase: new URL("https://saifportfoliome.vercel.app"),
+  metadataBase: new URL("https://saifhossain.podu.dev"),
   alternates: {
     canonical: "/",
   },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "Next.js portfolio",
     "rig_and_code",
   ],
-  authors: [{ name: "Saif Hossain", url: "https://saifportfoliome.vercel.app" }],
+  authors: [{ name: "Saif Hossain", url: "https://saifhossain.podu.dev" }],
   creator: "Saif Hossain",
   publisher: "Saif Hossain",
   robots: {
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     title: "Saif Hossain — AI Automation Specialist & Workflow Engineer",
     description:
       "Official portfolio of Saif Hossain — AI automation systems, workflow engineering, voice AI, websites, and creative video production.",
-    url: "https://saifportfoliome.vercel.app/",
+    url: "https://saifhossain.podu.dev/",
     siteName: "Saif Hossain",
     type: "profile",
     firstName: "Saif",

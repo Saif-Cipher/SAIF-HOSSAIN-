@@ -25,7 +25,7 @@ const ContactSection = dynamic(() =>
   import("@/components/contact/ContactSection").then((m) => m.ContactSection)
 );
 
-const SITE_URL = "https://saifportfoliome.vercel.app";
+const SITE_URL = "https://saifhossain.podu.dev";
 
 const HOME_JSON_LD = {
   "@context": "https://schema.org",

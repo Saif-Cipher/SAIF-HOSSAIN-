@@ -28,7 +28,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${project.title} — Saif Hossain`,
       description: project.summary,
-      url: `https://saifportfoliome.vercel.app/projects/${project.slug}`,
+      url: `https://saifhossain.podu.dev/projects/${project.slug}`,
       type: "article",
       images: [
         {
@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug);
   const prevProject = PROJECTS[(currentIdx - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
-  const siteUrl = "https://saifportfoliome.vercel.app";
+  const siteUrl = "https://saifhossain.podu.dev";
   const pageUrl = `${siteUrl}/projects/${project.slug}`;
 
   const projectJsonLd = {
