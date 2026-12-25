@@ -28,16 +28,67 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Saif Hossain — AI Automation Specialist & Workflow Engineer",
+  title: {
+    default: "Saif Hossain — AI Automation Specialist & Workflow Engineer",
+    template: "%s | Saif Hossain",
+  },
   description:
-    "Personal portfolio of Saif Hossain — AI Automation Specialist, AI Workflow Engineer, and AI Content Systems Developer. Selected work across AI automation systems, web experiences, and creative video production.",
+    "Official portfolio of Saif Hossain — AI Automation Specialist, AI Workflow Engineer, and AI Content Systems Developer. Explore n8n systems, voice AI, web apps, and video production.",
   metadataBase: new URL("https://saifportfoliome.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "Saif Hossain",
+    "Saif Hossain portfolio",
+    "Saif Hossain Chattogram",
+    "AI Automation Specialist",
+    "AI Workflow Engineer",
+    "AI Content Systems Developer",
+    "n8n workflow engineer",
+    "Vapi voice AI",
+    "Next.js portfolio",
+    "rig_and_code",
+  ],
+  authors: [{ name: "Saif Hossain", url: "https://saifportfoliome.vercel.app" }],
+  creator: "Saif Hossain",
+  publisher: "Saif Hossain",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: "Saif Hossain — AI Automation Specialist & Workflow Engineer",
     description:
-      "I build AI-powered workflows, automation systems, and digital experiences.",
-    type: "website",
+      "Official portfolio of Saif Hossain — AI automation systems, workflow engineering, voice AI, websites, and creative video production.",
+    url: "https://saifportfoliome.vercel.app/",
+    siteName: "Saif Hossain",
+    type: "profile",
+    firstName: "Saif",
+    lastName: "Hossain",
     locale: "en_US",
+    images: [
+      {
+        url: "/images/saif-portrait.jpg",
+        width: 771,
+        height: 1024,
+        alt: "Portrait of Saif Hossain — AI Automation Specialist & Workflow Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Saif Hossain — AI Automation Specialist & Workflow Engineer",
+    description:
+      "I build AI-powered workflows, automation systems, and digital experiences.",
+    images: ["/images/saif-portrait.jpg"],
   },
 };
 

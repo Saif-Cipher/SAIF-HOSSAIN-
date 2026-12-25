@@ -1,13 +1,19 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { EXPERIENCE_ENTRIES } from "@/data/experience";
 import { PROFILE } from "@/data/profile";
 import { EDITORIAL_EASE, ensureGsapRegistered } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { CertificationsFolder } from "./CertificationsFolder";
-import { EducationScannerStream } from "./EducationScannerStream";
+
+const CertificationsFolder = dynamic(() =>
+  import("./CertificationsFolder").then((m) => m.CertificationsFolder)
+);
+const EducationScannerStream = dynamic(() =>
+  import("./EducationScannerStream").then((m) => m.EducationScannerStream)
+);
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -177,7 +183,7 @@ export function ExperienceSection() {
             <EducationScannerStream />
           </div>
 
-          {/* Certifications Bookshelf & Leadership / Languages */}
+          {/* Certifications Folder & Leadership / Languages */}
           <div className="space-y-12 lg:col-span-6">
             <div>
               <h2 className="type-display text-ink text-[clamp(2rem,1.4rem+2.2vw,3.4rem)]">

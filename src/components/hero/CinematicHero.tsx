@@ -421,17 +421,28 @@ export function CinematicHero() {
         </div>
 
         {/* Overlaid editorial split typography sitting cleanly in negative space */}
-        <div className="relative z-10 mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-4 px-5 md:grid-cols-12 md:px-8 lg:px-12">
-          <div ref={leftTextRef} className="hidden md:col-span-3 md:block">
-            <div className="mb-3 h-px w-8 bg-accent" aria-hidden="true" />
-            <h1 className="text-ink">
-              <span className="type-display block text-[clamp(2.2rem,1.2rem+2.4vw,4.6rem)] leading-[0.94]">
-                {PROFILE.firstName}
-              </span>
-              <span className="type-editorial-serif block text-accent text-[clamp(2.45rem,1.35rem+2.7vw,5.1rem)] leading-[0.96]">
-                {PROFILE.lastName}.
-              </span>
-            </h1>
+        <div className="z-10 mx-auto grid w-full max-w-[1480px] grid-cols-1 items-center gap-4 px-5 md:relative md:grid-cols-12 md:px-8 lg:px-12">
+          <div
+            ref={(node) => {
+              leftTextRef.current = node;
+              mobileTextRef.current = node;
+            }}
+            className="max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:bottom-14 max-md:z-10 max-md:flex max-md:flex-col max-md:items-center max-md:px-5 max-md:text-center md:col-span-3"
+          >
+            <div className="max-md:rounded-2xl max-md:bg-canvas/75 max-md:px-4 max-md:py-2.5 max-md:backdrop-blur-md">
+              <div className="mb-3 hidden h-px w-8 bg-accent md:block" aria-hidden="true" />
+              <h1 className="text-ink max-md:type-display max-md:text-[clamp(1.85rem,6.8vw,2.5rem)]">
+                <span className="md:type-display md:block md:text-[clamp(2.2rem,1.2rem+2.4vw,4.6rem)] md:leading-[0.94]">
+                  {PROFILE.firstName}{" "}
+                </span>
+                <span className="type-editorial-serif font-normal text-accent md:block md:text-[clamp(2.45rem,1.35rem+2.7vw,5.1rem)] md:leading-[0.96]">
+                  {PROFILE.lastName}.
+                </span>
+              </h1>
+              <p className="mt-1 text-[11px] font-medium text-muted md:hidden">
+                AI Automation Specialist · Workflow Engineer
+              </p>
+            </div>
           </div>
 
           <div className="hidden md:col-span-6 md:block" aria-hidden="true" />
@@ -450,24 +461,6 @@ export function CinematicHero() {
               AI Workflow &amp; Content Systems.
               <br />
               n8n · Vapi · Next.js · React · Node.js
-            </p>
-          </div>
-        </div>
-
-        {/* Mobile name overlay */}
-        <div
-          ref={mobileTextRef}
-          className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex flex-col items-center px-5 text-center md:hidden"
-        >
-          <div className="rounded-2xl bg-canvas/75 px-4 py-2.5 backdrop-blur-md">
-            <h1 className="type-display text-[clamp(1.85rem,6.8vw,2.5rem)] text-ink">
-              Saif{" "}
-              <span className="type-editorial-serif font-normal text-accent">
-                Hossain.
-              </span>
-            </h1>
-            <p className="mt-1 text-[11px] font-medium text-muted">
-              AI Automation Specialist · Workflow Engineer
             </p>
           </div>
         </div>

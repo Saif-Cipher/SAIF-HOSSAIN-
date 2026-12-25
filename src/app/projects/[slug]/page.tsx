@@ -18,10 +18,33 @@ export async function generateMetadata({
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  if (!project) return { title: "Project Not Found | Saif Hossain" };
+  if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title} | Saif Hossain`,
+    title: project.title,
     description: project.summary,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} — Saif Hossain`,
+      description: project.summary,
+      url: `https://saifportfoliome.vercel.app/projects/${project.slug}`,
+      type: "article",
+      images: [
+        {
+          url: project.thumbnail,
+          width: 1920,
+          height: 1080,
+          alt: project.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Saif Hossain`,
+      description: project.summary,
+      images: [project.thumbnail],
+    },
   };
 }
 
@@ -33,9 +56,65 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug);
   const prevProject = PROJECTS[(currentIdx - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+  const siteUrl = "https://saifportfoliome.vercel.app";
+  const pageUrl = `${siteUrl}/projects/${project.slug}`;
+
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${pageUrl}#work`,
+        name: project.title,
+        description: project.details,
+        url: project.liveUrl ?? pageUrl,
+        mainEntityOfPage: pageUrl,
+        image: `${siteUrl}${project.thumbnail}`,
+        genre: project.categoryLabel,
+        creator: {
+          "@type": "Person",
+          "@id": `${siteUrl}/#person`,
+          name: "Saif Hossain",
+          url: siteUrl,
+        },
+        ...(project.tools && project.tools.length > 0
+          ? { keywords: project.tools }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${siteUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Selected Work",
+            item: `${siteUrl}/#selected-work`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-dvh bg-canvas text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link

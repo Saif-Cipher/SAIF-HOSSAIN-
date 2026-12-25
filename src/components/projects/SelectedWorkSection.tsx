@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,7 +14,11 @@ import {
 import { PROJECTS, type ProjectCategory, type ProjectItem } from "@/data/projects";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
-import { ProjectDialog } from "./ProjectDialog";
+
+const ProjectDialog = dynamic(
+  () => import("./ProjectDialog").then((m) => m.ProjectDialog),
+  { ssr: false }
+);
 
 type FilterValue = "all" | ProjectCategory;
 
@@ -360,6 +365,7 @@ function CategoryCircleDialer({
 export function SelectedWorkSection() {
   const [filter, setFilter] = useState<FilterValue>("all");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [hasOpenedDialog, setHasOpenedDialog] = useState(false);
 
   const visibleProjects = useMemo(
     () => (filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
@@ -377,6 +383,7 @@ export function SelectedWorkSection() {
       const params = new URLSearchParams(window.location.search);
       const slug = params.get("project");
       if (slug && PROJECTS.some((p) => p.slug === slug)) {
+        setHasOpenedDialog(true);
         setSelectedSlug(slug);
       } else {
         setSelectedSlug(null);
@@ -388,6 +395,7 @@ export function SelectedWorkSection() {
   }, []);
 
   const openProject = useCallback((project: ProjectItem) => {
+    setHasOpenedDialog(true);
     setSelectedSlug(project.slug);
     const url = new URL(window.location.href);
     url.searchParams.set("project", project.slug);
@@ -555,7 +563,7 @@ export function SelectedWorkSection() {
                           alt={project.alt}
                           width={1920}
                           height={1080}
-                          loading={idx < 3 ? "eager" : "lazy"}
+                          loading="lazy"
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         />
@@ -569,13 +577,15 @@ export function SelectedWorkSection() {
         </div>
       </div>
 
-      <ProjectDialog
-        project={selectedProject}
-        totalProjects={PROJECTS.length}
-        onClose={closeProject}
-        onPrev={() => stepProject(-1)}
-        onNext={() => stepProject(1)}
-      />
+      {hasOpenedDialog && (
+        <ProjectDialog
+          project={selectedProject}
+          totalProjects={PROJECTS.length}
+          onClose={closeProject}
+          onPrev={() => stepProject(-1)}
+          onNext={() => stepProject(1)}
+        />
+      )}
     </section>
   );
 }

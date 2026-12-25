@@ -14,6 +14,7 @@ const CSP_HEADER = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  compress: true,
   images: {
     // Serve local 1920x1080 WebP posters and portrait directly without proxy bottleneck
     unoptimized: true,
@@ -31,6 +32,44 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+          },
+        ],
+      },
+      {
+        // Global Edge CDN caching (1y on CDN PoPs, 1d browser + 7d stale-while-revalidate)
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        // More specific rule placed after /images/:path* so immutable is not overwritten
+        source: "/images/hero-frames/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, s-maxage=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/videos/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/resume/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800",
           },
         ],
       },
